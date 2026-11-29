@@ -29,10 +29,9 @@ const emit = defineEmits<{
 const contentEl = ref<{ $el: HTMLElement } | null>(null);
 
 // `v-html` does not execute embedded script tags. Course-content directives
-// like `html=<file>` expand to a div plus an inline jQuery `$(...).load(...)`
-// script (global jQuery, course content — see adoc2html / PRD-002). Re-create
-// each embedded script element so it runs, matching the legacy jQuery-append
-// behaviour.
+// like `html=<file>` expand to a div plus an inline `sfLoad(...)` script
+// (course content — see adoc2html / PRD-002). Re-create each embedded script
+// element so it runs, matching the legacy jQuery-append behaviour.
 function runEmbeddedScripts(root: HTMLElement): void {
   root.querySelectorAll('script').forEach((old) => {
     const script = document.createElement('script');

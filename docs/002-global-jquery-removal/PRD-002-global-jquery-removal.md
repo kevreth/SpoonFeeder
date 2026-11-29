@@ -2,7 +2,7 @@
 title: "PRD-002: Global jQuery Removal — Course-Content load() Migration"
 repo: "spoonfeeder/SpoonFeeder"
 created: "2026-06-05"
-status: "Deferred"
+status: "Active"
 priority: "3 — follow-up to PRD-001; not blocking"
 ---
 
@@ -37,6 +37,8 @@ This was split out of PRD-001 because it is **course-content** work (not exercis
 - `lib/jquery.min.js` — source asset to delete
 - Course `course.yml` with `$('#table0').load("src/courses/english/english.html")`: `express`, `node`, `typescript`, `kotlin`, `kubernetes`, `template`, `react`, `kafka`, `quasar` (9 courses). **Note:** `android/course.yml` matches `.load(` only via `SoundPool.load()` text — not jQuery; exclude it
 - `src/courses/test/big.history.timeline.highlight.cosmology.html` — richer jQuery (document-ready wrapper, selectors, `load()` with callback)
+
+> **Implementation notes (2026-11-30):** the inventory also found `src/ts/main/slide/adoc2html.ts` generating the jQuery call for `html=<file>` directives; it was migrated too. `src/courses/english/english.html` (target of the nine `table0` loads) no longer exists, so those tables were already empty; restoring or removing them is a separate content decision. Status remains Active until TSK-002 T-080/T-090 close.
 
 ## Migration approach
 
