@@ -2,7 +2,7 @@
 title: "PRD-002: Global jQuery Removal — Course-Content load() Migration"
 repo: "spoonfeeder/SpoonFeeder"
 created: "2026-06-05"
-status: "Deferred"
+status: "Complete"
 priority: "3 — follow-up to PRD-001; not blocking"
 ---
 
@@ -38,6 +38,8 @@ This was split out of PRD-001 because it is **course-content** work (not exercis
 - Course `course.yml` with `$('#table0').load("src/courses/english/english.html")`: `express`, `node`, `typescript`, `kotlin`, `kubernetes`, `template`, `react`, `kafka`, `quasar` (9 courses). **Note:** `android/course.yml` matches `.load(` only via `SoundPool.load()` text — not jQuery; exclude it
 - `src/courses/test/big.history.timeline.highlight.cosmology.html` — richer jQuery (document-ready wrapper, selectors, `load()` with callback)
 
+> **Implementation notes (2026-11-30):** the inventory also found `src/ts/main/slide/adoc2html.ts` generating the jQuery call for `html=<file>` directives; it was migrated too. `src/courses/english/english.html` (target of the nine `table0` loads) no longer exists, so those tables were already empty; restoring or removing them is a separate content decision. Epic completed 2026-11-30.
+
 ## Migration approach
 
 The recurring pattern is:
@@ -54,11 +56,11 @@ where `sfLoad(sel, url)` does `fetch(url).then(r => r.text()).then(html => { con
 
 ## Success Criteria
 
-- [ ] No `$(` / `jQuery` reference in any shipped source (`src/`, `index.html`); `lib/jquery.min.js` deleted
-- [ ] Every migrated course still renders its injected table/reference content identically
-- [ ] The test-course cosmology timeline behaves identically (content + any post-load DOM reads)
-- [ ] `index.html` no longer loads jQuery
-- [ ] `yarn test:all` passes
+- [x] No `$(` / `jQuery` reference in any shipped source (`src/`, `index.html`); `lib/jquery.min.js` deleted
+- [x] Every migrated course still renders its injected table/reference content identically
+- [x] The test-course cosmology timeline behaves identically (content + any post-load DOM reads)
+- [x] `index.html` no longer loads jQuery
+- [x] `yarn test:all` passes
 
 ## Testing
 

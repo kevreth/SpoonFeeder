@@ -1,17 +1,29 @@
 <script>
-$(function() {
+// Run now if the document is already ready (this slide is injected after page
+// load), otherwise on DOMContentLoaded — the semantics of jQuery's $(fn).
+if (document.readyState === 'loading')
+  document.addEventListener('DOMContentLoaded', highlightTimeline);
+else highlightTimeline();
+
+function highlightTimeline() {
   const file = window.coursePath + 'big.history.timeline.html';
-  $('#html0').load(file, function() {
-    let cn = $('#cosmological-name');
-    cn.css('border-left', 'thick solid red');
-    cn.css('border-top', 'thick solid red');
-    cn.css('border-bottom', 'thick solid red');
-    cn.css('font-weight', 'bold');
-    cn = $('#cosmological-start');
-    cn.css('border-right', 'thick solid red');
-    cn.css('border-top', 'thick solid red');
-    cn.css('border-bottom', 'thick solid red');
-    cn.css('font-weight', 'bold');
+  sfLoad('#html0', file).then(function() {
+    function style(id, props) {
+      const el = document.querySelector(id);
+      if (el) Object.assign(el.style, props);
+    }
+    style('#cosmological-name', {
+      borderLeft: 'thick solid red',
+      borderTop: 'thick solid red',
+      borderBottom: 'thick solid red',
+      fontWeight: 'bold',
+    });
+    style('#cosmological-start', {
+      borderRight: 'thick solid red',
+      borderTop: 'thick solid red',
+      borderBottom: 'thick solid red',
+      fontWeight: 'bold',
+    });
   });
-});
+}
 </script>

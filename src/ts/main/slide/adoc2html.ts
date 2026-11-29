@@ -58,7 +58,7 @@ function registerSvg(course: string): Handlebars.HelperDelegate {
   };
 }
 function htmlString(course: string, filename: string): string {
-  return `<div id="html0"></div><script>$('#html0').load("src/courses/${course}/${filename}.html")</script>`;
+  return `<div id="html0"></div><script>sfLoad('#html0', "src/courses/${course}/${filename}.html")</script>`;
 }
 function svgString(course: string, filename: string): string {
   return `<img src="src/courses/${course}/${filename}.svg" class="mcButton" width = "100" height="auto"/>`;
