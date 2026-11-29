@@ -15,10 +15,11 @@ CTX-002 grounds Axis 2 (consolidation) in successive relearning (Rawson & Dunlos
 ## Scope
 
 **In scope:**
+- Making the differential-replay differ timestamp-stable (see "Replay prerequisite"), so this epic's storage changes can be verified.
 - A per-exercise schedule: each reviewable exercise has a box (interval level) and a due date, stored locally per course.
 - Schedule updates driven by answer correctness. This covers answers given in review sessions and the learner's first answer in the main course.
 - A new **Due** review scope in `ReviewMenu` that samples only exercises whose due date has passed, most overdue first.
-- A due-count indicator so the learner can see how many items are waiting, both in `ReviewMenu` and on the course entry point.
+- A due-count indicator so the learner can see how many items are waiting, both in `ReviewMenu` and as a badge on the menu button and the Reviews item of the hamburger drop list (`DropList.vue`), the app's only persistent review affordance.
 - Supersession of the two review-PRD non-goals named above. `docs/review.prd.md` is updated to point to this PRD.
 
 **Out of scope:**
@@ -47,7 +48,7 @@ interface ScheduleEntry {
 }
 ```
 
-Stored under `srs_<courseName>` as `Record<string, ScheduleEntry>` (Zod schema registered in `spoonfeederSchemas.ts`, per ADR-003). Review sessions and `SaveData` are not modified. All time comes from the injected `Clock` (ADR-011), never `Date.now()`.
+Stored under `srs_<courseName>` as `Record<string, ScheduleEntry>` (Zod schema registered in `spoonfeederSchemas.ts`, per ADR-003). Review sessions and `SaveData` are not modified. All time comes from the injected `Clock` (ADR-011), never `Date.now()`. `Clock` has no calendar API, so local-day arithmetic lives in one helper that takes the timezone offset as an injectable function; tests fix the offset to exercise midnight and daylight-saving boundaries.
 
 ### Interval ladder
 
@@ -61,8 +62,8 @@ Stored under `srs_<courseName>` as `Record<string, ScheduleEntry>` (Zod schema r
 | 5 (stays) | 60 days |
 
 - **Correct:** `box = min(box + 1, 5)`, `streak += 1`, `due` = next-box interval from today.
-- **Incorrect:** `box = 0`, `streak = 0`, `due` = today (eligible for the very next due review). Dropping to 0 rather than demoting one box follows the retest-to-criterion rationale in CTX-002: a missed item restarts its climb.
-- Multi-response exercises (`gap`, `ma`, `sort`, matrix types) count as correct only if every response is correct, matching the existing wrong-answer classification (`evaluation.correct === evaluation.responses`).
+- **Incorrect:** `box = 0`, `streak = 0`, `due` = the start of the next local day. A missed item is not due again the same day, so a miss cannot reappear in the next Due review minutes later or loop indefinitely within one day. Dropping to 0 rather than demoting one box follows the retest-to-criterion rationale in CTX-002: a missed item restarts its climb.
+- Multi-response exercises (`gap`, `ma`, `sort`) count as correct only if every response is correct, matching the existing wrong-answer classification (`evaluation.correct === evaluation.responses`).
 - A box-5 entry with `streak ≥ 2` at box 5 is considered **mastered** for display purposes. Mastery has no gating effect on anything in v1.
 
 Intervals are a constant table in one module so a later epic can tune or replace it without touching callers.
@@ -70,14 +71,15 @@ Intervals are a constant table in one module so a later epic can tune or replace
 ### Keying
 
 The schedule key is the exercise's `txt`, already the unique identifier for `SaveData` (see CLAUDE.md, "SlideInterface Fields"). Consequences, all accepted:
-- Editing an exercise's `txt` orphans its entry; a new entry starts at box 0. Orphans are pruned on course load by comparing keys against the loaded Course tree.
+- Editing an exercise's `txt` orphans its entry; a new entry starts at box 0. Orphans are pruned on course load by comparing keys against the loaded Course tree. Pruning runs only after the course tree has loaded completely and is non-empty; a failed or partial load never prunes, so a loader error cannot erase a learner's schedule.
 - Vocab: review sessions convert `vocab` lists to synthetic `mc` items keyed by term, while main-course vocab saves are keyed by definition (review PRD §11.8). Scheduling uses a distinct namespaced key, `vocab:<term>`, per term, so each term is scheduled independently and never collides with a `SaveData` key.
-- Exercise types not reviewable under the review PRD §10 (`imap`, `info`) are never scheduled.
+- Exercise types not reviewable under the review PRD §10 (Exercise Types) are never scheduled. The reviewable set is `REVIEWABLE_TYPES` in `reviewTypes.ts` (`mc`, `ma`, `gap`, `sort`, `bool`, `select`, `vocab`). `imap`, `info` and all NGN types (`ema`, `bins`, `cloze-*`, `matrix-*`, `bowtie`, linked clusters) are not reviewable and so are not scheduled; extending review and scheduling to NGN types is a follow-up.
+- Key collisions are accepted but visible. Some courses contain duplicate `txt` values (at the time of writing: `bash`, whose concept-check items share the literal text `question`, and three in `aws-review`), and `SaveData` already keeps only the first record for a repeated `txt`. Duplicates share one schedule entry. Duplicate keys found when the schedule is built are reported through the existing telemetry bus, so authors can fix them; they are never an error.
 
 ### Sources of schedule updates
 
 1. **Review sessions:** after each answered slide, apply the correct/incorrect rule to that slide's key. Applying per answered slide (not at session completion) means a quit or refresh does not discard scheduling work. Resuming a draft continues at `currentIndex`, so no slide is applied twice.
-2. **First main-course answer:** the first time a reviewable exercise is answered in the main course and has no schedule entry, create one (correct → box 1 with a 1-day interval; incorrect → box 0, due today). Later main-course re-answers do not alter the schedule, so the schedule reflects retrieval over time, not replays of the lesson.
+2. **First main-course answer:** the first time a reviewable exercise is answered in the main course and has no schedule entry, create one (correct → box 1 with a 1-day interval; incorrect → box 0, due the next local day). Later main-course re-answers do not alter the schedule. The hook is the first-write path of `SaveData.set` (the point where a new record is actually saved, not its early return for an existing `txt`), calling into the review module, so the schedule reflects retrieval over time, not replays of the lesson.
 3. **Lazy seeding for existing learners:** on first load after this feature ships, exercises with an existing `SaveData` record but no schedule entry are seeded as in (2), using the saved result's correctness and a `lastSeen` of the save's timestamp if available, otherwise today. This avoids discarding existing progress.
 
 ### Due review
@@ -93,6 +95,10 @@ The schedule key is the exercise's `txt`, already the unique identifier for `Sav
 
 An external tutoring system examined during this work (see Future Considerations) lets learners rate recall and uses the rating to pick the next review date. This epic deliberately derives scheduling from correctness only. SpoonFeeder's exercises are auto-graded, so a self-rating adds friction and subjectivity to a signal the app already has. A confidence-rating extension can be revisited if learners report the fixed ladder feels wrong.
 
+### Replay prerequisite
+
+`yarn test:diff` currently reports a deviation on a clean `main`: the saved `ts` of the first record differs from the baseline because the differ (`scripts/differential-replay.ts`) compares wall-clock timestamps. The schedule adds more such fields (`lastSeen`, `due`), so this epic cannot be verified until the differ normalises volatile timestamp fields (`ts`, `lastSeen`, `due`, review `date`) before comparing, and the baseline is re-recorded.
+
 ## Success Criteria
 
 - Answering a reviewable exercise correctly in a review session advances its box and due date per the ladder; answering incorrectly resets it to box 0 and due today.
@@ -101,7 +107,8 @@ An external tutoring system examined during this work (see Future Considerations
 - Existing learners with prior `SaveData` see due items on first load after upgrade without losing any data.
 - Editing course content so an exercise's `txt` changes leaves no orphan entries after the next course load.
 - No change to course YAML, `SaveData` shape, or the no-cross-referencing constraint (ADR-026).
-- Differential replay snapshot comparison shows the only storage change is the new `srs_<courseName>` key and the extended review-record schema.
+- After the replay differ is made timestamp-stable, a differential replay comparison against a baseline recorded on the same code shows no deviation, and a comparison across this epic shows only the new `srs_<courseName>` key (compared with `ts`, `lastSeen`, `due` and review `date` values normalised) and the extended review-record schema.
+- A missed item is never in the same day's Due pool, and a partial course load never prunes schedule entries.
 - `make` passes locally: lint, type-check, unit tests and coverage.
 
 ## Testing
@@ -109,12 +116,13 @@ An external tutoring system examined during this work (see Future Considerations
 - Unit tests for the interval ladder: every box transition on correct and incorrect, multi-response exercises, ladder-cap behavior, and mastery flag.
 - Unit tests for key derivation, including vocab namespacing and exclusion of non-reviewable types.
 - Unit tests for Due selection: overdue ordering, tie randomization via a seeded `Rng`, the 20-item cap, locked-scope exclusion, and an empty pool.
-- Unit tests for lazy seeding from existing `SaveData` and for orphan pruning.
+- Unit tests for lazy seeding from existing `SaveData`, for orphan pruning, and for the no-prune-on-failed-or-partial-load guard.
+- Unit tests for duplicate-key handling: duplicates share one entry and are reported once through telemetry.
 - Unit tests for schedule persistence: Zod validation, corrupt-data fallback, and idempotence on draft resume.
-- Fake-clock tests (ADR-001, ADR-011) for local-day boundaries, including across midnight and daylight-saving transitions.
+- Fake-clock tests (ADR-001, ADR-011) for local-day boundaries, including across midnight and daylight-saving transitions, with the timezone offset injected so they do not depend on the machine's timezone.
 - Component tests for `ReviewMenu` Due entry states (due, none due, locked) and the due-count indicator.
-- e2e coverage of a full Due review: answer correctly and incorrectly, reload, confirm the due count and the next-due date change as expected.
-- Differential replay snapshot (ADR-015) taken before and after to confirm only the intended storage keys changed.
+- e2e coverage of a full Due review. Because nothing answered today is due today, the test seeds `srs_<courseName>` in storage with past due dates (or injects the clock), runs a Due review answering correctly and incorrectly, reloads, and confirms the due count and next-due date change as expected.
+- Differential replay snapshot (ADR-015) taken before and after, using the timestamp-stable differ, to confirm only the intended storage keys changed.
 
 ## Future Considerations
 
@@ -126,6 +134,7 @@ An external tutoring system examined during this work (see Future Considerations
 
   The comparison used the README (partially summarized) and the landing page only. The documentation site (docs.deeptutor.info) and the source code were not examined.
 - Per-module mastery view built on schedule data.
+- Review and scheduling for NGN item types.
 - Tuning or replacing the fixed ladder (for example with FSRS) once real usage data exists.
 - Optional learner confidence rating.
 - Flashcard export for `vocab` and `gap` items.
