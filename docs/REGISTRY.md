@@ -3,7 +3,7 @@
 | File | Title | Status |
 |------|-------|--------|
 | [001-quasar-conversion/PRD-001-quasar-conversion.md](001-quasar-conversion/PRD-001-quasar-conversion.md) | PRD-001: Exercise Rendering — Quasar Conversion & Immediate Quality Fixes | Complete |
-| [002-global-jquery-removal/PRD-002-global-jquery-removal.md](002-global-jquery-removal/PRD-002-global-jquery-removal.md) | PRD-002: Global jQuery Removal — Course-Content load() Migration | Active |
+| [002-global-jquery-removal/PRD-002-global-jquery-removal.md](002-global-jquery-removal/PRD-002-global-jquery-removal.md) | PRD-002: Global jQuery Removal — Course-Content load() Migration | Complete |
 | [003-review-vue-conversion/PRD-003-review-vue-conversion.md](003-review-vue-conversion/PRD-003-review-vue-conversion.md) | PRD-003: Review-Path Vue Conversion & Legacy-Renderer Removal | Complete |
 | [004-ngn-exercise-types/PRD-004-ngn-exercise-types.md](004-ngn-exercise-types/PRD-004-ngn-exercise-types.md) | PRD-004: NGN Exercise Types — Aggregate & Linked-Group Question Formats | Complete |
 | [005-nclex-rn-course-content/PRD-005-nclex-rn-course-content.md](005-nclex-rn-course-content/PRD-005-nclex-rn-course-content.md) | PRD-005: NCLEX-RN Course — Primary Learning Content & NGN Format Unit | Deferred |

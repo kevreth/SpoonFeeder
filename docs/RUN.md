@@ -130,3 +130,12 @@ simulation) — both were blocked on this epic's types.
 **Not pushed yet this session.**
 
 ---
+
+## 2026-11-30 | SpoonFeeder a840855 | 002-global-jquery-removal
+
+**What changed:** Replaced the global jQuery `load()` pattern in course content with a typed `sfLoad(selector, url)` helper (`src/ts/main/dom/sfLoad.ts`, exposed on `window` by boot file `src/boot/sfLoad.ts`). Migrated nine `course.yml` files, the test-course cosmology timeline and the `html=<file>` generator in `adoc2html.ts` (not in the PRD inventory). Removed the jQuery script tag from `index.html` and deleted `lib/jquery.min.js`. Added unit tests and `cypress/e2e/sfload.cy.ts`.
+**Gates:** type-check, lint, `make` clean; 371 unit tests; 7/7 Cypress e2e; `make pipeline` all SpoonFeeder checks pass. Differential replay shows one `ts` timestamp deviation, identical on `main` (stale baseline, not from this epic).
+**Blocked:** none. Known pre-existing issue: `src/courses/english/english.html` (target of the nine `table0` slides) was deleted in 75981b0, so those placeholder tables render nothing. Editing those slides' `txt` changes their SaveData keys (see DEC-002).
+**Next session:** PRD-007 (spaced review).
+
+---

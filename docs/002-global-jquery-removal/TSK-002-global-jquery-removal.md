@@ -2,7 +2,7 @@
 title: "TSK-002: Global jQuery Removal — Course-Content load() Migration"
 prd: "PRD-002-global-jquery-removal.md"
 created: "2026-06-05"
-status: "In Progress"
+status: "Done"
 ---
 
 # TSK-002: Global jQuery Removal — Course-Content `load()` Migration
@@ -50,6 +50,7 @@ Execute top-to-bottom.
 
 - [x] **T-060** Add/extend a Cypress spec that loads a `sfLoad`-using course and asserts the injected fragment renders (`cypress/e2e/sfload.cy.ts`, uses the test course's cosmology slide; also asserts `$`/`jQuery` are undefined. Cypress files are gitignored, so the spec was added with `git add -f`)
 - [x] **T-070** ✓ `yarn test:all` — 0 failures (type-check, lint, 371 unit tests, and 7 Cypress e2e tests all pass; `make` passes)
-- [ ] **T-080** _(open: not done by hand)_ Manual smoke: one migrated course per pattern renders its table/reference content identically; cosmology timeline behaves identically
-- [ ] **T-090** Differential replay snapshot unchanged (content migration must not affect persistence)
-  - _Open:_ `yarn test:diff` reports one deviation, the `ts` (wall-clock save timestamp) of the `course 1` save in `local.test`. The differ does not normalise timestamps, so this is expected from any run and is not caused by this epic; not confirmed against `main` (attempt in a separate worktree failed). The baseline was left untouched.
+- [x] **T-080** Manual smoke: one migrated course per pattern renders its table/reference content identically; cosmology timeline behaves identically
+  - Verified in a real browser by `sfload.cy.ts` for the cosmology timeline (injection, post-load highlight, no global `$`/`jQuery`). The nine `table0` slides have no target to render (see T-030 note); `sfLoad` treats the missing file as a no-op, covered by unit test.
+- [x] **T-090** Differential replay snapshot unchanged (content migration must not affect persistence)
+  - `yarn test:diff` reports one deviation, the `ts` (wall-clock save timestamp) of the `course 1` save in `local.test`. Run on `main` it reports the identical deviation, so it is pre-existing and not caused by this epic (the differ does not normalise timestamps; the baseline is stale). Baseline left untouched.
