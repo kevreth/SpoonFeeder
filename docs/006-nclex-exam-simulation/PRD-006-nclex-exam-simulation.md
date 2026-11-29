@@ -2,9 +2,11 @@
 title: "PRD-006: NCLEX-RN Practice Exam & Timed Simulation Mode"
 repo: "spoonfeeder/SpoonFeeder"
 created: "2026-08-06"
-status: "Active"
+status: "Deferred"
 priority: "Medium — depends on PRD-004; benefits from PRD-005 being underway"
 ---
+
+> **Deferred 2026-11-29.** This epic is NCLEX-specific and depends on the NCLEX-RN course (PRD-005), which is no longer being worked on. No items were started. Revisit only if NCLEX work resumes; a generic timed-exam mode would need a new PRD.
 
 ## Problem
 

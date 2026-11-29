@@ -5,6 +5,8 @@ created: "2026-08-06"
 status: "TODO"
 ---
 
+> **Deferred 2026-11-29.** NCLEX work stopped; see PRD-006.
+
 ## Setup
 
 - [ ] **T-010** Confirm PRD-004 types are complete/available before starting simulation-mode-specific item authoring.

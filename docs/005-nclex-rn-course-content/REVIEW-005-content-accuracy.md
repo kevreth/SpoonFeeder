@@ -2,8 +2,10 @@
 title: "REVIEW-005: NCLEX-RN Content — Accuracy Review Tracking"
 epic: "005-nclex-rn-course-content"
 created: "2026-08-10"
-status: "Open"
+status: "Closed — not pursued"
 ---
+
+> **Closed 2026-11-29.** NCLEX-RN work is deferred and this review will not be carried out. The course content is retained but remains **unverified**; this list is kept as the record of claims that were never checked.
 
 ## Purpose
 

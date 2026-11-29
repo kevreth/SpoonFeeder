@@ -2,9 +2,11 @@
 title: "PRD-005: NCLEX-RN Course — Primary Learning Content & NGN Format Unit"
 repo: "spoonfeeder/SpoonFeeder"
 created: "2026-08-06"
-status: "Active"
+status: "Deferred"
 priority: "High"
 ---
+
+> **Deferred 2026-11-29.** NCLEX-RN work has stopped. The authored course (`src/courses/nclex-rn/`, 5,238 slides / 2,085 exercises) is **retained as-is** and remains listed in `listing.yml`, but it is unverified (see `REVIEW-005-content-accuracy.md`) and will receive no further expansion or review. The T-930 accuracy gate will not be pursued; the content ships, if at all, as unreviewed. Do not describe it as clinically verified.
 
 ## Problem
 

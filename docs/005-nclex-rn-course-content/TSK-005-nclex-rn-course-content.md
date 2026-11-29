@@ -5,6 +5,8 @@ created: "2026-08-06"
 status: "In Progress"
 ---
 
+> **Deferred 2026-11-29.** No further work. Content is retained unverified; T-930 is intentionally left open and will not be completed. See PRD-005.
+
 ## Setup
 
 - [x] **T-010** Scaffold `src/courses/nclex-rn/course.yml` and directory structure per existing course conventions.
@@ -211,4 +213,4 @@ status: "In Progress"
 - [x] **T-900** `yarn type-check` / `yarn lint` — 0 errors. Re-verified after T-085/T-105 depth expansion, and again after T-106.
 - [x] **T-910** `yarn test:unit` — 0 failures (364/364, includes permanent `nclexRnCourse.test.ts` regression coverage). Re-verified after T-085/T-105 depth expansion, and again after T-106.
 - [x] **T-920** `yarn test:e2e` — 6/6 passing; confirms the course + `listing.yml` entry don't affect the existing "test"-course suite. Re-verified after T-085/T-105 depth expansion, and again after T-106. No dedicated nclex-rn Cypress walkthrough exists yet — out of scope for this TSK.
-- [ ] **T-930** Human content-accuracy review sign-off (non-engineering gate) — **blocked**: no qualified nursing reviewer identified. See `REVIEW-005-content-accuracy.md` for the full, risk-tiered list of claims awaiting review (Kevin's plan is to use multiple AI reviewers rather than a human domain expert).
+- [ ] **T-930** Human content-accuracy review sign-off (non-engineering gate) — **won't do (2026-11-29)**: NCLEX work deferred; content retained unverified. Previously blocked: no qualified nursing reviewer identified. See `REVIEW-005-content-accuracy.md` for the full, risk-tiered list of claims awaiting review (Kevin's plan is to use multiple AI reviewers rather than a human domain expert).
