@@ -7,8 +7,6 @@ units:
     modules:
     - name: ''
       inst:
-      - type: info
-        txt: <div id="table0"></div><script>sfLoad('#table0', "src/courses/english/english.html")</script>
       - type: bool
         txt: 'yes'
         ans: 'yes'

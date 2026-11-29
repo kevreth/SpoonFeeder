@@ -32,7 +32,7 @@ Execute top-to-bottom.
 - [x] **T-030** Migrate the simple `course.yml` pattern across the 9 courses (`express`, `node`, `typescript`, `kotlin`, `kubernetes`, `template`, `react`, `kafka`, `quasar`)
   - Replace `<script>$('#table0').load("…")</script>` with `<script>sfLoad('#table0', "…")</script>`
   - Leave `android/course.yml` untouched (false positive)
-  - Also migrated the `adoc2html.ts` generator and added a test in `handlebars.test.ts`. **Pre-existing issue, not fixed:** `src/courses/english/english.html` does not exist (removed in commit 75981b0), so these nine tables already rendered nothing before this change and still do.
+  - Also migrated the `adoc2html.ts` generator and added a test in `handlebars.test.ts`. **Pre-existing issue, not fixed:** `src/courses/english/english.html` does not exist (removed in commit 75981b0), so these nine tables already rendered nothing before this change. **Follow-up 2026-11-30:** the nine dead `table0` info slides were then removed outright (DEC-002); `sfLoad` is now used only by the `html=<file>` generator.
 
 - [x] **T-040** Migrate `src/courses/test/big.history.timeline.highlight.cosmology.html`
   - `$(function(){…})` → `document.addEventListener('DOMContentLoaded', …)`
