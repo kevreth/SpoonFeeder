@@ -112,3 +112,52 @@ describe('reviewStorage (integration via real localStorage in jsdom)', () => {
     expect(bRecords).toHaveLength(0);
   });
 });
+
+describe('schedule storage (srs_<course>)', () => {
+  beforeEach(() => localStorage.clear());
+  const e = (key: string, box = 1) => ({ key, box, streak: 1, lastSeen: 1, due: 2 });
+
+  it('round-trips through Zod validation', async () => {
+    const { saveSchedule, getSchedule } = await import('../../main/review/reviewStorage');
+    await saveSchedule({ a: e('a') }, COURSE);
+    expect(await getSchedule(COURSE)).toEqual({ a: e('a') });
+  });
+  it('missing data reads as an empty store', async () => {
+    const { getSchedule } = await import('../../main/review/reviewStorage');
+    expect(await getSchedule(COURSE)).toEqual({});
+  });
+  it('corrupt data falls back to an empty store', async () => {
+    const { getSchedule } = await import('../../main/review/reviewStorage');
+    localStorage.setItem(`srs_${COURSE}`, '{not json');
+    expect(await getSchedule(COURSE)).toEqual({});
+    localStorage.setItem(`srs_${COURSE}`, JSON.stringify({ version: 1, data: { a: { key: 'a', box: 99 } } }));
+    expect(await getSchedule(COURSE)).toEqual({});
+  });
+  it('rejects invalid entries on write', async () => {
+    const { saveSchedule } = await import('../../main/review/reviewStorage');
+    await expect(saveSchedule({ a: { ...e('a'), box: 9 } }, COURSE)).rejects.toThrow();
+  });
+  it('clearSchedule removes the key', async () => {
+    const { saveSchedule, clearSchedule, getSchedule } = await import('../../main/review/reviewStorage');
+    await saveSchedule({ a: e('a') }, COURSE);
+    await clearSchedule(COURSE);
+    expect(await getSchedule(COURSE)).toEqual({});
+  });
+  it('updateSchedule serialises concurrent updates without losing any', async () => {
+    const { updateSchedule, getSchedule } = await import('../../main/review/reviewStorage');
+    await Promise.all(
+      ['a', 'b', 'c', 'd'].map((k) => updateSchedule(COURSE, (s) => ({ ...s, [k]: e(k) }))),
+    );
+    expect(Object.keys(await getSchedule(COURSE)).sort()).toEqual(['a', 'b', 'c', 'd']);
+  });
+  it('review records accept the due scope', async () => {
+    const { appendReviewRecord, getReviewRecords } = await import('../../main/review/reviewStorage');
+    await appendReviewRecord({ ...makeRecord('due'), scopeType: 'due' }, COURSE);
+    expect((await getReviewRecords(COURSE))[0].scopeType).toBe('due');
+  });
+  it('existing stored review records still validate', async () => {
+    const { getReviewRecords } = await import('../../main/review/reviewStorage');
+    localStorage.setItem(`reviews_${COURSE}`, JSON.stringify({ version: 1, data: [makeRecord('u0')] }));
+    expect(await getReviewRecords(COURSE)).toHaveLength(1);
+  });
+});

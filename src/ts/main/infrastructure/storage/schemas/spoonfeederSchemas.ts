@@ -13,7 +13,7 @@ export const CourseListingSchema = z.array(z.string());
 export const BooleanFlagSchema = z.enum(['true', 'false']);
 export const StringSchema = z.string();
 
-const ScopeTypeSchema = z.enum(['lesson', 'unit', 'course']);
+const ScopeTypeSchema = z.enum(['lesson', 'unit', 'course', 'due']);
 const ReviewTypeSchema = z.enum(['focused', 'cumulative']);
 
 export const ReviewRecordSchema = z.object({
@@ -28,6 +28,16 @@ export const ReviewRecordSchema = z.object({
   correct: z.number(),
   total: z.number(),
 });
+
+export const ScheduleEntrySchema = z.object({
+  key: z.string().min(1),
+  box: z.number().int().min(0).max(5),
+  due: z.number(),
+  lastSeen: z.number(),
+  streak: z.number().int().min(0),
+});
+
+export const ScheduleStoreSchema = z.record(z.string(), ScheduleEntrySchema);
 
 export const ReviewRecordArraySchema = z.array(ReviewRecordSchema);
 
@@ -83,4 +93,9 @@ export function registerReviewSchemas(registry: SchemaRegistry, courseName: stri
     version: 1,
     schema: ReviewDraftStateSchema,
   });
+}
+
+/** Register the spaced-review schedule schema for a course. */
+export function registerScheduleSchema(registry: SchemaRegistry, courseName: string): void {
+  registry.register({ key: `srs_${courseName}`, version: 1, schema: ScheduleStoreSchema });
 }

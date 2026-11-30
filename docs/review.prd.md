@@ -4,7 +4,7 @@ title: "SpoonFeeder Review System — PRD"
 
 # SpoonFeeder Review System — PRD
 
-> Spaced-repetition scheduling and per-exercise history, listed as non-goals below, are specified in [PRD-007](007-spaced-review/PRD-007-spaced-review.md).
+> Spaced-repetition scheduling (the Due review) was originally a non-goal here; it is specified and implemented in [PRD-007](007-spaced-review/PRD-007-spaced-review.md). Per-exercise scheduling state lives in `srs_<courseName>`; per-answer history within a review remains out of scope.
 
 ## 1. Overview
 
@@ -28,9 +28,8 @@ A review system that automatically generates quiz sessions from existing course 
 - Server-side storage or sync
 - Instructor analytics
 - Cross-device progress
-- Spaced repetition scheduling (future release)
 - Exporting review scores
-- Per-exercise review history
+- Per-answer review history within a session (per-exercise *scheduling* state is covered by PRD-007)
 
 ---
 
@@ -163,11 +162,13 @@ A **Reviews** entry in the course navigation UI (always visible, implementation 
 
 Locked scopes are visible in the menu but not launchable (see §9.3).
 
+The menu also offers a **Due** entry (PRD-007) that samples exercises whose scheduled review date has arrived, drawn only from completed scopes. It is disabled, showing the next date, when nothing is ready.
+
 ---
 
-## 10. Exercise Types
+## 10A. Exercise Types
 
-### 10.1 Included in Reviews
+### 10A.1 Included in Reviews
 
 | Type | Notes |
 |---|---|
@@ -179,7 +180,7 @@ Locked scopes are visible in the menu but not launchable (see §9.3).
 | `select` | Used as-is |
 | `vocab` | Converted to MC (see §11) |
 
-### 10.2 Excluded from Reviews
+### 10A.2 Excluded from Reviews
 
 | Type | Reason |
 |---|---|
@@ -245,7 +246,7 @@ Main-course vocab slides store `SaveData` entries keyed by **definition** (the q
 Given a pool of raw `SlideInterface` exercises (from a scope) and the current `SaveData[]`:
 
 1. **Expand vocab**: Apply the vocab-to-MC conversion (§11) to any `vocab` exercises in the pool. Other types are used as-is.
-2. **Filter**: Retain only types listed in §10.1. Discard everything else.
+2. **Filter**: Retain only types listed in §10A.1. Discard everything else.
 3. **Classify** each exercise into one of three buckets:
    - **Wrong**: the slide's `txt` is in `SaveData`, and evaluating the saved result against `slide.ans` produces at least one incorrect response
    - **Correct**: the slide's `txt` is in `SaveData`, and all responses are correct
@@ -313,7 +314,7 @@ The user can return to the course from this screen. At this point:
 ```typescript
 interface ReviewRecord {
   scopeKey: string;        // stable identifier — see §14.4
-  scopeType: 'lesson' | 'unit' | 'course';
+  scopeType: 'lesson' | 'unit' | 'course' | 'due'; // 'due' added by PRD-007
   unitIndex: number;       // zero-based index of the unit in course.yml
   unitName: string;        // e.g. "Introduction"
   lessonIndex?: number;    // present for lesson-scope reviews
@@ -349,7 +350,7 @@ interface SlideResult {
 
 interface ReviewDraftState {
   scopeKey: string;
-  scopeType: 'lesson' | 'unit' | 'course';
+  scopeType: 'lesson' | 'unit' | 'course' | 'due'; // 'due' added by PRD-007
   unitIndex: number;
   unitName: string;
   lessonIndex?: number;
@@ -371,6 +372,7 @@ Non-vocab slides are reconstructed on resume by looking up `sourceTxt` in the li
 |---|---|---|
 | `reviews_<courseName>` | `ReviewRecord[]` — completed sessions | Append-only; never cleared |
 | `review_draft_<courseName>` | `ReviewDraftState` — one in-progress session | Written per slide advance; cleared on completion or discard |
+| `srs_<courseName>` | `Record<string, ScheduleEntry>` — per-exercise box and due date (PRD-007) | Updated per answered slide; pruned of orphans on course load |
 
 ### 14.4 Scope Key Format
 
@@ -460,7 +462,6 @@ The resulting boundary map is a deterministic function of the course structure a
 
 ## 18. Out of Scope (v1)
 
-- Spaced repetition scheduling
 - Review scores appearing in the main course summary/score screen
 - Per-exercise answer history within a review
 - Cross-scope reviews (mixing content from non-adjacent units)

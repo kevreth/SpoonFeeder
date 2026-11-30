@@ -66,6 +66,9 @@
           </svg>
         </span>
         <span>Reviews</span>
+        <q-badge v-if="dueCount > 0" color="info" rounded data-cy="due-badge-item">{{
+          dueCount
+        }}</q-badge>
       </div>
       <div class="dropDivider"></div>
       <div class="dropItem" @click="settingOverlay = true">
@@ -152,7 +155,7 @@ import { ref } from 'vue';
 import OverlayTable from './overlaytable/OverlayTable.vue';
 import CourseSelector from './courseselector/CourseSelector.vue';
 import SettingsOverlay from './settings/SettingsOverlay.vue';
-import { reviewMenuOpen } from '../../../../composables/reviewMenuState';
+import { reviewMenuOpen, dueCount } from '../../../../composables/reviewMenuState';
 
 const emit = defineEmits(['keyDeleted']);
 const isEnable = ref(false);

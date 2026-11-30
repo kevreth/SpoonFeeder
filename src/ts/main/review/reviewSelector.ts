@@ -33,19 +33,47 @@ export function vocabToMcForReview(
       ...remainingEntries.map(([, def]) => def),
       ...selected.filter(([t]) => t !== term).map(([, def]) => def),
     ];
-    const distractors = shuffleFn(distractorPool).slice(0, 3);
-    const options = shuffleFn([correctDef, ...distractors]);
-
-    const slide = getInstance('mc');
-    slide.txt = term;
-    slide.ans = correctDef as AnswerType;
-    slide.o = options;
-    slide.isExercise = true;
-    slide.exp = '';
-    // Mark as vocab-synthesized so serializeSlides can distinguish it from course slides
-    (slide as unknown as Record<string, unknown>)['_vocabReview'] = true;
-    return slide;
+    return buildVocabMc(term, correctDef, distractorPool, shuffleFn);
   });
+}
+
+function buildVocabMc(
+  term: string,
+  correctDef: string,
+  distractorPool: string[],
+  shuffleFn: ShuffleFn,
+): SlideInterface {
+  const distractors = shuffleFn(distractorPool).slice(0, 3);
+  const options = shuffleFn([correctDef, ...distractors]);
+
+  const slide = getInstance('mc');
+  slide.txt = term;
+  slide.ans = correctDef as AnswerType;
+  slide.o = options;
+  slide.isExercise = true;
+  slide.exp = '';
+  // Mark as vocab-synthesized so serializeSlides can distinguish it from course slides
+  (slide as unknown as Record<string, unknown>)['_vocabReview'] = true;
+  return slide;
+}
+
+/** Build the synthetic mc for one specific vocab term (used by Due review). */
+export function vocabTermToMc(
+  vocab: SlideInterface,
+  term: string,
+  shuffleFn: ShuffleFn = shuffle,
+): SlideInterface | null {
+  const rawList = vocab.list as unknown;
+  const listMap =
+    rawList instanceof Map
+      ? rawList
+      : new Map(Object.entries(rawList as Record<string, string>));
+  const def = listMap.get(term) as string | undefined;
+  if (def === undefined || listMap.size < 4) return null;
+  const others = Array.from(listMap.entries())
+    .filter(([t]) => t !== term)
+    .map(([, d]) => d as string);
+  return buildVocabMc(term, def, others, shuffleFn);
 }
 
 function classifyExercise(

@@ -84,7 +84,13 @@ import {
   MUTE,
 } from '../mediator';
 import type { ReviewBoundary, ReviewRecord, ReviewType, AnswerType } from '../mediator';
-import { reviewLaunchPending } from '../composables/reviewMenuState';
+import { reviewLaunchPending, dueCount } from '../composables/reviewMenuState';
+import {
+  buildDueReview,
+  installScheduleHooks,
+  refreshDueState,
+  subscribeDue,
+} from '../../ts/main/review/index';
 import CourseSelector from '../components/menuoverlay/menubtn/droplist/courseselector/CourseSelector.vue';
 import ReviewPrompt from '../components/review/ReviewPrompt.vue';
 import ReviewSession from '../components/review/ReviewSession.vue';
@@ -188,6 +194,7 @@ setPreAdvanceHook(async (nextSlideIndex: number) => {
 
   const courseName = COURSE_NAME.get();
   if (courseName) setHighestReachedIndex(nextSlideIndex, courseName);
+  void refreshDueState(); // a newly completed scope can unlock due items
 
   const bmap = buildBoundaryMap(course);
   const matching = bmap.filter((b) => b.slideIndex === nextSlideIndex);
@@ -222,10 +229,16 @@ function onPromptChoice(choice: 'skip' | ReviewType): void {
 }
 
 async function runReviewSession(boundary: ReviewBoundary, type: ReviewType): Promise<void> {
-  const course = CourseFile.get();
-  const pool = extractPool(course, boundary, type);
-  const saves = await SaveData.get();
-  const sampled = sampleExercises(pool, saves, boundary.scopeType);
+  let sampled: SlideInterface[];
+  if (boundary.scopeType === 'due') {
+    sampled = await buildDueReview();
+    if (sampled.length === 0) return;
+  } else {
+    const course = CourseFile.get();
+    const pool = extractPool(course, boundary, type);
+    const saves = await SaveData.get();
+    sampled = sampleExercises(pool, saves, boundary.scopeType);
+  }
   reviewSlides.value = sampled;
   currentReviewType.value = type;
   currentBoundary.value = boundary;
@@ -239,7 +252,7 @@ async function runReviewSession(boundary: ReviewBoundary, type: ReviewType): Pro
 function onSessionComplete(record: ReviewRecord): void {
   showSession.value = false;
   const courseName = COURSE_NAME.get();
-  if (courseName) void appendReviewRecord(record, courseName);
+  if (courseName) void appendReviewRecord(record, courseName).then(() => refreshDueState());
   _resolveSession?.();
   _resolveSession = null;
 }
@@ -248,9 +261,15 @@ function onSessionQuit(): void {
   showSession.value = false;
   const courseName = COURSE_NAME.get();
   if (courseName) void clearDraftState(courseName);
+  void refreshDueState();
   _resolveSession?.();
   _resolveSession = null;
 }
+
+installScheduleHooks();
+subscribeDue((state) => {
+  dueCount.value = state.dueCount;
+});
 
 loadCourseListing((yml) => {
   setCourseListing(yml);

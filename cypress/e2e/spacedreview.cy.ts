@@ -1,0 +1,195 @@
+/**
+ * E2E: spaced-review Due flow (PRD-007).
+ *
+ * Nothing answered today is due today, so after the course is played the
+ * schedule is rewritten in storage with past due dates, then a Due review is
+ * run answering one item correctly and one incorrectly.
+ */
+import {
+  skipReviewPrompt,
+  chooseOption,
+  doneCy,
+  continueCy,
+  placeToken,
+  answerNgnTypes,
+} from './functions';
+
+const KNOWN_UNCAUGHT_PATTERNS: RegExp[] = [
+  /ResizeObserver loop/i,
+  /Non-Error promise rejection/i,
+];
+Cypress.on('uncaught:exception', (err) => {
+  console.log('Uncaught exception:', err.message);
+  return !KNOWN_UNCAUGHT_PATTERNS.some((p) => p.test(err.message));
+});
+
+function muteAudio() {
+  sessionStorage.setItem('mute', 'true');
+}
+
+function navigateToLesson1Boundary() {
+  cy.visit('/');
+  cy.title().should('eq', 'SpoonFeeder');
+  muteAudio();
+
+  // Info/title slides are InfoExercise (Vue) — continue via data-cy
+  cy.get('[data-cy="continue"]', { timeout: 20000 }).should('be.visible');
+
+  // Course title
+  continueCy();
+  // Unit 1
+  continueCy();
+  // Lesson 1
+  continueCy();
+  // Module 1
+  continueCy();
+  // 3 info inst slides
+  continueCy();
+  continueCy();
+  continueCy();
+  // bool yes/no/no1 — ChoiceExercise (Vue)
+  chooseOption(0);
+  continueCy();
+  chooseOption(0);
+  continueCy();
+  chooseOption(0);
+  continueCy();
+  // ma — done then continue (Vue)
+  doneCy();
+  continueCy();
+  // vocab slides (5 MC slides) — ChoiceExercise (Vue)
+  chooseOption(0);
+  continueCy();
+  chooseOption(0);
+  continueCy();
+  chooseOption(0);
+  continueCy();
+  chooseOption(2);
+  continueCy();
+  chooseOption(3);
+  continueCy();
+  // sort — SortExercise (Vue)
+  doneCy();
+  continueCy();
+  // imap — ImapExercise (Vue)
+  cy.get('#blue').click();
+  continueCy();
+  // mc bus (click wrong) — ChoiceExercise (Vue)
+  chooseOption(1);
+  continueCy();
+  // gap 1 — GapExercise (Vue), click-to-place
+  placeToken(0, 0);
+  placeToken(1, 1);
+  placeToken(2, 2);
+  continueCy();
+  // gap 2 — GapExercise (Vue)
+  placeToken(0, 0);
+  placeToken(1, 1);
+  placeToken(2, 2);
+  continueCy();
+  // select — SelectExercise (Vue)
+  cy.get('[data-cy="word-4"]').click();
+  cy.get('[data-cy="word-6"]').click();
+  doneCy();
+  continueCy();
+  // mc periodic table — ChoiceExercise (Vue); answers first option
+  cy.contains('learn the periodic table');
+  chooseOption(0);
+  continueCy();
+
+  // NGN-format exercises appended for PRD-004 (ema, bins, cloze-text,
+  // cloze-table, matrix-single, matrix-multi, bowtie, cluster)
+  answerNgnTypes();
+  // Continue (inside answerNgnTypes, for the cluster's last item) triggers
+  // the lesson 1 boundary prompt
+}
+
+
+interface Entry { key: string; box: number; due: number; lastSeen: number; streak: number }
+
+function readSchedule(): Record<string, Entry> {
+  const raw = localStorage.getItem('srs_test');
+  return raw ? (JSON.parse(raw).data as Record<string, Entry>) : {};
+}
+
+// Lesson 1 is complete once its boundary prompt is skipped, which unlocks its
+// scope for Due reviews. The menu is hidden by the end-of-course summary, so
+// the test stays mid-course (lesson 2 title slide).
+function playLesson1() {
+  navigateToLesson1Boundary();
+  skipReviewPrompt();
+  cy.get('[data-cy="continue"]', { timeout: 8000 }).should('be.visible');
+}
+
+function openDueMenu() {
+  cy.get('.menuBtn').click();
+  cy.contains('.dropItem', 'Reviews').click();
+  cy.get('[data-cy="review-due-row"]', { timeout: 8000 }).should('be.visible');
+}
+
+describe('Spaced review — Due flow', () => {
+  beforeEach(() => {
+    cy.clearLocalStorage();
+    cy.clearCookies();
+  });
+
+  it('schedules answers, runs a Due review, and updates due state', () => {
+    playLesson1();
+
+    // First main-course answers created schedule entries.
+    cy.then(() => {
+      const sched = readSchedule();
+      const keys = Object.keys(sched).filter(
+        (k) => k.includes('Choose the bus') || k.includes('periodic table'),
+      );
+      expect(keys).to.have.length(2);
+
+      // Keep only the two simple MC items, make them due in the past.
+      const seeded: Record<string, Entry> = {};
+      keys.forEach((k) => {
+        seeded[k] = { key: k, box: 1, streak: 1, lastSeen: 1000, due: 2000 };
+      });
+      localStorage.setItem('srs_test', JSON.stringify({ version: 1, data: seeded }));
+    });
+
+    openDueMenu();
+    cy.get('[data-cy="review-launch-due"]').should('not.be.disabled').and('contain.text', 'Due (2)');
+    cy.get('[data-cy="review-launch-due"]').click();
+
+    cy.get('[data-cy="review-session"]', { timeout: 8000 }).should('exist');
+    for (let i = 0; i < 2; i++) {
+      cy.get('[data-cy="review-slide"]', { timeout: 8000 }).should('be.visible');
+      cy.get('[data-cy="review-slide"]').then(($slide) => {
+        // Both mc items default to the first option as the answer:
+        // bus -> answer correctly (option 0); periodic table -> wrongly (option 1).
+        const pick = $slide.text().includes('periodic table') ? 1 : 0;
+        cy.get(`[data-cy="review-slide"] [data-cy="option-${pick}"]`).click();
+        cy.get('[data-cy="review-slide"] [data-cy="continue"]').should('be.visible').click();
+      });
+    }
+    cy.get('[data-cy="review-summary"]', { timeout: 12000 }).should('contain.text', '1 / 2');
+    cy.get('[data-cy="review-done"]').click();
+
+    // Correct answer climbed the ladder; the miss reset to box 0, both due later.
+    cy.then(() => {
+      const sched = readSchedule();
+      const bus = Object.values(sched).find((e) => e.key.includes('Choose the bus'))!;
+      const periodic = Object.values(sched).find((e) => e.key.includes('periodic table'))!;
+      expect(bus.box).to.eq(2);
+      expect(periodic.box).to.eq(0);
+      expect(bus.due).to.be.greaterThan(Date.now());
+      expect(periodic.due).to.be.greaterThan(Date.now());
+      const records = JSON.parse(localStorage.getItem('reviews_test') as string).data;
+      expect(records[records.length - 1]).to.include({ scopeKey: 'due', scopeType: 'due' });
+    });
+
+    // Nothing is ready now: no badge, and the Due entry is disabled with the next date.
+    cy.get('[data-cy="due-badge-menu"]').should('not.exist');
+    openDueMenu();
+    cy.get('[data-cy="review-launch-due"]').should('be.disabled');
+    cy.get('[data-cy="review-due-next"]').should('contain.text', 'Next up');
+    cy.get('[data-cy="review-due-score"]').should('contain.text', '1/2');
+  });
+});
+
+export {};

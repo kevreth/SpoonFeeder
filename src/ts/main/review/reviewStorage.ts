@@ -1,6 +1,9 @@
 import { localAsync, appRegistry } from '../infrastructure/storage/storageInit';
-import { registerReviewSchemas } from '../infrastructure/storage/schemas/spoonfeederSchemas';
+import { registerReviewSchemas, registerScheduleSchema } from '../infrastructure/storage/schemas/spoonfeederSchemas';
 import type { ReviewRecord, ReviewDraftState } from './reviewTypes';
+import type { ScheduleEntry } from './scheduleLadder';
+
+export type ScheduleStore = Record<string, ScheduleEntry>;
 
 function ensureReviewRegistered(courseName: string): void {
   if (appRegistry.getSchema(`reviews_${courseName}`) === undefined) {
@@ -62,4 +65,42 @@ export function setHighestReachedIndex(index: number, courseName: string): void 
   if (index > current) {
     sessionStorage.setItem(`highest_reached_${courseName}`, String(index));
   }
+}
+
+function ensureScheduleRegistered(courseName: string): void {
+  if (appRegistry.getSchema(`srs_${courseName}`) === undefined) {
+    registerScheduleSchema(appRegistry, courseName);
+  }
+}
+
+/** Corrupt or missing data reads as an empty store (the adapter clears bad keys). */
+export async function getSchedule(courseName: string): Promise<ScheduleStore> {
+  ensureScheduleRegistered(courseName);
+  return (await localAsync.get<ScheduleStore>(`srs_${courseName}`)) ?? {};
+}
+
+export async function saveSchedule(store: ScheduleStore, courseName: string): Promise<void> {
+  ensureScheduleRegistered(courseName);
+  await localAsync.set(`srs_${courseName}`, store);
+}
+
+export async function clearSchedule(courseName: string): Promise<void> {
+  ensureScheduleRegistered(courseName);
+  await localAsync.remove(`srs_${courseName}`);
+}
+
+let scheduleQueue: Promise<unknown> = Promise.resolve();
+
+/** Serialised read-modify-write so rapid answers never lose updates. */
+export function updateSchedule(
+  courseName: string,
+  fn: (store: ScheduleStore) => ScheduleStore,
+): Promise<ScheduleStore> {
+  const run = scheduleQueue.then(async () => {
+    const next = fn(await getSchedule(courseName));
+    await saveSchedule(next, courseName);
+    return next;
+  });
+  scheduleQueue = run.catch(() => undefined);
+  return run;
 }

@@ -2,7 +2,7 @@
 title: "PRD-007: Spaced Review — Per-Exercise Scheduling & Due Reviews"
 repo: "spoonfeeder/SpoonFeeder"
 created: "2026-11-24"
-status: "Active"
+status: "Complete"
 priority: "Medium — extends the shipped review system (ADR-018); independent of PRD-005/006"
 ---
 
@@ -73,7 +73,7 @@ Intervals are a constant table in one module so a later epic can tune or replace
 The schedule key is the exercise's `txt`, already the unique identifier for `SaveData` (see CLAUDE.md, "SlideInterface Fields"). Consequences, all accepted:
 - Editing an exercise's `txt` orphans its entry; a new entry starts at box 0. Orphans are pruned on course load by comparing keys against the loaded Course tree. Pruning runs only after the course tree has loaded completely and is non-empty; a failed or partial load never prunes, so a loader error cannot erase a learner's schedule.
 - Vocab: review sessions convert `vocab` lists to synthetic `mc` items keyed by term, while main-course vocab saves are keyed by definition (review PRD §11.8). Scheduling uses a distinct namespaced key, `vocab:<term>`, per term, so each term is scheduled independently and never collides with a `SaveData` key.
-- Exercise types not reviewable under the review PRD §10 (Exercise Types) are never scheduled. The reviewable set is `REVIEWABLE_TYPES` in `reviewTypes.ts` (`mc`, `ma`, `gap`, `sort`, `bool`, `select`, `vocab`). `imap`, `info` and all NGN types (`ema`, `bins`, `cloze-*`, `matrix-*`, `bowtie`, linked clusters) are not reviewable and so are not scheduled; extending review and scheduling to NGN types is a follow-up.
+- Exercise types not reviewable under the review PRD §10A (Exercise Types) are never scheduled. The reviewable set is `REVIEWABLE_TYPES` in `reviewTypes.ts` (`mc`, `ma`, `gap`, `sort`, `bool`, `select`, `vocab`). `imap`, `info` and all NGN types (`ema`, `bins`, `cloze-*`, `matrix-*`, `bowtie`, linked clusters) are not reviewable and so are not scheduled; extending review and scheduling to NGN types is a follow-up.
 - Key collisions are accepted but visible. Some courses contain duplicate `txt` values (at the time of writing: `bash`, whose concept-check items share the literal text `question`, and three in `aws-review`), and `SaveData` already keeps only the first record for a repeated `txt`. Duplicates share one schedule entry. Duplicate keys found when the schedule is built are reported through the existing telemetry bus, so authors can fix them; they are never an error.
 
 ### Sources of schedule updates
@@ -101,7 +101,7 @@ An external tutoring system examined during this work (see Future Considerations
 
 ## Success Criteria
 
-- Answering a reviewable exercise correctly in a review session advances its box and due date per the ladder; answering incorrectly resets it to box 0 and due today.
+- Answering a reviewable exercise correctly in a review session advances its box and due date per the ladder; answering incorrectly resets it to box 0, due the start of the next local day.
 - A Due review contains only items whose due date has passed, ordered most overdue first, capped at 20, and never includes items from locked scopes.
 - Quitting or refreshing mid-session preserves schedule updates for already-answered slides, and resuming never double-applies a slide.
 - Existing learners with prior `SaveData` see due items on first load after upgrade without losing any data.

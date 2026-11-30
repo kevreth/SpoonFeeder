@@ -9,6 +9,7 @@ import type { SlideInterface } from './index';
 import { Evaluation } from '../quiz/evaluation';
 import { SaveData } from '../dataaccess/saveData/saveData';
 import { adoc2html } from './adoc2html';
+import { fireFirstAnswer } from '../review/reviewBridge';
 type ResultTypeIntersection = boolean & boolean[] & number;
 export abstract class Slide implements SlideInterface {
   txt = '';
@@ -70,7 +71,8 @@ export abstract class Slide implements SlideInterface {
     return this.evaluateStrategy(txt, ans, res, result);
   }
   public async saveData(): Promise<void> {
-    await SaveData.set(this.txt, this.res as AnswerType, false);
+    const written = await SaveData.set(this.txt, this.res as AnswerType, false);
+    if (written) fireFirstAnswer(this);
   }
   public result(): ResultReturnType {
     return this.resultType(this.ans, this.res as AnswerType);
