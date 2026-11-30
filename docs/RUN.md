@@ -139,3 +139,12 @@ simulation) — both were blocked on this epic's types.
 **Next session:** PRD-007 (spaced review).
 
 ---
+
+## 2026-11-30 | SpoonFeeder 2aaf293 | 007-spaced-review
+
+**What changed:** Per-exercise spaced review. Fixed 6-box ladder (1/3/7/14/30/60 days), correctness-only, keyed by slide `txt` (`vocab:<term>` for vocab), stored in `srs_<course>` (Zod-validated). Updates come from review answers, the first main-course answer (first-write path of `SaveData.set`, now returning a boolean) and lazy seeding on course load; orphans pruned only after a non-empty load; duplicate keys reported via telemetry. New Due scope in `ReviewMenu` plus due-count badges on the menu button and Reviews item. Local-day helper with injectable timezone offset. The replay differ is now timestamp-stable (`scripts/replayNormalize.ts`) and the baseline was re-recorded first. ADR-027 added; review PRD updated (second `## 10` is now `10A`).
+**Gates:** type-check, lint, circular clean; 463 unit tests (up from 371); 8/8 Cypress e2e incl. new `spacedreview.cy.ts`; replay snapshot differs from baseline only by the new `srs_test` key; `make pipeline` reports no SpoonFeeder issues.
+**Blocked:** none. Notes: draft save/resume (`saveDraftState`) is not wired anywhere in the app, so there is no resume path to guard; Due unlocking relies on the session's highest-reached index, so the badge reads 0 in a fresh browser session until the learner advances.
+**Next session:** consider persisting highest-reached beyond the session, a per-module mastery view, and NGN-type review.
+
+---

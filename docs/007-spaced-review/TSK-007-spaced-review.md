@@ -2,7 +2,7 @@
 title: "TSK-007: Spaced Review — Per-Exercise Scheduling & Due Reviews"
 prd: "PRD-007-spaced-review.md"
 created: "2026-11-24"
-status: "In Progress"
+status: "Done"
 ---
 
 ## Setup
@@ -70,6 +70,6 @@ status: "In Progress"
 - [x] **T-920** Run `yarn test:e2e` against the dev server on :9000 — 0 failures
 - [x] **T-930** Record a post-change snapshot with `yarn test:e2e:snapshot` and diff against the T-005 baseline using the T-004 stable differ; the only differences are the new `srs_<courseName>` key and the extended review-record schema
 - [x] **T-940** Manual smoke test: complete a lesson, answer a review item wrong, then correct, reload, and confirm the Due entry and indicator reflect the scheduled dates
-- [ ] **T-950** Confirm the session is on the host, then run `make pipeline` from the workspace root and resolve every open issue for this repo in `/workspace/crucible/dashboard/audit.json`
-- [ ] **T-960** Update `docs/RUN.md` with the session entry, set TSK status to Done, and set the PRD status to Complete in the PRD and `REGISTRY.md`
-- [ ] **T-970** Commit with a detailed message and push with `git push -u origin feat/007-spaced-review`
+- [x] **T-950** Confirm the session is on the host, then run `make pipeline` from the workspace root and resolve every open issue for this repo in `/workspace/crucible/dashboard/audit.json`
+- [x] **T-960** Update `docs/RUN.md` with the session entry, set TSK status to Done, and set the PRD status to Complete in the PRD and `REGISTRY.md`
+- [x] **T-970** Commit with a detailed message and push with `git push -u origin feat/007-spaced-review`
