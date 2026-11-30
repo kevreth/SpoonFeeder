@@ -58,3 +58,12 @@ export const SAMPLE_SIZES: Record<ScopeType, number> = {
 };
 
 export const REVIEWABLE_TYPES = new Set(['mc', 'ma', 'gap', 'sort', 'bool', 'select', 'vocab']);
+
+/** Pseudo-boundary for the Due review scope (PRD-007). */
+export const DUE_BOUNDARY: ReviewBoundary = {
+  slideIndex: 0,
+  scopeKey: 'due',
+  scopeType: 'due',
+  unitIndex: 0,
+  unitName: '',
+};

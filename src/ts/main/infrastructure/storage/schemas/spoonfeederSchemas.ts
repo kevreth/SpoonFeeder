@@ -37,6 +37,9 @@ export const ScheduleEntrySchema = z.object({
   streak: z.number().int().min(0),
 });
 
+/** Highest reached slide index; -1 means nothing reached yet (review PRD §9). */
+export const HighestReachedSchema = z.number().int().min(-1);
+
 export const ScheduleStoreSchema = z.record(z.string(), ScheduleEntrySchema);
 
 export const ReviewRecordArraySchema = z.array(ReviewRecordSchema);
@@ -98,4 +101,9 @@ export function registerReviewSchemas(registry: SchemaRegistry, courseName: stri
 /** Register the spaced-review schedule schema for a course. */
 export function registerScheduleSchema(registry: SchemaRegistry, courseName: string): void {
   registry.register({ key: `srs_${courseName}`, version: 1, schema: ScheduleStoreSchema });
+}
+
+/** Register the durable highest-reached-index schema for a course (PRD-008). */
+export function registerHighestReachedSchema(registry: SchemaRegistry, courseName: string): void {
+  registry.register({ key: `highest_reached_${courseName}`, version: 1, schema: HighestReachedSchema });
 }

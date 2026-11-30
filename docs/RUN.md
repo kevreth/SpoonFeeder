@@ -148,3 +148,12 @@ simulation) — both were blocked on this epic's types.
 **Next session:** consider persisting highest-reached beyond the session, a per-module mastery view, and NGN-type review.
 
 ---
+
+## 2026-12-01 | SpoonFeeder (feat/008-review-state-persistence) | 008-review-state-persistence
+
+**What changed:** The highest-reached slide index is now durable (`localStorage` `highest_reached_<course>`, Zod-validated, only increases) with a one-time reconcile on course load (legacy session value plus a floor from the restored course position), so unlocked scopes and the due badge survive new browser sessions. Review drafts are now written at session start and after every answered slide (all scopes, including Due); on course load the learner is offered Resume or Discard, stale drafts are discarded with a neutral notice, and a draft past the last slide resumes at the summary. Resumed vocab slides keep their `vocab:<term>` schedule key. Review PRD §9, §13.4 and §14.3 updated.
+**Gates:** type-check, lint, circular clean; 484 unit tests; 11/11 Cypress e2e (3 new in `spacedreview.cy.ts`); replay snapshot differs from baseline only by the removed `session.highest_reached_test` key.
+**Blocked:** none.
+**Next session:** per-module mastery view; NGN-type review; `srs_<course>` is written as an empty store on every load (skip when unchanged).
+
+---

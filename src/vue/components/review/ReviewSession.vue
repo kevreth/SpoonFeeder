@@ -35,6 +35,9 @@ import type { SlideInterface } from '../../../ts/main/slide/slideInterface';
 import type { ReviewBoundary, ReviewRecord, ReviewType, SlideResult } from '../../../ts/main/review/reviewTypes';
 import { computeSlideResults } from '../../../ts/main/review/reviewSelector';
 import { recordReviewAnswer } from '../../../ts/main/review/scheduleService';
+import { saveDraftState } from '../../../ts/main/review/reviewStorage';
+import { buildDraft } from '../../../ts/main/review/reviewDraft';
+import { COURSE_NAME } from '../../../ts/main/dataaccess/webstorage/webStorage';
 import { appClock } from '../../../ts/main/infrastructure/storage/storageInit';
 import { EXERCISE_COMPONENTS } from '../exercise/exerciseComponents';
 
@@ -42,6 +45,9 @@ const props = defineProps<{
   slides: SlideInterface[];
   boundary: ReviewBoundary;
   reviewType: ReviewType;
+  /** Resume support (PRD-008): index of the next unanswered slide and results so far. */
+  startIndex?: number;
+  startResults?: SlideResult[];
 }>();
 
 const emit = defineEmits<{
@@ -52,11 +58,35 @@ const emit = defineEmits<{
 // Review drives the same exercise components as the main quiz path, but holds
 // its own slide index and result tally. Unlike the main path, review never
 // calls slide.saveData() — answers must not mutate course progress (ADR-023).
-const currentIndex = ref(0);
-const results = ref<SlideResult[]>([]);
+const currentIndex = ref(Math.min(props.startIndex ?? 0, Math.max(props.slides.length - 1, 0)));
+const results = ref<SlideResult[]>([...(props.startResults ?? [])]);
 const summaryVisible = ref(false);
 const correctCount = ref(0);
 const totalCount = ref(0);
+
+// Persist progress so a refresh can resume (review PRD §13.3). `nextIndex` is the
+// next unanswered slide; slides.length means every slide has been answered.
+function persistDraft(nextIndex: number): void {
+  const courseName = COURSE_NAME.get();
+  if (!courseName) return;
+  void saveDraftState(
+    buildDraft(props.boundary, props.reviewType, props.slides, nextIndex, results.value),
+    courseName,
+  ).catch(() => undefined);
+}
+
+function showSummary(): void {
+  const { correct, total } = computeSlideResults(results.value);
+  correctCount.value = correct;
+  totalCount.value = total;
+  summaryVisible.value = true;
+}
+
+if ((props.startIndex ?? 0) >= props.slides.length) {
+  showSummary(); // every slide was answered before the refresh
+} else {
+  persistDraft(props.startIndex ?? 0);
+}
 const pct = computed(() =>
   totalCount.value > 0 ? Math.round((correctCount.value / totalCount.value) * 100) : 0,
 );
@@ -83,13 +113,11 @@ function handleContinue(): void {
     const correct = evaluation.responses > 0 && evaluation.correct === evaluation.responses;
     void recordReviewAnswer(slide, correct);
   }
+  persistDraft(currentIndex.value + 1);
   if (currentIndex.value < props.slides.length - 1) {
     currentIndex.value++;
   } else {
-    const { correct, total } = computeSlideResults(results.value);
-    correctCount.value = correct;
-    totalCount.value = total;
-    summaryVisible.value = true;
+    showSummary();
   }
 }
 

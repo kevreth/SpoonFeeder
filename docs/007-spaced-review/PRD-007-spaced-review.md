@@ -138,3 +138,5 @@ An external tutoring system examined during this work (see Future Considerations
 - Tuning or replacing the fixed ladder (for example with FSRS) once real usage data exists.
 - Optional learner confidence rating.
 - Flashcard export for `vocab` and `gap` items.
+
+> **Follow-up (PRD-008):** the due-count badge and Due pool now survive new browser sessions because the highest-reached index is durable.
