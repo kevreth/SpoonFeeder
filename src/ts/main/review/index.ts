@@ -19,5 +19,18 @@ export {
   clearDraftState,
   getHighestReachedIndex,
   setHighestReachedIndex,
+  getSchedule,
 } from './reviewStorage';
-export { setPreAdvanceHook, firePreAdvanceHook } from './reviewBridge';
+export { setPreAdvanceHook, firePreAdvanceHook, fireCourseLoaded, fireFirstAnswer } from './reviewBridge';
+export type { ScheduleEntry } from './scheduleLadder';
+export { isMastered } from './scheduleModel';
+export type { DueState } from './dueReview';
+export {
+  DUE_BOUNDARY,
+  getDueState,
+  refreshDueState,
+  subscribeDue,
+  recordReviewAnswer,
+  buildDueReview,
+  installScheduleHooks,
+} from './scheduleService';

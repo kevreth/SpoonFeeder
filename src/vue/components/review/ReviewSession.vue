@@ -34,6 +34,7 @@ import { ref, computed, type Component } from 'vue';
 import type { SlideInterface } from '../../../ts/main/slide/slideInterface';
 import type { ReviewBoundary, ReviewRecord, ReviewType, SlideResult } from '../../../ts/main/review/reviewTypes';
 import { computeSlideResults } from '../../../ts/main/review/reviewSelector';
+import { recordReviewAnswer } from '../../../ts/main/review/scheduleService';
 import { appClock } from '../../../ts/main/infrastructure/storage/storageInit';
 import { EXERCISE_COMPONENTS } from '../exercise/exerciseComponents';
 
@@ -78,6 +79,9 @@ function handleContinue(): void {
       correct: evaluation.correct,
       total: evaluation.responses,
     });
+    // Schedule per answered slide so a quit or refresh keeps the work (PRD-007).
+    const correct = evaluation.responses > 0 && evaluation.correct === evaluation.responses;
+    void recordReviewAnswer(slide, correct);
   }
   if (currentIndex.value < props.slides.length - 1) {
     currentIndex.value++;

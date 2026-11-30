@@ -8,3 +8,6 @@ export interface ReviewLaunchRequest {
 
 export const reviewMenuOpen = ref(false);
 export const reviewLaunchPending = ref<ReviewLaunchRequest | null>(null);
+
+/** Items ready for another look, kept current by the schedule service (PRD-007). */
+export const dueCount = ref(0);

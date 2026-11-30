@@ -1,11 +1,15 @@
 <template>
   <q-btn flat dense icon="menu" class="menuBtn q-mt-xs q-mr-sm q-pt-xs">
+    <q-badge v-if="dueCount > 0" color="info" floating rounded data-cy="due-badge-menu">{{
+      dueCount
+    }}</q-badge>
     <DropList @keyDeleted="emit('keyDeleted')"></DropList>
   </q-btn>
 </template>
 
 <script setup lang="ts">
 import DropList from './menubtn/droplist/DropList.vue';
+import { dueCount } from '../../composables/reviewMenuState';
 
 const emit = defineEmits(['keyDeleted']);
 </script>

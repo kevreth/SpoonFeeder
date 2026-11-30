@@ -28,15 +28,17 @@ export class SaveData {
     return [...(raw as SaveData[])];
   }
 
-  public static async set(txt: string, res: AnswerType, cont: boolean): Promise<void> {
-    if (txt === '') return;
+  /** Resolves true only when a new record was written (first answer for `txt`). */
+  public static async set(txt: string, res: AnswerType, cont: boolean): Promise<boolean> {
+    if (txt === '') return false;
     const saves = await SaveData.get();
-    if (SaveData.doesExist(txt, saves)) return;
+    if (SaveData.doesExist(txt, saves)) return false;
     const save = new SaveData(txt, res, timestampNow(appClock), cont);
     saves.push(save);
     const courseName = COURSE_NAME.get() as string;
     ensureCourseRegistered(courseName);
     await localAsync.set(courseName, saves);
+    return true;
   }
 
   public static async lastSavedItem(): Promise<SaveData> {

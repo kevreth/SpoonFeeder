@@ -1,4 +1,4 @@
-export type ScopeType = 'lesson' | 'unit' | 'course';
+export type ScopeType = 'lesson' | 'unit' | 'course' | 'due';
 export type ReviewType = 'focused' | 'cumulative';
 
 export interface ReviewBoundary {
@@ -54,6 +54,7 @@ export const SAMPLE_SIZES: Record<ScopeType, number> = {
   lesson: 5,
   unit: 10,
   course: Infinity,
+  due: 10,
 };
 
 export const REVIEWABLE_TYPES = new Set(['mc', 'ma', 'gap', 'sort', 'bool', 'select', 'vocab']);

@@ -8,6 +8,28 @@
       <div v-if="loading" class="review-menu-loading">Loading…</div>
       <div v-else-if="scopeItems.length === 0" class="review-menu-empty">No scopes found.</div>
       <div v-else class="review-menu-scopes">
+        <div class="review-scope-row review-due-row" data-cy="review-due-row">
+          <div class="review-scope-left">
+            <div class="review-scope-label">Ready for another look</div>
+            <div v-if="dueRecord" class="review-scope-score" data-cy="review-due-score">
+              {{ dueRecord.correct }}/{{ dueRecord.total }}
+              ({{ scorePct(dueRecord) }}%) · {{ dueReviewCount }}×
+            </div>
+            <div v-if="dueState.dueCount === 0" class="review-scope-score" data-cy="review-due-next">
+              {{ nextDueText }}
+            </div>
+          </div>
+          <div class="review-scope-right">
+            <button
+              class="review-scope-btn"
+              data-cy="review-launch-due"
+              :disabled="dueState.dueCount === 0"
+              @click="launchDue"
+            >
+              Due ({{ Math.min(dueState.dueCount, DUE_MAX_SIZE) }})
+            </button>
+          </div>
+        </div>
         <div
           v-for="item in scopeItems"
           :key="item.boundary.scopeKey"
@@ -48,13 +70,16 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 import type { ReviewBoundary, ReviewRecord, ScopeType } from '../../../ts/main/review/reviewTypes';
 import { SAMPLE_SIZES } from '../../../ts/main/review/reviewTypes';
 import { buildBoundaryMap, countReviewableExercises } from '../../../ts/main/review/reviewExtractor';
 import { getReviewRecords, getHighestReachedIndex } from '../../../ts/main/review/reviewStorage';
 import { CourseFile } from '../../../ts/main/course/index';
 import { COURSE_NAME } from '../../../ts/main/dataaccess/index';
+import { DUE_BOUNDARY, getDueState } from '../../../ts/main/review/scheduleService';
+import { DUE_MAX_SIZE } from '../../../ts/main/review/scheduleLadder';
+import type { DueState } from '../../../ts/main/review/dueReview';
 import { reviewMenuOpen, reviewLaunchPending } from '../../composables/reviewMenuState';
 
 interface ScopeItem {
@@ -69,6 +94,15 @@ interface ScopeItem {
 
 const loading = ref(true);
 const scopeItems = ref<ScopeItem[]>([]);
+const dueState = ref<DueState>({ dueCount: 0, nextDue: undefined });
+const dueRecord = ref<ReviewRecord | undefined>(undefined);
+const dueReviewCount = ref(0);
+
+const nextDueText = computed(() => {
+  const next = dueState.value.nextDue;
+  if (next === undefined) return 'Nothing scheduled yet — answer a few questions to get started.';
+  return `Nothing ready right now. Next up: ${new Date(next).toLocaleDateString()}`;
+});
 
 onMounted(async () => {
   const course = CourseFile.get();
@@ -81,6 +115,11 @@ onMounted(async () => {
   const bmap = buildBoundaryMap(course);
   const highest = getHighestReachedIndex(courseName);
   const records = await getReviewRecords(courseName);
+
+  const dueRecords = records.filter((r) => r.scopeKey === DUE_BOUNDARY.scopeKey);
+  dueRecord.value = dueRecords[dueRecords.length - 1];
+  dueReviewCount.value = dueRecords.length;
+  dueState.value = await getDueState();
 
   scopeItems.value = bmap.map((boundary) => {
     const locked = highest < boundary.slideIndex;
@@ -126,6 +165,11 @@ function scorePct(record: ReviewRecord): number {
 
 function launch(boundary: ReviewBoundary, type: 'focused' | 'cumulative'): void {
   reviewLaunchPending.value = { boundary, type };
+  reviewMenuOpen.value = false;
+}
+
+function launchDue(): void {
+  reviewLaunchPending.value = { boundary: DUE_BOUNDARY, type: 'focused' };
   reviewMenuOpen.value = false;
 }
 
@@ -265,7 +309,12 @@ function close(): void {
   transition: background 0.15s, border-color 0.15s;
 }
 
-.review-scope-btn:hover {
+.review-scope-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.review-scope-btn:hover:not(:disabled) {
   background: rgba(0, 191, 255, 0.1);
   border-color: rgba(0, 191, 255, 0.6);
 }
