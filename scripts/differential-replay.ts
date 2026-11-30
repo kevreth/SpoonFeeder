@@ -17,16 +17,12 @@ import { execSync } from 'child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import diff from 'microdiff';
+import { normalizeSnapshot, type StorageSnapshot } from './replayNormalize.ts';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const BASELINES_DIR = join(ROOT, 'cypress', 'replay', 'baselines');
 const SNAPSHOT_FILE = join(ROOT, 'cypress', 'replay', 'current-snapshot.json');
 const BASELINE_FILE = join(BASELINES_DIR, 'example.cy.json');
-
-interface StorageSnapshot {
-  local: Record<string, string | null>;
-  session: Record<string, string | null>;
-}
 
 interface ReplayReport {
   timestamp: number;
@@ -88,7 +84,8 @@ if (!existsSync(SNAPSHOT_FILE)) {
 const baseline = loadSnapshot(BASELINE_FILE);
 const current = loadSnapshot(SNAPSHOT_FILE);
 
-const deviations = diff(baseline, current);
+// Volatile wall-clock fields are normalised so only structural changes count.
+const deviations = diff(normalizeSnapshot(baseline), normalizeSnapshot(current));
 const report: ReplayReport = {
   timestamp: Date.now(),
   mode: 'diff',

@@ -2,16 +2,16 @@
 title: "TSK-007: Spaced Review — Per-Exercise Scheduling & Due Reviews"
 prd: "PRD-007-spaced-review.md"
 created: "2026-11-24"
-status: "TODO"
+status: "In Progress"
 ---
 
 ## Setup
 
-- [ ] **T-001** Pull the latest `main` and create branch `feat/007-spaced-review`
-- [ ] **T-002** Read `docs/review.prd.md`, ADR-018, ADR-003, ADR-011 and ADR-026 to confirm constraints before changing the review module
-- [ ] **T-003** Write `docs/adr/027-spaced-review-ladder-and-keying.md` covering the fixed interval ladder versus SM-2/FSRS, correctness-only scheduling versus self-rating, `txt`-based keying with the `vocab:<term>` namespace, the accepted duplicate-`txt` collisions, and why a missed item is due the next local day rather than the same day
-- [ ] **T-004** Make the differential-replay differ timestamp-stable: in `scripts/differential-replay.ts`, normalise volatile fields (`ts`, `lastSeen`, `due`, review `date`) before comparing, with a test; confirm `yarn test:diff` passes on clean `main`
-- [ ] **T-005** Record a baseline storage snapshot with `yarn test:e2e:snapshot` and re-record the stored baseline with the stable differ, before any feature code changes (ADR-015)
+- [x] **T-001** Pull the latest `main` and create branch `feat/007-spaced-review`
+- [x] **T-002** Read `docs/review.prd.md`, ADR-018, ADR-003, ADR-011 and ADR-026 to confirm constraints before changing the review module
+- [x] **T-003** Write `docs/adr/027-spaced-review-ladder-and-keying.md` covering the fixed interval ladder versus SM-2/FSRS, correctness-only scheduling versus self-rating, `txt`-based keying with the `vocab:<term>` namespace, the accepted duplicate-`txt` collisions, and why a missed item is due the next local day rather than the same day
+- [x] **T-004** Make the differential-replay differ timestamp-stable: in `scripts/differential-replay.ts`, normalise volatile fields (`ts`, `lastSeen`, `due`, review `date`) before comparing, with a test; confirm `yarn test:diff` passes on clean `main`
+- [x] **T-005** Record a baseline storage snapshot with `yarn test:e2e:snapshot` and re-record the stored baseline with the stable differ, before any feature code changes (ADR-015)
 
 ## Schedule model and storage
 
