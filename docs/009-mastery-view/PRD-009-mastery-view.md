@@ -28,7 +28,7 @@ PRD-007 tracks every exercise on a six-box ladder and derives "mastered" (box 5 
 
 ## Terminology
 
-The review menu groups exercises by **lesson** and **unit**. The course tree also has a literal `module` division level that the review boundary map passes through without producing a scope. In this PRD "module" in the title and in learner-facing discussion means the scopes the menu already shows (lesson, unit, course). No new grouping is introduced. See Open Questions.
+The review menu groups exercises by **lesson** and **unit**. The course tree also has a literal `module` division level that the review boundary map passes through without producing a scope. In this PRD "module" in the title and in learner-facing discussion means the scopes the menu already shows (lesson, unit, course). No new grouping is introduced. The decision is recorded under Decisions.
 
 ## Design
 
@@ -93,11 +93,13 @@ The menu already refreshes due state after each answered slide (`subscribeDue`).
 - e2e: answer items through a lesson and a review, open the menu and assert the lesson row's text and counts change; assert locked rows show no bar. Keep selectors in lockstep (ADR-022).
 - Differential replay (ADR-015): snapshot before and after must be identical.
 
-## Open Questions
+## Decisions
 
-1. **"Module" wording.** Keep the menu's existing lesson/unit/course scopes (assumed here), or surface the course tree's `module` level as its own grouping? The latter needs a new scope type and key format and is a larger change.
-2. **Bucket thresholds.** Is box 3–4 the right line between "learning" and "getting comfortable"? Is the existing mastered rule (box 5, streak ≥ 2) right for display, or should "mastered" be reachable at box 4?
-3. **Locked scopes.** Hidden (assumed) or shown greyed with an item count only?
+Settled with the owner on 2026-12-01 (also logged in `DEC-009.jsonl`):
+
+1. **Grouping.** Use the scopes `ReviewMenu` already shows (lesson, unit, course). The course tree's `module` level is not surfaced; no new scope type or key format.
+2. **Thresholds.** As specified in the bucket table: Learning is box 0–2, Getting comfortable is box 3–4 (or box 5 with a streak below the mastered threshold), Mastered is `isMastered` (box 5, streak ≥ 2). The display uses the stored mastered rule unchanged.
+3. **Locked scopes.** No bar; locked rows keep today's presentation.
 
 ## Future Considerations
 

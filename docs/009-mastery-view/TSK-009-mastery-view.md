@@ -7,7 +7,7 @@ status: "TODO"
 
 ## Setup
 
-- [ ] **T-001** Resolve the PRD's Open Questions with the owner (module wording, bucket thresholds, locked-scope display) and update the PRD
+- [x] **T-001** Resolve the PRD's open questions with the owner (module wording, bucket thresholds, locked-scope display) and update the PRD
 - [ ] **T-002** Pull the latest `main` and create branch `feat/009-mastery-view`
 - [ ] **T-003** Re-read ADR-027, review PRD §9, §10A.1 and §14.4, and `docs/prd.gamification.md` to confirm constraints
 - [ ] **T-004** Record a baseline snapshot with `yarn test:e2e:snapshot` and confirm it matches the stored baseline (ADR-015) before any code changes
