@@ -13,11 +13,20 @@
     @skip="onPromptChoice('skip')"
     @start="onPromptChoice"
   />
+  <ReviewResumePrompt
+    v-if="draftOffer"
+    :label="draftOffer.label"
+    :mode="draftOffer.mode"
+    @resume="onResumeDraft"
+    @discard="onDiscardDraft"
+  />
   <ReviewSession
     v-if="showSession && currentBoundary && reviewSlides.length > 0"
     :slides="reviewSlides"
     :boundary="currentBoundary"
     :review-type="currentReviewType"
+    :start-index="resumeIndex"
+    :start-results="resumeResults"
     @complete="onSessionComplete"
     @quit="onSessionQuit"
   />
@@ -83,17 +92,22 @@ import {
   AudioPlayer,
   MUTE,
 } from '../mediator';
-import type { ReviewBoundary, ReviewRecord, ReviewType, AnswerType } from '../mediator';
+import type { ReviewBoundary, ReviewRecord, ReviewType, AnswerType, SlideResult } from '../mediator';
+import type { ReviewDraftState } from '../../ts/main/review/reviewTypes';
 import { reviewLaunchPending, dueCount } from '../composables/reviewMenuState';
 import {
   buildDueReview,
   installScheduleHooks,
   refreshDueState,
   subscribeDue,
+  subscribeDraftOffer,
+  restoreDraft,
+  describeDraft,
 } from '../../ts/main/review/index';
 import CourseSelector from '../components/menuoverlay/menubtn/droplist/courseselector/CourseSelector.vue';
 import ReviewPrompt from '../components/review/ReviewPrompt.vue';
 import ReviewSession from '../components/review/ReviewSession.vue';
+import ReviewResumePrompt from '../components/review/ReviewResumePrompt.vue';
 import type { SlideInterface } from '../../ts/main/slide/slideInterface';
 import { SAMPLE_SIZES } from '../../ts/main/review/reviewTypes';
 import { useSlideStore } from '../stores/slideStore';
@@ -167,6 +181,44 @@ const focusedCount = ref(0);
 const cumulativeCount = ref(0);
 const promptTitle = ref('');
 
+// Resume support (PRD-008)
+const resumeIndex = ref<number | undefined>(undefined);
+const resumeResults = ref<SlideResult[] | undefined>(undefined);
+const draftOffer = ref<{ draft: ReviewDraftState; label: string; mode: 'offer' | 'stale' } | null>(
+  null,
+);
+
+subscribeDraftOffer((draft) => {
+  if (showSession.value) return;
+  draftOffer.value = { draft, label: describeDraft(draft), mode: 'offer' };
+});
+
+function onDiscardDraft(): void {
+  draftOffer.value = null;
+  const courseName = COURSE_NAME.get();
+  if (courseName) void clearDraftState(courseName);
+}
+
+function onResumeDraft(): void {
+  const offer = draftOffer.value;
+  const course = CourseFile.get();
+  if (!offer || !course) return;
+  const restored = restoreDraft(offer.draft, course);
+  if (!restored) {
+    const courseName = COURSE_NAME.get();
+    if (courseName) void clearDraftState(courseName);
+    draftOffer.value = { ...offer, mode: 'stale' };
+    return;
+  }
+  draftOffer.value = null;
+  reviewSlides.value = restored.slides;
+  currentBoundary.value = restored.boundary;
+  currentReviewType.value = restored.reviewType;
+  resumeIndex.value = restored.currentIndex;
+  resumeResults.value = restored.results;
+  showSession.value = true;
+}
+
 let _resolvePrompt: ((choice: 'skip' | ReviewType) => void) | null = null;
 let _resolveSession: (() => void) | null = null;
 
@@ -239,6 +291,8 @@ async function runReviewSession(boundary: ReviewBoundary, type: ReviewType): Pro
     const saves = await SaveData.get();
     sampled = sampleExercises(pool, saves, boundary.scopeType);
   }
+  resumeIndex.value = undefined;
+  resumeResults.value = undefined;
   reviewSlides.value = sampled;
   currentReviewType.value = type;
   currentBoundary.value = boundary;
@@ -252,7 +306,11 @@ async function runReviewSession(boundary: ReviewBoundary, type: ReviewType): Pro
 function onSessionComplete(record: ReviewRecord): void {
   showSession.value = false;
   const courseName = COURSE_NAME.get();
-  if (courseName) void appendReviewRecord(record, courseName).then(() => refreshDueState());
+  if (courseName) {
+    void clearDraftState(courseName)
+      .then(() => appendReviewRecord(record, courseName))
+      .then(() => refreshDueState());
+  }
   _resolveSession?.();
   _resolveSession = null;
 }

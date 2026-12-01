@@ -142,6 +142,8 @@ Reviews are gated. A scope is **locked** until the user completes it; a locked s
 
 Completion is determined from the boundary map. A scope is complete when the user's highest reached slide index is ≥ the boundary's slide index.
 
+The highest reached index is **durable** (PRD-008): it is stored in `localStorage` as `highest_reached_<courseName>` and only ever increases, so completed scopes stay unlocked across browser sessions. On course load it is reconciled once: a legacy `sessionStorage` value is carried over, and the index is raised to the learner's restored course position (the last saved slide, or the one after it once continued). "Start over" clears it with the rest of `localStorage`.
+
 Answering exercises is not required for completion; progressing through the content is sufficient. This matches how the automatic prompt is triggered.
 
 ### 9.2 Effect on Automatic Prompts
@@ -288,7 +290,7 @@ On course load, if a draft session exists in storage for the current course, the
 > - [ ] Resume
 > - [ ] Discard
 
-Selecting **Resume** restores the session from the stored state and continues from the current slide index.
+Selecting **Resume** restores the session from the stored state and continues from the current slide index. If the course has changed so that the draft's slides or scope no longer exist, the draft is discarded, a telemetry event is emitted, and the learner is told in neutral wording that it could not be restored. A draft whose index is past the last slide (every slide answered, summary not yet dismissed) resumes directly at the score summary.
 
 Selecting **Discard** clears the draft session from storage and proceeds with normal course navigation. No `ReviewRecord` is written.
 
@@ -372,6 +374,7 @@ Non-vocab slides are reconstructed on resume by looking up `sourceTxt` in the li
 |---|---|---|
 | `reviews_<courseName>` | `ReviewRecord[]` — completed sessions | Append-only; never cleared |
 | `review_draft_<courseName>` | `ReviewDraftState` — one in-progress session | Written per slide advance; cleared on completion or discard |
+| `highest_reached_<courseName>` | `number` — highest slide index reached (PRD-008) | Only increases; cleared by Start Over |
 | `srs_<courseName>` | `Record<string, ScheduleEntry>` — per-exercise box and due date (PRD-007) | Updated per answered slide; pruned of orphans on course load |
 
 ### 14.4 Scope Key Format

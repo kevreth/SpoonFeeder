@@ -19,6 +19,7 @@ export {
   clearDraftState,
   getHighestReachedIndex,
   setHighestReachedIndex,
+  reconcileHighestReached,
   getSchedule,
 } from './reviewStorage';
 export { setPreAdvanceHook, firePreAdvanceHook, fireCourseLoaded, fireFirstAnswer } from './reviewBridge';
@@ -34,3 +35,6 @@ export {
   buildDueReview,
   installScheduleHooks,
 } from './scheduleService';
+export { buildDraft, restoreDraft, describeDraft } from './reviewDraft';
+export type { RestoredReview } from './reviewDraft';
+export { subscribeDraftOffer } from './scheduleService';

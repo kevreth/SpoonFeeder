@@ -1,5 +1,5 @@
-import { localAsync, appRegistry } from '../infrastructure/storage/storageInit';
-import { registerReviewSchemas, registerScheduleSchema } from '../infrastructure/storage/schemas/spoonfeederSchemas';
+import { localAsync, localSync, appRegistry } from '../infrastructure/storage/storageInit';
+import { registerReviewSchemas, registerScheduleSchema, registerHighestReachedSchema } from '../infrastructure/storage/schemas/spoonfeederSchemas';
 import type { ReviewRecord, ReviewDraftState } from './reviewTypes';
 import type { ScheduleEntry } from './scheduleLadder';
 
@@ -55,15 +55,51 @@ export async function clearDraftState(courseName: string): Promise<void> {
   await localAsync.remove(`review_draft_${courseName}`);
 }
 
-export function getHighestReachedIndex(courseName: string): number {
-  const raw = sessionStorage.getItem(`highest_reached_${courseName}`);
-  return raw !== null ? parseInt(raw, 10) : -1;
+function highestKey(courseName: string): string {
+  return `highest_reached_${courseName}`;
 }
 
+function ensureHighestRegistered(courseName: string): void {
+  if (appRegistry.getSchema(highestKey(courseName)) === undefined) {
+    registerHighestReachedSchema(appRegistry, courseName);
+  }
+}
+
+function readLegacySessionIndex(courseName: string): number {
+  const raw = sessionStorage.getItem(highestKey(courseName));
+  const n = raw !== null ? parseInt(raw, 10) : NaN;
+  return Number.isNaN(n) ? -1 : n;
+}
+
+/**
+ * Highest slide index the learner has reached, durable across sessions
+ * (PRD-008). Until a durable value exists, a legacy sessionStorage value from
+ * before this change is honoured. -1 when nothing has been reached.
+ */
+export function getHighestReachedIndex(courseName: string): number {
+  ensureHighestRegistered(courseName);
+  const stored = localSync.get<number>(highestKey(courseName));
+  return stored !== undefined ? stored : readLegacySessionIndex(courseName);
+}
+
+/** Only ever increases. */
 export function setHighestReachedIndex(index: number, courseName: string): void {
+  if (index > getHighestReachedIndex(courseName)) {
+    localSync.set(highestKey(courseName), index);
+  }
+}
+
+/**
+ * One-time carry-over on course load: persist any legacy session value and
+ * raise the index to the learner's restored course position, so learners with
+ * prior progress are not locked out after upgrade.
+ */
+export function reconcileHighestReached(courseName: string, restoredFloor: number): void {
+  ensureHighestRegistered(courseName);
   const current = getHighestReachedIndex(courseName);
-  if (index > current) {
-    sessionStorage.setItem(`highest_reached_${courseName}`, String(index));
+  const next = Math.max(current, restoredFloor);
+  if (next > -1 && localSync.get<number>(highestKey(courseName)) !== next) {
+    localSync.set(highestKey(courseName), next);
   }
 }
 

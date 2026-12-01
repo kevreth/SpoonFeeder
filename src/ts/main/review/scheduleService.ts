@@ -7,8 +7,15 @@ import { appClock, appTelemetry } from '../infrastructure/storage/storageInit';
 import { RealRng } from '../infrastructure/random/RealRng';
 import type { Rng } from '../infrastructure/random/Rng';
 import { buildBoundaryMap, extractPool } from './reviewExtractor';
-import { getHighestReachedIndex, getSchedule, updateSchedule } from './reviewStorage';
-import type { ReviewBoundary } from './reviewTypes';
+import {
+  getDraftState,
+  getHighestReachedIndex,
+  getSchedule,
+  reconcileHighestReached,
+  updateSchedule,
+} from './reviewStorage';
+import { Json } from '../dataaccess/saveData/saveFile';
+import { DUE_BOUNDARY } from './reviewTypes';
 import { buildKeyIndex, scheduleKeyFor, type KeyIndex } from './scheduleKeys';
 import { applyAnswer } from './scheduleModel';
 import { pruneOrphans, reportDuplicateKeys, seedSchedule } from './scheduleSync';
@@ -19,7 +26,7 @@ import {
   selectDue,
   type DueState,
 } from './dueReview';
-import { DUE_SCOPE_KEY } from './scheduleLadder';
+import type { ReviewDraftState } from './reviewTypes';
 import { setCourseLoadedHook, setFirstAnswerHook } from './reviewBridge';
 
 const rng: Rng = new RealRng();
@@ -32,13 +39,16 @@ export function subscribeDue(fn: DueListener): () => void {
   return () => listeners.delete(fn);
 }
 
-export const DUE_BOUNDARY: ReviewBoundary = {
-  slideIndex: 0,
-  scopeKey: DUE_SCOPE_KEY,
-  scopeType: 'due',
-  unitIndex: 0,
-  unitName: '',
-};
+type DraftListener = (draft: ReviewDraftState) => void;
+const draftListeners = new Set<DraftListener>();
+
+/** Notified once per course load when an unfinished review draft exists (PRD-008). */
+export function subscribeDraftOffer(fn: DraftListener): () => void {
+  draftListeners.add(fn);
+  return () => draftListeners.delete(fn);
+}
+
+export { DUE_BOUNDARY };
 
 interface Indexes {
   full: KeyIndex;
@@ -77,17 +87,35 @@ export async function refreshDueState(): Promise<DueState> {
   return state;
 }
 
+/**
+ * Slide index the learner has already reached, from their last saved answer:
+ * that slide, or the one after it once they continued past it. -1 if unknown.
+ */
+export function restoredFloor(saves: SaveData[]): number {
+  const last = saves[saves.length - 1];
+  if (!last) return -1;
+  try {
+    const idx = Json.findMatchingSlide(last.txt);
+    return idx < 0 ? -1 : idx + (last.cont ? 1 : 0);
+  } catch {
+    return -1; // slide list not available
+  }
+}
+
 /** Seed from SaveData, prune orphans, report duplicates. Runs once per successful course load. */
 export async function onCourseLoaded(course: Course): Promise<void> {
   const courseName = COURSE_NAME.get();
   if (!courseName) return;
+  const saves = await SaveData.get();
+  reconcileHighestReached(courseName, restoredFloor(saves));
   const { full } = buildIndexes(course, courseName);
   reportDuplicateKeys(full.duplicates, courseName, appTelemetry);
-  const saves = await SaveData.get();
   await updateSchedule(courseName, (store) =>
     pruneOrphans(seedSchedule(store, full, saves, appClock.now()), full),
   );
   await refreshDueState();
+  const draft = await getDraftState(courseName);
+  if (draft) draftListeners.forEach((fn) => fn(draft));
 }
 
 /** Review-session answer: always applies the transition. */

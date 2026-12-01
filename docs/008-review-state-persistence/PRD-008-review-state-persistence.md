@@ -2,7 +2,7 @@
 title: "PRD-008: Review State Persistence — Durable Unlocking & Draft Resume"
 repo: "spoonfeeder/SpoonFeeder"
 created: "2026-12-01"
-status: "Active"
+status: "Complete"
 priority: "Medium — closes two gaps left by PRD-007 and ADR-018"
 ---
 
@@ -37,7 +37,7 @@ Two pieces of review state do not survive what learners actually do.
 - Reads and writes go through `reviewStorage.ts`; `getHighestReachedIndex` / `setHighestReachedIndex` keep their names and signatures so `IndexPage.vue`, `ReviewMenu.vue` and `scheduleService.ts` need no call-site changes beyond tests.
 - **Migration, at first read per course:** if no durable value exists, take the legacy `sessionStorage` value (if any), and floor it with the position derived from the restored course progress (see below). Persist the result. The legacy session key is then ignored.
 - **Floor from restored progress:** learners who finished lessons before this epic shipped have nothing stored. The course already restores the learner's slide position on load from `SaveData`; on course load the highest reached index is raised to that restored position if it is higher. The exact source of the restored index is confirmed in T-020.
-- The key is user progress, not a derived cache, so it is never pruned and never cleared by schedule or review resets. "Start over" behaviour (`startOver.ts`) must clear it alongside course `SaveData`; confirmed in T-040.
+- The key is user progress, not a derived cache, so it is never pruned and never cleared by schedule or review resets. "Start over" (`startOver.ts`) calls `localStorage.clear()`, so it clears the key with everything else (confirmed in T-040).
 
 ### Draft persistence
 
@@ -62,7 +62,7 @@ New learner-facing copy follows `docs/prd.gamification.md`: neutral and encourag
 - Discard and Quit leave no draft; a stale draft is discarded without an error.
 - Due reviews can be resumed.
 - No change to course YAML, `SaveData` shape, or the unlock rule.
-- `make` passes (lint, type-check, unit tests, coverage), Cypress e2e passes, and the replay snapshot differs from the baseline only by the moved `highest_reached_<course>` key (session → local).
+- `make` passes (lint, type-check, unit tests, coverage), Cypress e2e passes, and the replay snapshot differs from the baseline only by the removed `session.highest_reached_<course>` key (the journey ends with Start Over, which clears the new durable `localStorage` key).
 
 ## Testing
 
@@ -71,7 +71,7 @@ New learner-facing copy follows `docs/prd.gamification.md`: neutral and encourag
 - Idempotence test: resume at `currentIndex` leaves the schedule unchanged for answered slides.
 - Component tests for the resume prompt (offered, resume, discard) and for `ReviewMenu` unlock state sourced from the durable index.
 - e2e: answer part of a review, reload, resume and complete; and a new-session check that a completed lesson's scope is unlocked and the due badge appears (seed storage as needed; keep selectors in lockstep per ADR-022).
-- Differential replay snapshot (ADR-015) before and after, using the timestamp-stable differ, to confirm only the intended key moved.
+- Differential replay snapshot (ADR-015) before and after, using the timestamp-stable differ, to confirm only the intended key changed.
 
 ## Future Considerations
 

@@ -121,6 +121,32 @@ function playLesson1() {
   cy.get('[data-cy="continue"]', { timeout: 8000 }).should('be.visible');
 }
 
+// First main-course answers created schedule entries. Keep only the two simple
+// MC items and make them due in the past (nothing answered today is due today).
+function seedTwoDueItems() {
+  cy.then(() => {
+    const keys = Object.keys(readSchedule()).filter(
+      (k) => k.includes('Choose the bus') || k.includes('periodic table'),
+    );
+    expect(keys).to.have.length(2);
+    const seeded: Record<string, Entry> = {};
+    keys.forEach((k) => {
+      seeded[k] = { key: k, box: 1, streak: 1, lastSeen: 1000, due: 2000 };
+    });
+    localStorage.setItem('srs_test', JSON.stringify({ version: 1, data: seeded }));
+  });
+}
+
+function answerDueSlide() {
+  cy.get('[data-cy="review-slide"]', { timeout: 8000 }).should('be.visible');
+  cy.get('[data-cy="review-slide"]').then(($slide) => {
+    // bus -> correct (option 0); periodic table -> wrong (option 1)
+    const pick = $slide.text().includes('periodic table') ? 1 : 0;
+    cy.get(`[data-cy="review-slide"] [data-cy="option-${pick}"]`).click();
+    cy.get('[data-cy="review-slide"] [data-cy="continue"]').should('be.visible').click();
+  });
+}
+
 function openDueMenu() {
   cy.get('.menuBtn').click();
   cy.contains('.dropItem', 'Reviews').click();
@@ -136,21 +162,7 @@ describe('Spaced review — Due flow', () => {
   it('schedules answers, runs a Due review, and updates due state', () => {
     playLesson1();
 
-    // First main-course answers created schedule entries.
-    cy.then(() => {
-      const sched = readSchedule();
-      const keys = Object.keys(sched).filter(
-        (k) => k.includes('Choose the bus') || k.includes('periodic table'),
-      );
-      expect(keys).to.have.length(2);
-
-      // Keep only the two simple MC items, make them due in the past.
-      const seeded: Record<string, Entry> = {};
-      keys.forEach((k) => {
-        seeded[k] = { key: k, box: 1, streak: 1, lastSeen: 1000, due: 2000 };
-      });
-      localStorage.setItem('srs_test', JSON.stringify({ version: 1, data: seeded }));
-    });
+    seedTwoDueItems();
 
     openDueMenu();
     cy.get('[data-cy="review-launch-due"]').should('not.be.disabled').and('contain.text', 'Due (2)');
@@ -189,6 +201,61 @@ describe('Spaced review — Due flow', () => {
     cy.get('[data-cy="review-launch-due"]').should('be.disabled');
     cy.get('[data-cy="review-due-next"]').should('contain.text', 'Next up');
     cy.get('[data-cy="review-due-score"]').should('contain.text', '1/2');
+  });
+});
+
+describe('Review state persistence (PRD-008)', () => {
+  beforeEach(() => {
+    cy.clearLocalStorage();
+    cy.clearCookies();
+  });
+
+  it('keeps completed scopes unlocked in a new browser session', () => {
+    playLesson1();
+    seedTwoDueItems();
+    cy.then(() => sessionStorage.clear()); // simulate a fresh session
+    cy.reload();
+    cy.get('[data-cy="continue"], [data-cy="option-0"]', { timeout: 20000 }).should('exist');
+    cy.get('[data-cy="due-badge-menu"]', { timeout: 8000 }).should('contain.text', '2');
+    openDueMenu();
+    cy.get('[data-cy="review-launch-due"]').should('not.be.disabled').and('contain.text', 'Due (2)');
+  });
+
+  it('resumes an interrupted review after a refresh', () => {
+    playLesson1();
+    seedTwoDueItems();
+    openDueMenu();
+    cy.get('[data-cy="review-launch-due"]').click();
+    cy.get('[data-cy="review-session"]', { timeout: 8000 }).should('exist');
+    answerDueSlide(); // first of two
+
+    cy.reload();
+    cy.get('[data-cy="review-resume"]', { timeout: 20000 }).should('be.visible');
+    cy.get('[data-cy="review-resume-text"]').should('contain.text', 'unfinished review');
+    cy.get('[data-cy="review-resume-confirm"]').click();
+
+    cy.get('[data-cy="review-session"]', { timeout: 8000 }).should('exist');
+    answerDueSlide(); // the remaining one only
+    cy.get('[data-cy="review-summary"]', { timeout: 12000 }).should('contain.text', '/ 2');
+    cy.get('[data-cy="review-done"]').click();
+
+    cy.then(() => {
+      expect(localStorage.getItem('review_draft_test')).to.eq(null);
+      const records = JSON.parse(localStorage.getItem('reviews_test') as string).data;
+      expect(records.filter((r: { scopeKey: string }) => r.scopeKey === 'due')).to.have.length(1);
+    });
+  });
+
+  it('discarding a draft clears it', () => {
+    playLesson1();
+    seedTwoDueItems();
+    openDueMenu();
+    cy.get('[data-cy="review-launch-due"]').click();
+    answerDueSlide();
+    cy.reload();
+    cy.get('[data-cy="review-resume-discard"]', { timeout: 20000 }).click();
+    cy.get('[data-cy="review-resume"]').should('not.exist');
+    cy.then(() => expect(localStorage.getItem('review_draft_test')).to.eq(null));
   });
 });
 

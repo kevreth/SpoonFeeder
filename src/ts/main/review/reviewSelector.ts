@@ -170,6 +170,8 @@ export function deserializeSlides(
     slide.ans = (s.vocabAns ?? '') as AnswerType;
     slide.o = s.vocabOptions ?? [];
     slide.isExercise = true;
+    // Same marker as vocabToMcForReview so scheduling keys resumed vocab by term.
+    (slide as unknown as Record<string, unknown>)['_vocabReview'] = true;
     return slide;
   });
 }
