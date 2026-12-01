@@ -157,3 +157,12 @@ simulation) — both were blocked on this epic's types.
 **Next session:** per-module mastery view; NGN-type review; `srs_<course>` is written as an empty store on every load (skip when unchanged).
 
 ---
+
+## 2026-12-01 | SpoonFeeder (chore/post-vue-cleanup) | post-008 cleanup
+
+**What changed:** `updateSchedule` no longer writes an empty `srs_<course>` store when nothing was stored and nothing was added (a store emptied by pruning is still persisted). Replay baseline re-recorded: it drops `srs_test` and the session `highest_reached_test` (the latter was left over from 008, which moved the index to `localStorage`, where Start Over clears it). `CLAUDE.md` "Adding a New Exercise Type" rewritten for the Vue conversion (no `createHtml*`/strategy registration; components map in `exerciseComponents.ts`). Verified `postRender` (MathJax/highlight.js) is still used by Vue components and `slidetype/` has no DOM access.
+**Gates:** `make` clean, 486 unit tests; 11/11 Cypress e2e.
+**Blocked:** none. Network was unavailable for `git pull`/push at the time of writing.
+**Next session:** PRD-009 (per-module mastery view).
+
+---

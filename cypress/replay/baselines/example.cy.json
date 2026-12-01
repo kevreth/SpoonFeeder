@@ -1,13 +1,11 @@
 {
   "local": {
-    "test": "{\"version\":1,\"data\":[{\"txt\":\"course 1\",\"result\":\"\",\"ts\":\"20261030173544\",\"cont\":false}]}",
-    "courseName": "{\"version\":1,\"data\":\"test\"}",
-    "srs_test": "{\"version\":1,\"data\":{}}"
+    "test": "{\"version\":1,\"data\":[{\"txt\":\"course 1\",\"result\":\"\",\"ts\":\"20261101013154\",\"cont\":false}]}",
+    "courseName": "{\"version\":1,\"data\":\"test\"}"
   },
   "session": {
     "random": "{\"version\":1,\"data\":\"false\"}",
     "transition": "{\"version\":1,\"data\":\"false\"}",
-    "highest_reached_test": "36",
     "mute": "true"
   }
 }

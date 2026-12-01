@@ -79,22 +79,22 @@ The `COURSE` env var (default: `"test"`) determines which course is loaded at bu
 
 ## Adding a New Exercise Type
 
-Each exercise type is implemented across four files in `src/ts/main/slidetype/types/<name>/`:
+Exercises are split between a framework-agnostic model in `src/ts/main/slidetype/types/<name>/` and a Vue component in `src/vue/components/exercise/`. There is no HTML-rendering code in the TS layer.
 
-1. `slideType<Name>.ts` — extends `Slide`; implements `accept`, `decorate`, `setProperties`, `makeSlides`
-2. `createHtml<Name>.ts` — function that renders the exercise HTML into the DOM
-3. `makeSlidesStrategy<Name>.ts` — function that produces the `SlideInterface[]` set
-4. `factory<Name>.ts` — extends `SlideInitializer`; wires strategies together via `new <Name>(type, CreateHtml.X, MakeSlidesStrategy.X, Evaluate.X, Result.X)`
+1. `slideType<Name>.ts` — extends `Slide`; the slide model (parsing, `setProperties`, `makeSlides`, answer state)
+2. `factory<Name>.ts` — extends `SlideInitializer`; `super('<type>')` and `instance()` returns `new <Name>(this.type, Evaluate.X, Result.X)`
+3. `<Name>Exercise.vue` — the Vue/Quasar component that renders the exercise and records the answer
 
-After adding those four files, register in three places:
-- `slideFactory.ts` — add `new <Name>Factory()` to the `values` array
-- `strategies/createHtmlStrategy.ts` — add the type and static entry to `CreateHtml`
-- `strategies/makeSlidesStrategy.ts` — add the type and static entry to `MakeSlidesStrategy`
-- `slidetype/index.ts` — barrel-export everything
+Then register in:
+- `slidetype/misc/slideFactory.ts` — add `new <Name>Factory()` to the `values` array
+- `src/vue/components/exercise/exerciseComponents.ts` — map the slide type to the component (shared by `IndexPage.vue` and `ReviewSession.vue`)
+- `slidetype/index.ts` — barrel-export the new module
 
 **Strategy enums** (pick one per exercise type):
 - `Evaluate.SIMPLE` (one answer → one boolean) or `Evaluate.GAP` (multiple answers → boolean[])
 - `Result.SIMPLE` (`isEqual`), `Result.CORRELATED` (element-wise array compare), or `Result.UNSUPPORTED` (info slides)
+
+MathJax and highlight.js run through `postRender(document)` (`slidetype/misc/createPageContent/postRender.ts`); call it from the component after the content renders.
 
 ## SlideInterface Fields
 

@@ -150,6 +150,18 @@ describe('schedule storage (srs_<course>)', () => {
     );
     expect(Object.keys(await getSchedule(COURSE)).sort()).toEqual(['a', 'b', 'c', 'd']);
   });
+  it('updateSchedule does not write an empty store when nothing is stored', async () => {
+    const { updateSchedule } = await import('../../main/review/reviewStorage');
+    await updateSchedule(COURSE, (s) => s);
+    expect(localStorage.getItem(`srs_${COURSE}`)).toBeNull();
+  });
+  it('updateSchedule still persists an emptied store (pruned to nothing)', async () => {
+    const { updateSchedule, getSchedule } = await import('../../main/review/reviewStorage');
+    await updateSchedule(COURSE, (s) => ({ ...s, a: e('a') }));
+    await updateSchedule(COURSE, () => ({}));
+    expect(await getSchedule(COURSE)).toEqual({});
+    expect(localStorage.getItem(`srs_${COURSE}`)).not.toBeNull();
+  });
   it('review records accept the due scope', async () => {
     const { appendReviewRecord, getReviewRecords } = await import('../../main/review/reviewStorage');
     await appendReviewRecord({ ...makeRecord('due'), scopeType: 'due' }, COURSE);
