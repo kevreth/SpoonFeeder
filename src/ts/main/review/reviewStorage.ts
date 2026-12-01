@@ -133,7 +133,10 @@ export function updateSchedule(
   fn: (store: ScheduleStore) => ScheduleStore,
 ): Promise<ScheduleStore> {
   const run = scheduleQueue.then(async () => {
-    const next = fn(await getSchedule(courseName));
+    const prev = await getSchedule(courseName);
+    const next = fn(prev);
+    // An empty store carries no information; don't write one on every course load.
+    if (Object.keys(prev).length === 0 && Object.keys(next).length === 0) return next;
     await saveSchedule(next, courseName);
     return next;
   });
