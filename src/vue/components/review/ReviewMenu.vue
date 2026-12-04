@@ -42,6 +42,11 @@
               {{ item.mostRecent.correct }}/{{ item.mostRecent.total }}
               ({{ scorePct(item.mostRecent) }}%) · {{ item.reviewCount }}×
             </div>
+            <MasteryBar
+              v-if="!item.locked && masteryByScope[item.boundary.scopeKey]"
+              :scope-key="item.boundary.scopeKey"
+              :mastery="masteryByScope[item.boundary.scopeKey]"
+            />
           </div>
           <div class="review-scope-right">
             <span v-if="item.locked" class="review-lock-badge">Locked</span>
@@ -77,7 +82,9 @@ import { buildBoundaryMap, countReviewableExercises } from '../../../ts/main/rev
 import { getReviewRecords, getHighestReachedIndex } from '../../../ts/main/review/reviewStorage';
 import { CourseFile } from '../../../ts/main/course/index';
 import { COURSE_NAME } from '../../../ts/main/dataaccess/index';
-import { DUE_BOUNDARY, getDueState } from '../../../ts/main/review/scheduleService';
+import { DUE_BOUNDARY, getDueState, getMasteryByScope } from '../../../ts/main/review/scheduleService';
+import type { ScopeMastery } from '../../../ts/main/review/masteryView';
+import MasteryBar from './MasteryBar.vue';
 import { DUE_MAX_SIZE } from '../../../ts/main/review/scheduleLadder';
 import type { DueState } from '../../../ts/main/review/dueReview';
 import { reviewMenuOpen, reviewLaunchPending } from '../../composables/reviewMenuState';
@@ -95,6 +102,7 @@ interface ScopeItem {
 const loading = ref(true);
 const scopeItems = ref<ScopeItem[]>([]);
 const dueState = ref<DueState>({ dueCount: 0, nextDue: undefined });
+const masteryByScope = ref<Record<string, ScopeMastery>>({});
 const dueRecord = ref<ReviewRecord | undefined>(undefined);
 const dueReviewCount = ref(0);
 
@@ -120,6 +128,7 @@ onMounted(async () => {
   dueRecord.value = dueRecords[dueRecords.length - 1];
   dueReviewCount.value = dueRecords.length;
   dueState.value = await getDueState();
+  masteryByScope.value = await getMasteryByScope();
 
   scopeItems.value = bmap.map((boundary) => {
     const locked = highest < boundary.slideIndex;

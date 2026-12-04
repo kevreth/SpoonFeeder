@@ -167,7 +167,8 @@ class PoolExtractor implements DivisionProcessor<void, PoolCtx, SlideInterface[]
   }
 
   unit_end(ctx: PoolCtx, retval: SlideInterface[], parent: void): void {
-    if (ctx.unitIdx === this.boundary.unitIndex) {
+    // A course boundary carries unitIndex 0 but spans every unit; never stop early for it.
+    if (this.boundary.scopeType !== 'course' && ctx.unitIdx === this.boundary.unitIndex) {
       this.collecting = false;
     }
   }

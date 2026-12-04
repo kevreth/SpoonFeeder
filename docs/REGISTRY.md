@@ -10,4 +10,4 @@
 | [006-nclex-exam-simulation/PRD-006-nclex-exam-simulation.md](006-nclex-exam-simulation/PRD-006-nclex-exam-simulation.md) | PRD-006: NCLEX-RN Practice Exam & Timed Simulation Mode | Deferred |
 | [007-spaced-review/PRD-007-spaced-review.md](007-spaced-review/PRD-007-spaced-review.md) | PRD-007: Spaced Review — Per-Exercise Scheduling & Due Reviews | Complete |
 | [008-review-state-persistence/PRD-008-review-state-persistence.md](008-review-state-persistence/PRD-008-review-state-persistence.md) | PRD-008: Review State Persistence — Durable Unlocking & Draft Resume | Complete |
-| [009-mastery-view/PRD-009-mastery-view.md](009-mastery-view/PRD-009-mastery-view.md) | PRD-009: Mastery View — Per-Lesson and Per-Unit Progress in the Review Menu | Active |
+| [009-mastery-view/PRD-009-mastery-view.md](009-mastery-view/PRD-009-mastery-view.md) | PRD-009: Mastery View — Per-Lesson and Per-Unit Progress in the Review Menu | Complete |

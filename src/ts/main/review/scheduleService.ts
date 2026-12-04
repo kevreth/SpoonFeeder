@@ -17,6 +17,7 @@ import {
 import { Json } from '../dataaccess/saveData/saveFile';
 import { DUE_BOUNDARY } from './reviewTypes';
 import { buildKeyIndex, scheduleKeyFor, type KeyIndex } from './scheduleKeys';
+import { computeScopeMastery, type ScopeMastery } from './masteryView';
 import { applyAnswer } from './scheduleModel';
 import { pruneOrphans, reportDuplicateKeys, seedSchedule } from './scheduleSync';
 import {
@@ -85,6 +86,24 @@ export async function refreshDueState(): Promise<DueState> {
   const state = await getDueState();
   listeners.forEach((fn) => fn(state));
   return state;
+}
+
+/**
+ * Mastery summary per completed scope, keyed by scope key (`u0_l2`, `u1`, `course`).
+ * Locked scopes are omitted (PRD-009). Derived on every call; nothing is stored.
+ */
+export async function getMasteryByScope(): Promise<Record<string, ScopeMastery>> {
+  const ctx = current();
+  if (!ctx) return {};
+  const store = await getSchedule(ctx.courseName);
+  const highest = getHighestReachedIndex(ctx.courseName);
+  const now = appClock.now();
+  const out: Record<string, ScopeMastery> = {};
+  for (const b of buildBoundaryMap(ctx.course)) {
+    if (highest < b.slideIndex) continue;
+    out[b.scopeKey] = computeScopeMastery(store, buildKeyIndex(extractPool(ctx.course, b, 'focused')), now);
+  }
+  return out;
 }
 
 /**

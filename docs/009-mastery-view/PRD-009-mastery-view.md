@@ -2,7 +2,7 @@
 title: "PRD-009: Mastery View — Per-Lesson and Per-Unit Progress in the Review Menu"
 repo: "spoonfeeder/SpoonFeeder"
 created: "2026-12-01"
-status: "Active"
+status: "Complete"
 priority: "Medium — surfaces the schedule PRD-007 already stores"
 ---
 
@@ -49,7 +49,7 @@ The bucket rule is a pure function of the entry; the thresholds live in `schedul
 
 Per scope the view computes `{ total, notStarted, learning, comfortable, mastered, due }`. `due` counts items in the scope that are in the Due pool (same predicate as PRD-007: due on or before now, live, unlocked, not answered today). The sum of the four buckets equals `total`.
 
-Scope membership uses the same boundary map and pool extraction the review menu already uses (`buildBoundaryMap`, `extractPool`). Unit and course rollups are the union of their lessons' items, so a unit's counts equal the sum of its lessons' counts. The exact extraction call that yields a scope's own items (focused versus cumulative) is confirmed in the first implementation task.
+Scope membership uses the same boundary map and pool extraction the review menu already uses (`buildBoundaryMap`, `extractPool`). Each scope is indexed independently from its own pool, so a unit or the course covers the union of its lessons' items. A unit's counts equal the sum of its lessons' counts unless the same key appears in two lessons, in which case it counts once per scope. The exact extraction call that yields a scope's own items (focused versus cumulative) is confirmed in the first implementation task.
 
 ### Presentation
 
@@ -63,19 +63,19 @@ Scope membership uses the same boundary map and pool extraction the review menu 
 
 ### Freshness
 
-The menu already refreshes due state after each answered slide (`subscribeDue`). The mastery summary is recomputed from the same trigger and when the menu opens, from the stored schedule and the current highest-reached index. It is derived, never persisted, and cheap (one pass over at most a few thousand entries); the result is memoised on the schedule object so reopening the menu without changes does no work.
+`ReviewMenu` is a modal overlay that reads its state once when it opens, and nothing is answered while it is open, so the summary is computed from the stored schedule and the current highest-reached index each time the menu opens. It is derived, never persisted, and cheap (a few pool traversals and one pass over the schedule). No subscription or memoisation is needed (DEC-009).
 
 ### Architecture
 
 - New pure module `src/ts/main/review/masteryView.ts`: `bucketFor(entry)`, `computeMastery(store, scopeKeys, now, offset)`, and a per-scope rollup. No storage or DOM access, injected clock and timezone offset like `dueReview.ts`.
-- `scheduleService.ts` gains `getMasteryByScope()` that assembles the schedule, boundary map and key indexes and returns a map keyed by scope key (`u0_l2`, `u1`, `course`; review PRD §14.4), plus a subscription hook alongside `subscribeDue`.
+- `scheduleService.ts` gains `getMasteryByScope()` that assembles the schedule, boundary map and key indexes and returns a map keyed by scope key (`u0_l2`, `u1`, `course`; review PRD §14.4), omitting locked scopes.
 - `ReviewMenu.vue` reads the map; a small presentational component `MasteryBar.vue` renders the bar and text. No other Vue changes.
 - No new storage keys, schemas or migrations.
 
 ## Success Criteria
 
 - Every unlocked lesson, unit and course row in `ReviewMenu` shows a progress bar and a text summary; locked rows are unchanged.
-- For any scope the four bucket counts sum to its total, and a unit's counts equal the sum of its lessons' counts.
+- For any scope the four bucket counts sum to its total, and (absent duplicate keys across lessons) a unit's counts equal the sum of its lessons' counts.
 - After answering a review item correctly enough times to reach mastered, that scope's mastered count increments the next time the menu opens, without a reload.
 - A missed item moves from its previous bucket to Learning (it resets to box 0, per ADR-027).
 - Items removed from the course are not counted (orphans are ignored); duplicate keys count once.

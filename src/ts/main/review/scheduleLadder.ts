@@ -23,6 +23,9 @@ export const INTERVAL_DAYS_BY_BOX: readonly number[] = [1, 3, 7, 14, 30, 60];
 /** Mastered = top box with at least this streak. */
 export const MASTERED_MIN_STREAK = 2;
 
+/** Mastery view (PRD-009): boxes 0..this are shown as "learning"; above it, "getting comfortable". */
+export const LEARNING_MAX_BOX = 2;
+
 export const DUE_DEFAULT_SIZE = 10;
 export const DUE_MAX_SIZE = 20;
 

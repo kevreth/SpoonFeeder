@@ -26,9 +26,12 @@ export { setPreAdvanceHook, firePreAdvanceHook, fireCourseLoaded, fireFirstAnswe
 export type { ScheduleEntry } from './scheduleLadder';
 export { isMastered } from './scheduleModel';
 export type { DueState } from './dueReview';
+export type { MasteryBucket, ScopeMastery } from './masteryView';
+export { bucketFor, computeScopeMastery } from './masteryView';
 export {
   DUE_BOUNDARY,
   getDueState,
+  getMasteryByScope,
   refreshDueState,
   subscribeDue,
   recordReviewAnswer,
