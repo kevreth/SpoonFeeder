@@ -1,4 +1,5 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { muteConsoleError } from '../../support/console';
 import { z } from 'zod';
 import { SyncStorageAdapter } from '../../../main/infrastructure/storage/SyncStorageAdapter';
 import { SchemaRegistry } from '../../../main/infrastructure/storage/schemas/Registry';
@@ -17,6 +18,7 @@ function makeAdapter(target: Storage = localStorage) {
 }
 
 describe('SyncStorageAdapter', () => {
+  afterEach(() => vi.restoreAllMocks());
   beforeEach(() => {
     localStorage.clear();
     sessionStorage.clear();
@@ -40,6 +42,7 @@ describe('SyncStorageAdapter', () => {
   });
 
   it('returns undefined and clears the key on corrupted JSON instead of throwing', () => {
+    muteConsoleError();
     const { adapter, bus } = makeAdapter();
     localStorage.setItem('bad', 'not-json{{{');
     expect(() => adapter.get('bad')).not.toThrow();
@@ -51,6 +54,7 @@ describe('SyncStorageAdapter', () => {
   });
 
   it('returns undefined and clears the key when schema validation fails on read', () => {
+    muteConsoleError();
     const { adapter, registry, bus } = makeAdapter();
     localStorage.setItem('typed', JSON.stringify({ version: 1, data: 'wrong' }));
     registry.register({ key: 'typed', version: 1, schema: z.number() });
@@ -61,6 +65,7 @@ describe('SyncStorageAdapter', () => {
   });
 
   it('returns undefined and clears the key when migration is missing for stale version', () => {
+    muteConsoleError();
     const { adapter, registry, bus } = makeAdapter();
     registry.register({ key: 'migrated', version: 2, schema: z.string() });
     localStorage.setItem('migrated', JSON.stringify({ version: 1, data: 'old' }));

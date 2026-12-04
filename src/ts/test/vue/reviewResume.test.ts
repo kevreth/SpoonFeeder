@@ -34,6 +34,10 @@ function slide(txt: string): SlideInterface {
 
 const boundary = { ...DUE_BOUNDARY };
 
+// ReviewSession renders a Quasar q-icon; Quasar is not installed in these tests, so stub it
+// rather than let Vue warn about an unresolved component on every render.
+const global = { stubs: { 'q-icon': true } };
+
 describe('ReviewSession draft persistence', () => {
   beforeEach(() => {
     localStorage.clear();
@@ -42,7 +46,7 @@ describe('ReviewSession draft persistence', () => {
   });
 
   it('writes a draft on start and after each answered slide', async () => {
-    const w = mount(ReviewSession, { props: { slides: [slide('A'), slide('B')], boundary, reviewType: 'focused' } });
+    const w = mount(ReviewSession, { props: { slides: [slide('A'), slide('B')], boundary, reviewType: 'focused' }, global });
     await flushPromises();
     expect((await getDraftState(COURSE))?.currentIndex).toBe(0);
 
@@ -71,6 +75,7 @@ describe('ReviewSession draft persistence', () => {
           { slideTxt: 'B', correct: 0, total: 1 },
         ],
       },
+      global,
     });
     await flushPromises();
     expect(await getSchedule(COURSE)).toEqual({}); // mounting applied nothing
@@ -87,6 +92,7 @@ describe('ReviewSession draft persistence', () => {
         slides: [slide('A')], boundary, reviewType: 'focused', startIndex: 1,
         startResults: [{ slideTxt: 'A', correct: 1, total: 1 }],
       },
+      global,
     });
     await flushPromises();
     expect(w.get('[data-cy="review-summary"]').text()).toContain('1 / 1');

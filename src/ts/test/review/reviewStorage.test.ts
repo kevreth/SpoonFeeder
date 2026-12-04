@@ -1,4 +1,5 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { muteConsoleError } from '../support/console';
 import { appendReviewRecord, getReviewRecords, getMostRecentRecord, saveDraftState, getDraftState, clearDraftState } from '../../main/review/reviewStorage';
 import type { ReviewRecord, ReviewDraftState } from '../../main/review/reviewTypes';
 
@@ -39,6 +40,7 @@ function makeDraft(): ReviewDraftState {
 }
 
 describe('reviewStorage (integration via real localStorage in jsdom)', () => {
+  afterEach(() => vi.restoreAllMocks());
   beforeEach(() => {
     localStorage.clear();
   });
@@ -127,6 +129,7 @@ describe('schedule storage (srs_<course>)', () => {
     expect(await getSchedule(COURSE)).toEqual({});
   });
   it('corrupt data falls back to an empty store', async () => {
+    muteConsoleError();
     const { getSchedule } = await import('../../main/review/reviewStorage');
     localStorage.setItem(`srs_${COURSE}`, '{not json');
     expect(await getSchedule(COURSE)).toEqual({});
