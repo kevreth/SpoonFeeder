@@ -56,4 +56,4 @@ status: "Done"
 - [x] **T-930** `yarn test:e2e:snapshot` matches the baseline with no deviations (no stored data changed)
 - [x] **T-940** Smoke test: covered by the new Cypress e2e (complete a lesson, seed answers, open the menu, assert bars, text, due line and no bar on the unfinished course); not clicked through by hand
 - [x] **T-950** Run `make pipeline` from the workspace root and resolve every SpoonFeeder issue in `audit.json`
-- [ ] **T-960** Commit and push the branch
+- [x] **T-960** Commit and push the branch (`ef39adf`, merged to `main` as `6d0be67`)
