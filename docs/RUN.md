@@ -184,3 +184,12 @@ simulation) — both were blocked on this epic's types.
 **Next session:** per-scope "review this lesson's due items"; NGN-type review.
 
 ---
+
+## 2026-12-06 | SpoonFeeder (feat/010-imap-overlay) | 010-imap-overlay
+
+**What changed:** `imap` now shows an ordinary image with an invisible SVG overlay of clickable regions (`map`: SVG file, inline SVG, or `shape`/`coords` area list), parsed by `imapOverlay.ts`. `ImapExercise.vue` rewritten (scaling, correct/incorrect marking, restore, Tab/Enter/Space operation, runtime error messages). Legacy id-in-image mode and `@tanem/svg-injector` removed. `test` course migrated, `template` made a working example, nine empty placeholder imap entries removed, schemas documented, e2e selectors moved to `imap-region-<id>` in lockstep. ADR-028 added.
+**Gates:** `make` exit 0 (586 unit tests, no stderr); `make test` (Cypress) exit 0; replay diff 0 deviations.
+**Blocked:** none.
+**Next session:** PRD-011 (label exercise) is unblocked; PRD-012 (title trail) is ready.
+
+---

@@ -2,7 +2,7 @@
 title: "PRD-010: Image Map Overlay — Decouple `imap` From SVG Internals"
 repo: "spoonfeeder/SpoonFeeder"
 created: "2026-12-05"
-status: "Active"
+status: "Complete"
 priority: "1 — prerequisite for PRD-011 (label exercise)"
 ---
 
@@ -16,7 +16,7 @@ The `imap` exercise (GitHub issue #226) finds its clickable regions inside the i
 - The SVG is injected by a third-party library, which is the only reason that dependency exists.
 - The layout the label exercise needs (PRD-011: blanks in an overlay sitting exactly on top of a diagram) is impossible while regions live inside the image.
 
-Eleven courses currently carry one `imap` exercise each (`express`, `spring`, `node`, `react`, `typescript`, `quasar`, `kafka`, `kotlin`, `kubernetes`, `template`, `test`), so the migration surface is small.
+Eleven courses carry an `imap` entry, but only `test` is a real exercise; the other ten are empty placeholders pointing at a folder that no longer exists (see DEC-010). The migration surface is therefore a single exercise.
 
 ## Scope
 
@@ -24,7 +24,7 @@ Eleven courses currently carry one `imap` exercise each (`express`, `spring`, `n
 - A region overlay: a separate SVG layer, the same size as the image and scaled with it, containing the clickable regions. Each region carries an `id`.
 - `img` accepts any SVG or raster image and is displayed as an ordinary image; the exercise no longer reads or modifies it.
 - A new `map` attribute on `imap` slides that supplies the overlay, either inline in `course.yml` or as a path to a separate file.
-- Migrating the eleven existing `imap` exercises, and the example in `src/courses/test/`, to the new format, and removing the old id-in-image mechanism.
+- Migrating the existing `imap` exercise in `src/courses/test/` (and the template example) to the new format, and removing the old id-in-image mechanism.
 - Removing `@tanem/svg-injector` if no other consumer remains.
 - Updating the course template and schema documentation that describe `imap`.
 - Accepting the overlay either as SVG markup or as a list of HTML-image-map-style areas, converted to one internal form.
@@ -74,7 +74,7 @@ The saved response is the clicked region id (a string), compared with `ans` usin
 Resolved with the owner on 2026-12-05 and logged in `DEC-010.jsonl`.
 
 1. **Overlay format.** Accept both an SVG overlay (as issue #226 specifies) and an `<area>`-style list. The list is converted to the overlay form internally.
-2. **Legacy support.** Remove the old id-in-image mode entirely after migrating the eleven existing exercises. All eleven are in this repository, so there are no outside courses to break.
+2. **Legacy support.** Remove the old id-in-image mode entirely after migrating the existing exercise. Everything is in this repository, so there are no outside courses to break.
 3. **Accessibility.** Include a minimal keyboard version: regions are focusable with Tab, activate on Enter or Space, and take an accessible name from an optional name on each region.
 
 ## Success Criteria
@@ -82,7 +82,7 @@ Resolved with the owner on 2026-12-05 and logged in `DEC-010.jsonl`.
 - An `imap` exercise using a raster image and an overlay renders and can be answered correctly and incorrectly.
 - An `imap` exercise using an unmodified SVG (no `class` or `id` edits) renders and can be answered.
 - The overlay stays aligned with the image at different container widths.
-- All eleven existing `imap` exercises and the `test` course example use the new format, and none depends on `class="shape"` inside an image.
+- The `test` course exercise and the `template` example use the new format, the empty placeholders are removed, and none depends on `class="shape"` inside an image.
 - `@tanem/svg-injector` is no longer imported anywhere (and is removed from `package.json` if nothing else uses it).
 - An `imap` exercise whose `map` is an `<area>`-style list renders and scores the same as one whose `map` is an SVG overlay.
 - Every region can be focused with Tab and activated with Enter or Space, and exposes an accessible name.

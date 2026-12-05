@@ -79,7 +79,7 @@ function navigateToLesson1Boundary() {
   doneCy();
   continueCy();
   // imap — ImapExercise (Vue)
-  cy.get('#blue').click();
+  cy.get('[data-cy="imap-region-blue"]').click();
   continueCy();
   // mc bus (click wrong) — ChoiceExercise (Vue)
   chooseOption(1);

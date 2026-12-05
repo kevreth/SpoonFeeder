@@ -186,7 +186,7 @@ The menu also offers a **Due** entry (PRD-007) that samples exercises whose sche
 
 | Type | Reason |
 |---|---|
-| `imap` | Image map interaction requires original image context |
+| `imap` | Review rows are text-only; an image-map question needs its image and overlay (still excluded after PRD-010) |
 | `info` | Not an exercise |
 
 ---

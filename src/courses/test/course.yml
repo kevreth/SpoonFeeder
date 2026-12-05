@@ -64,6 +64,7 @@ units:
       - type: imap
         txt: choose blue svg=blue
         img: 'src/courses/test/imap.svg'
+        map: 'src/courses/test/imap.map.svg'
         ans: blue
       - type: mc
         txt: Choose the bus.

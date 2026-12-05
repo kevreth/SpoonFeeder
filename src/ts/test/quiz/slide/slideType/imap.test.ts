@@ -11,6 +11,7 @@ class Test extends SlideTest {
     param.txt = 'no';
     param.ans = 'no' as AnswerType;
     param.img = 'img';
+    param.map = 'src/courses/test/imap.map.svg';
     param.isExercise = true;
     const testable = test.getTestable() as Imap;
     testable.img = 'img';
@@ -19,6 +20,7 @@ class Test extends SlideTest {
     expect(testable.txt).toEqual(param.txt);
     expect(testable.ans).toEqual(param.ans);
     expect(testable.img).toEqual(param.img);
+    expect(testable.map).toEqual(param.map);
     expect(testable.isExercise).toEqual(param.isExercise);
   }
   protected factory(): Slide {

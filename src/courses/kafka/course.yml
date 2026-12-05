@@ -15,10 +15,6 @@ units:
         q: ''
         o: []
         ans: ''
-      - type: imap
-        txt: ''
-        img: src/svg/test.svg
-        ans: ''
       - type: gap
         text: " (1)  (2)  (3)"
         ans:
