@@ -16,12 +16,13 @@ When a learner reaches a unit, lesson or module title slide, it says only where 
 - Showing a trail of the enclosing course, unit and lesson, with their automatic numbers, on unit, lesson and module title slides.
 - Generating the trail automatically from the course structure. Authors write nothing new.
 - The course title slide is unchanged, as the issue specifies.
+- Translating the trail labels (`CRS`, `UNT`, `LSN`) through the translation system (en-US and zh-CN), with accessible expansions so screen readers say "Course", "Unit" and "Lesson" instead of spelling out the abbreviations.
 
 **Out of scope:**
 - Any overview of the structure *ahead* (a knowledge graph or outline). That is a separate and larger piece of the orientation principle.
 - A persistent header or breadcrumb on exercise slides. This epic covers title slides only.
 - Changes to course YAML, or to how authors name divisions.
-- Internationalizing the "Unit", "Lesson" and "Module" words, unless the owner decides otherwise (see open questions).
+- Translating the existing headings ("Unit 3:", "Lesson 4:", "Module 3"). Their text is the slide's `txt`, which is the save key, so a locale-dependent heading would give each language its own save records and switching language would orphan a learner's title-slide progress. Only the display-only trail can be translated.
 
 ## Design
 
@@ -52,11 +53,13 @@ So the trail is carried separately: the generated title slide gets a new, in-mem
 - The number of slides is unchanged, so the review boundary map and scope detection, which depend on slide positions, are unaffected.
 - `InfoExercise.vue` renders the trail, with long names wrapping and in both light and dark themes.
 
-### Open questions
+### Decisions
 
-1. **Wording.** The issue's example uses abbreviations (`CRS`, `UNT`, `LSN`). The existing title text uses full words ("Unit 3", "Lesson 4"). Which should the trail use? Full words would be consistent with the heading and clearer to new learners.
-2. **Internationalization.** "Unit", "Lesson" and "Module" are currently hard-coded English strings in TypeScript, while the rest of the UI uses translation keys. Should the trail introduce translation keys, or stay consistent with the existing hard-coded words?
-3. **Duplicate titles.** Because saves are keyed by `txt`, two lessons with the same title in different units already share one title-slide save record. This epic neither causes nor fixes that, but the owner may want to decide whether to address it separately.
+Resolved with the owner on 2026-12-05 and logged in `DEC-012.jsonl`.
+
+1. **Wording.** Use the abbreviations from the issue (`CRS`, `UNT`, `LSN`). Because screen readers would otherwise read them as letters, each carries an accessible expansion.
+2. **Translation.** Add translation keys now, for the trail labels only. The headings stay as they are, for the reason given under Scope.
+3. **Duplicate titles.** Two slides with the same title share one save record. This is deliberate: the title is the key so that course authors never have to add keys to slides. It is not a limitation to fix. Authors who want separate records give the slides distinct titles.
 
 ## Success Criteria
 
@@ -64,6 +67,7 @@ So the trail is carried separately: the generated title slide gets a new, in-mem
 - Every title slide's `txt` is identical to its value before this change, and saved records recorded before the change still match.
 - The number and order of slides in every course is unchanged, so review boundaries, progress and the existing end-to-end flows behave as before.
 - The trail never shows a previous course's names after switching courses.
+- The trail labels are translated in en-US and zh-CN, and screen readers announce the full words.
 - The differential replay snapshot shows no deviation.
 - `make` passes.
 
@@ -71,7 +75,7 @@ So the trail is carried separately: the generated title slide gets a new, in-mem
 
 - `JsonProcessor`: the trail for each division level, counters, nested resets between units and lessons, and no state carried across two consecutive courses.
 - That title-slide `txt` values are unchanged for a representative course.
-- `InfoExercise` rendering with and without a trail, with long names, and in both themes.
+- `InfoExercise` rendering with and without a trail, with long names, in both themes, in both locales, and with accessible expansions present.
 - That slide counts and positions, and therefore the review boundary map, are unchanged for the shipped courses.
 - End-to-end coverage that unit, lesson and module title slides display the trail, with selectors kept in lockstep (ADR-022).
 - Differential replay snapshot comparison (ADR-015), which is the check that no saved title-slide record was orphaned.

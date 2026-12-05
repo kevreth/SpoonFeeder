@@ -27,6 +27,8 @@ Eleven courses currently carry one `imap` exercise each (`express`, `spring`, `n
 - Migrating the eleven existing `imap` exercises, and the example in `src/courses/test/`, to the new format, and removing the old id-in-image mechanism.
 - Removing `@tanem/svg-injector` if no other consumer remains.
 - Updating the course template and schema documentation that describe `imap`.
+- Accepting the overlay either as SVG markup or as a list of HTML-image-map-style areas, converted to one internal form.
+- Minimal keyboard operation of regions: focusable, activated with Enter or Space, with an accessible name.
 
 **Out of scope:**
 - Tooling to generate or edit overlays. Authors use a third-party image-map or SVG editor; the course-creator's guide (see CTX-002) is the place to document one.
@@ -54,7 +56,7 @@ The overlay is an SVG document whose `viewBox` equals the image's own coordinate
 
 Regions are invisible until the learner answers. After an answer the chosen region is marked correct or incorrect, as today.
 
-Whether `map` also accepts HTML image-map `<area>` lists (the format most generators output) is an open question below.
+`map` also accepts a list of HTML-image-map-style areas (`shape` plus `coords`, the format most online generators output). It is converted to the same overlay internally, so rendering, scoring and tests share one path. See Decisions below.
 
 ### Behavior preserved
 
@@ -67,11 +69,13 @@ The saved response is the clicked region id (a string), compared with `ans` usin
 - The overlay file must be available offline like every other course asset. How course assets are bundled (the custom plugin in `quasar.config.cjs`) and how `img` paths are resolved today must be confirmed in the first task, and `map` files handled the same way.
 - No new storage keys, schemas or migrations.
 
-### Open questions
+### Decisions
 
-1. **Overlay format.** Accept only SVG overlays (as issue #226 specifies), or also an `<area>`-style list (`shape` plus `coords`) that most online image-map generators produce? The second is friendlier to authors and renders to the same overlay internally.
-2. **Legacy support.** Remove the old id-in-image mode entirely after migrating the eleven exercises (recommended, matching how earlier epics removed legacy paths), or keep it for a deprecation period?
-3. **Accessibility.** Should regions be keyboard-focusable with an accessible name? The accessibility audit was deferred in PRD-001; this epic is a natural place to start but would add scope.
+Resolved with the owner on 2026-12-05 and logged in `DEC-010.jsonl`.
+
+1. **Overlay format.** Accept both an SVG overlay (as issue #226 specifies) and an `<area>`-style list. The list is converted to the overlay form internally.
+2. **Legacy support.** Remove the old id-in-image mode entirely after migrating the eleven existing exercises. All eleven are in this repository, so there are no outside courses to break.
+3. **Accessibility.** Include a minimal keyboard version: regions are focusable with Tab, activate on Enter or Space, and take an accessible name from an optional name on each region.
 
 ## Success Criteria
 
@@ -80,6 +84,8 @@ The saved response is the clicked region id (a string), compared with `ans` usin
 - The overlay stays aligned with the image at different container widths.
 - All eleven existing `imap` exercises and the `test` course example use the new format, and none depends on `class="shape"` inside an image.
 - `@tanem/svg-injector` is no longer imported anywhere (and is removed from `package.json` if nothing else uses it).
+- An `imap` exercise whose `map` is an `<area>`-style list renders and scores the same as one whose `map` is an SVG overlay.
+- Every region can be focused with Tab and activated with Enter or Space, and exposes an accessible name.
 - Saved `imap` answers recorded before this change still restore and score correctly, and the differential replay snapshot shows no deviation.
 - `make` passes.
 
@@ -88,6 +94,8 @@ The saved response is the clicked region id (a string), compared with `ans` usin
 - Overlay parsing and validation: missing `map`, duplicate region ids, an `ans` that matches no region, inline versus file overlays.
 - Region selection and evaluation, including correct and incorrect marking after an answer.
 - Restore after reload, including a response saved before this change.
+- Conversion of `<area>` lists (rect, circle and polygon) to the overlay form, including malformed input.
+- Keyboard operation: tab order, Enter and Space activation, and accessible names.
 - Component rendering with SVG and raster images, and overlay alignment under resizing.
 - End-to-end coverage of an `imap` answer in the `test` course, with selectors kept in lockstep (ADR-022).
 - Differential replay snapshot comparison (ADR-015).
