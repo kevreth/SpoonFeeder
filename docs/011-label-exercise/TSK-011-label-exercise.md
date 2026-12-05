@@ -15,16 +15,17 @@ status: "TODO"
 
 ## Slide model
 
-- [ ] **T-010** Create `slideTypeLabel.ts` in `src/ts/main/slidetype/types/label/`: parse `txt`, `img`, `map`, `o` and `ans`
+- [ ] **T-010** Create `slideTypeLabel.ts` in `src/ts/main/slidetype/types/label/`: parse `txt`, `img`, `map`, `ans` and `distractors`
+- [ ] **T-015** Add the optional `distractors` field to `SlideInterface`
 - [ ] **T-020** Create `factoryLabel.ts` with `super('label')` and `Evaluate.GAP` and `Result.CORRELATED`
-- [ ] **T-030** Add validation: the blank count from the overlay matches the length of `ans`, every `ans` entry is in `o`, and duplicate labels in `o` or `ans` are handled consistently with `gap`
+- [ ] **T-030** Add validation: overlay region ids are exactly `1..N` with `N` equal to the length of `ans`, a distractor never equals an `ans` entry, and repeated labels in `ans` are allowed as in `gap`; map region `k` to `ans[k-1]` by id, not by file order
 - [ ] **T-040** Register the type in `slideFactory.ts` and the `slidetype/index.ts` barrel, and add the matching visitor method in `adocVisitor.ts` if the other types require it
 
 ## Component
 
 - [ ] **T-110** Create `LabelExercise.vue` in `src/vue/components/exercise/`, reusing the overlay renderer from PRD-010, and map `label` to it in `exerciseComponents.ts`
 - [ ] **T-120** Render the label pool across the top, wrapping on narrow screens, and draw each blank with an opaque background over the diagram
-- [ ] **T-125** Order the label pool by the course-wide `RANDOM` setting: shuffled when it is on, authored order otherwise
+- [ ] **T-125** Order the label pool by the course-wide `RANDOM` setting: shuffled when it is on, otherwise `ans` order followed by `distractors`
 - [ ] **T-130** Implement drag-and-drop placement with `vue-draggable-plus`: one label per blank, move between blanks, return to the pool
 - [ ] **T-140** Implement click-to-place as a non-drag path
 - [ ] **T-150** Enforce a minimum touch size for blanks on small screens without moving their position
@@ -45,7 +46,7 @@ status: "TODO"
 
 ## Tests
 
-- [ ] **T-410** Unit tests for the slide model and validation: field parsing, blank count versus `ans`, `ans` entries missing from `o`
+- [ ] **T-410** Unit tests for the slide model and validation: field parsing including `distractors`, region ids exactly `1..N`, region count versus `ans`, a distractor equal to an `ans` entry, and reordered regions still scoring correctly
 - [ ] **T-420** Unit tests for evaluation: all correct, one wrong, a distractor placed, blanks left empty
 - [ ] **T-430** Component tests for placement: drag, click-to-place, swap or return, the counter, restore after reload, and rendering with SVG and raster diagrams at several widths
 - [ ] **T-440** Review and spaced-review tests: eligibility, scoring, draft round-trip and key stability
