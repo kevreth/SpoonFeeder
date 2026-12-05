@@ -2,7 +2,7 @@
 title: "TSK-005: NCLEX-RN Course — Primary Learning Content & NGN Format Unit"
 prd: "PRD-005-nclex-rn-course-content.md"
 created: "2026-08-06"
-status: "In Progress"
+status: "Deferred"
 ---
 
 > **Deferred 2026-11-29.** No further work. Content is retained unverified; T-930 is intentionally left open and will not be completed. See PRD-005.

@@ -2,7 +2,7 @@
 title: "TSK-001: Exercise Rendering — Quasar Conversion & Immediate Quality Fixes"
 prd: "PRD-001-quasar-conversion.md"
 created: "2026-06-05"
-status: "Done (T-180 deferred → epic 003)"
+status: "Done"
 ---
 
 # TSK-001: Exercise Rendering — Quasar Conversion & Immediate Quality Fixes
@@ -202,7 +202,7 @@ Each item is atomic — one branch, one PR. Execute top-to-bottom.
 
 ## Cleanup
 
-- [ ] **T-180** _(deferred → epic 003)_ Remove the npm `jquery` package
+- [x] **T-180** _(completed in epic 003, T-080)_ Remove the npm `jquery` package
   - **Blocked by the review path (ADR-023):** `append`/`empty` are consumed by `createPageContent.ts`, which the review renderer still calls via `slide.makeSlides()`. The npm `jquery` package therefore cannot be removed in epic 001. The `extend → [...]` swap in `saveData.ts`, the re-export cleanups, and removing `jquery`/`@types/jquery` from `package.json` all move to **PRD-003**.
   - (The *global* `lib/jquery.min.js` for course content remains a separate concern — [PRD-002](../002-global-jquery-removal/PRD-002-global-jquery-removal.md).)
 
