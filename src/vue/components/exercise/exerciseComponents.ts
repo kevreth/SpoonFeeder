@@ -5,6 +5,7 @@ import SelectExercise from './SelectExercise.vue';
 import GapExercise from './GapExercise.vue';
 import SortExercise from './SortExercise.vue';
 import ImapExercise from './ImapExercise.vue';
+import LabelExercise from './LabelExercise.vue';
 import BinsExercise from './BinsExercise.vue';
 import ClozeTextExercise from './ClozeTextExercise.vue';
 import ClozeTableExercise from './ClozeTableExercise.vue';
@@ -28,6 +29,7 @@ export const EXERCISE_COMPONENTS: Record<string, Component> = {
   gap: GapExercise,
   sort: SortExercise,
   imap: ImapExercise,
+  label: LabelExercise,
   bins: BinsExercise,
   'cloze-text': ClozeTextExercise,
   'cloze-table': ClozeTableExercise,

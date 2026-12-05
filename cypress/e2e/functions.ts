@@ -55,6 +55,22 @@ export function placeToken(token: number, slot: number) {
   cy.get(`[data-cy="token-${token}"]`).click();
   cy.get(`[data-cy="slot-${slot}"]`).click();
 }
+// label 'Label the blocks by colour' — LabelExercise (Vue), click-to-place.
+// RANDOM is off in e2e, so the pool is ans order (Red, Green, Blue) then Yellow.
+export function answerLabel() {
+  existVisibleNotEmpty('body');
+  cy.get('[data-cy="label-image"]').should('be.visible');
+  elementContains('[data-cy="label-remaining"]', '4');
+  [0, 1, 2].forEach((i) => {
+    cy.get(`[data-cy="label-token-${i}"]`).click();
+    cy.get(`[data-cy="label-slot-${i + 1}"]`).click();
+  });
+  cy.get('[data-cy="label-slot-1"]').should('have.class', 'sf-label-slot--correct');
+  cy.get('[data-cy="label-slot-2"]').should('have.class', 'sf-label-slot--correct');
+  cy.get('[data-cy="label-slot-3"]').should('have.class', 'sf-label-slot--correct');
+  cy.contains('Number correct: 3');
+  continueCy();
+}
 export function continueCy() {
   cy.get('[data-cy="continue"]').should('be.visible').click();
 }
@@ -145,6 +161,8 @@ export function runFullJourney() {
   cy.get('[data-cy="imap-overlay"] [role="button"]').should('have.length', 2);
   cy.get('[data-cy="imap-region-blue"]').click();
   continueCy();
+
+  answerLabel();
 
   // mc 'Choose the bus' — ChoiceExercise (Vue); click car (option 1)
   existVisibleNotEmpty('body');
@@ -243,9 +261,9 @@ export function runFullJourney() {
   cy.contains('ans');
   cy.contains('Mercury');
   cy.contains('H2O');
-  cy.contains('.stat-value', '39');
-  cy.contains('.stat-value', '33');
-  cy.contains('.stat-value', '85%');
+  cy.contains('.stat-value', '42');
+  cy.contains('.stat-value', '36');
+  cy.contains('.stat-value', '86%');
   cy.get('[data-cy="start-over"]').should('be.visible').click();
 
   // After restart, the first slide is the course title (info, Vue)
@@ -331,7 +349,7 @@ export function answerNgnTypes() {
   chooseOption(0);
   chooseOption(1);
   doneCy();
-  continueCyCount(32);
+  continueCyCount(33);
 }
 
 export function skipReviewPrompt() {

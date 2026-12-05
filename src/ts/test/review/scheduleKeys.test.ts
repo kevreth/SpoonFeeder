@@ -9,7 +9,7 @@ const vocab = (n: number) =>
   slide('vocab', 'v', { list: Object.fromEntries(Array.from({ length: n }, (_, i) => [`t${i}`, `d${i}`])) });
 
 describe('scheduleKeyFor', () => {
-  it.each(['mc', 'ma', 'gap', 'sort', 'bool', 'select'])('uses txt for %s', (t) => {
+  it.each(['mc', 'ma', 'gap', 'label', 'sort', 'bool', 'select'])('uses txt for %s', (t) => {
     expect(scheduleKeyFor(slide(t, 'Q'))).toBe('Q');
   });
   it.each(['imap', 'info', 'ema', 'bins', 'cloze-drop', 'matrix-mc', 'bowtie', 'cluster'])(

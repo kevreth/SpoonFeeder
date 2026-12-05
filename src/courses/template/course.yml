@@ -34,6 +34,15 @@ units:
         img: src/courses/template/imap.svg
         map: src/courses/template/imap.map.svg
         ans: blue
+      # label: place labels on a diagram. `img` and `map` work as for imap, but the
+      # map's regions must be numbered 1..N and `ans[k-1]` is the label for region k.
+      # `ans` is also the pool of labels; `distractors` (optional) adds wrong ones.
+      - type: label
+        txt: Label the blocks by colour.
+        img: src/courses/template/label.svg
+        map: src/courses/template/label.map.svg
+        ans: [Red, Green, Blue]
+        distractors: [Yellow]
       - type: gap
         text: " (1)  (2)  (3)"
         ans:

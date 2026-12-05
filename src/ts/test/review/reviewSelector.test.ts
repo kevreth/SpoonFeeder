@@ -142,6 +142,34 @@ describe('sampleExercises', () => {
     expect(result).toHaveLength(1);
   });
 
+  it('keeps label exercises, as real label slides with their pool (PRD-011)', () => {
+    const label = makeSlide('label', 'label-q', {
+      ans: ['A', 'B'] as unknown as SlideInterface['ans'],
+      distractors: ['X'],
+      img: 'd.svg',
+      map: 'd.map.svg',
+    });
+    const result = sampleExercises([makeSlide('mc', 'mc-q'), label], [], 'course', noShuffle);
+    expect(result.map((s) => s.type).sort()).toEqual(['label', 'mc']);
+    const got = result.find((s) => s.type === 'label')!;
+    expect(got.ans).toEqual(['A', 'B']);
+    expect(got.o).toEqual(['A', 'B', 'X']);
+    expect(got.map).toBe('d.map.svg');
+  });
+
+  it('round-trips a label slide through serialize / deserialize by txt', () => {
+    const label = makeSlide('label', 'label-q', {
+      ans: ['A', 'B'] as unknown as SlideInterface['ans'],
+      distractors: ['X'],
+    });
+    const serialized = serializeSlides([label]);
+    expect(serialized[0].sourceTxt).toBe('label-q');
+    const back = deserializeSlides(serialized, [label]);
+    expect(back[0].type).toBe('label');
+    expect(back[0].ans).toEqual(['A', 'B']);
+    expect(back[0].distractors).toEqual(['X']);
+  });
+
   it('expands vocab slides using review direction (term → definition)', () => {
     const vocab = makeVocabSlide({ term1: 'def1', term2: 'def2', term3: 'def3', term4: 'def4' });
     const result = sampleExercises([vocab], [], 'course', noShuffle);

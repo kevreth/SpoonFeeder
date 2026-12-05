@@ -336,6 +336,10 @@ describe('hasReviewableExercises', () => {
     expect(hasReviewableExercises([makeSlide('mc', 'q')])).toBe(true);
   });
 
+  it('returns true for a label exercise (PRD-011)', () => {
+    expect(hasReviewableExercises([makeSlide('label', 'q')])).toBe(true);
+  });
+
   it('returns false when pool contains only imap and info', () => {
     expect(
       hasReviewableExercises([makeSlide('imap', 'q'), makeSlide('info', 'i')]),
@@ -392,6 +396,22 @@ describe('countReviewableExercises', () => {
       {
         name: 'u1',
         lessons: [{ name: 'l1', modules: [{ name: 'm1', exercises: [vocab] }] }],
+      },
+    ]);
+    const boundary = buildBoundaryMap(course).find((b) => b.scopeType === 'lesson')!;
+    expect(countReviewableExercises(course, boundary, 'focused')).toBe(2);
+  });
+
+  it('counts a label exercise once (PRD-011)', () => {
+    const course = buildCourse([
+      {
+        name: 'u1',
+        lessons: [
+          {
+            name: 'l1',
+            modules: [{ name: 'm1', exercises: [makeSlide('label', 'q'), makeSlide('mc', 'q2')] }],
+          },
+        ],
       },
     ]);
     const boundary = buildBoundaryMap(course).find((b) => b.scopeType === 'lesson')!;

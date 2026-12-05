@@ -66,6 +66,12 @@ units:
         img: 'src/courses/test/imap.svg'
         map: 'src/courses/test/imap.map.svg'
         ans: blue
+      - type: label
+        txt: Label the blocks by colour.
+        img: 'src/courses/test/label.svg'
+        map: 'src/courses/test/label.map.svg'
+        ans: [Red, Green, Blue]
+        distractors: [Yellow]
       - type: mc
         txt: Choose the bus.
         o:

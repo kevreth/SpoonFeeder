@@ -25,6 +25,7 @@ export abstract class Slide implements SlideInterface {
   inst = '';
   img = '';
   map: string | ImapArea[] = '';
+  distractors: string[] = [];
   numans = 0;
   list: Map<string, string> = new Map<string, string>();
   set: Array<SlideInterface> = [];

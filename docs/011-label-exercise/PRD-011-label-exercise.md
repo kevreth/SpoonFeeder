@@ -2,8 +2,8 @@
 title: "PRD-011: Diagram Label Exercise (`label`)"
 repo: "spoonfeeder/SpoonFeeder"
 created: "2026-12-05"
-status: "Active"
-priority: "2 (PRD-010 complete; ready)"
+status: "Complete"
+priority: "2"
 ---
 
 ## Problem

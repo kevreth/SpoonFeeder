@@ -1,5 +1,6 @@
 import type { SlideInterface } from '../../slide/index';
 import { BinsFactory } from '../types/bins/factoryBins';
+import { LabelFactory } from '../types/label/factoryLabel';
 import { BoolFactory } from '../types/bool/factoryBool';
 import { BowtieFactory } from '../types/bowtie/factoryBowtie';
 import { ClozeTableFactory } from '../types/clozeTable/factoryClozeTable';
@@ -25,6 +26,7 @@ const values = [
   new GapFactory(),
   new ImapFactory(),
   new InfoFactory(),
+  new LabelFactory(),
   new MaFactory(),
   new MatrixMultiFactory(),
   new MatrixSingleFactory(),

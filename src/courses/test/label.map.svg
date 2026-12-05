@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 100">
+	<rect id="1" aria-label="Left block" x="10" y="30" width="80" height="40"/>
+	<rect id="2" aria-label="Middle block" x="110" y="30" width="80" height="40"/>
+	<rect id="3" aria-label="Right block" x="210" y="30" width="80" height="40"/>
+</svg>
