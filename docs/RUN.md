@@ -167,11 +167,20 @@ simulation) — both were blocked on this epic's types.
 
 ---
 
-## 2026-12-01 | SpoonFeeder (feat/009-mastery-view) | 009-mastery-view
+## 2026-12-01 | SpoonFeeder ef39adf | 009-mastery-view
 
 **What changed:** Mastery view in `ReviewMenu`: each completed lesson, unit and course row shows a segmented progress bar (not started / learning / getting comfortable / mastered), a "N of M mastered" line and, when items are due, "N ready for another look". Derived on read from `srs_<course>` by the pure `masteryView.ts` (`bucketFor`, `computeScopeMastery`); `getMasteryByScope()` in `scheduleService.ts`; `MasteryBar.vue`. Learning/comfortable line is `LEARNING_MAX_BOX = 2` in `scheduleLadder.ts`. Locked scopes show no bar. Review PRD §14.5 updated. **Bug fixed along the way:** `extractPool` for the course boundary stopped after unit 0 (the boundary's `unitIndex` is 0), so the `full` key index used for seeding and orphan pruning only covered the first unit: in multi-unit courses schedule entries for later units were pruned on every course load and "Full course" reviews omitted later units. Fixed with regression tests.
 **Gates:** type-check, lint, circular clean; `make` 516 unit tests, line coverage ~73%; 12/12 Cypress e2e (1 new); replay snapshot differs from baseline only by the masked `ts`; `make pipeline` clean for SpoonFeeder.
 **Blocked:** none. Not clicked through by hand; the e2e covers the flow.
+**Next session:** per-scope "review this lesson's due items"; NGN-type review.
+
+---
+
+## 2026-12-05 | SpoonFeeder 44e8758 | 009-mastery-view closeout
+
+**What changed:** Merged `feat/009-mastery-view` to `main` and cleaned up `make` output. Tests that feed deliberately corrupt data to the storage adapters now mute `console.error` through `muteConsoleError()` in `src/ts/test/support/console.ts` (scoped to those tests, restored in `afterEach`), and `reviewResume.test.ts` stubs `q-icon` instead of warning on every render. `update-browserslist-db` refreshed `caniuse-lite` and `baseline-browser-mapping` in `yarn.lock`. TSK-009 T-960 checked off.
+**Gates:** `make` exits 0 with 516 unit tests and no stderr output; `make test` (full Cypress e2e) passes; `yarn test:diff` reports 0 deviations against the baseline. Run on the lockfile branch before it merged, not re-run on `main` afterwards.
+**Blocked:** none. Merges needed an explicit go-ahead because none of these branches was doc-only.
 **Next session:** per-scope "review this lesson's due items"; NGN-type review.
 
 ---
