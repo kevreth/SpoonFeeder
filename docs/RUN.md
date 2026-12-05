@@ -193,3 +193,13 @@ simulation) — both were blocked on this epic's types.
 **Next session:** PRD-011 (label exercise) is unblocked; PRD-012 (title trail) is ready.
 
 ---
+
+## 2026-12-06 | SpoonFeeder (feat/011-label-exercise) | 011-label-exercise
+
+**What changed:** New `label` exercise: place labels from a pool onto numbered blanks over a diagram, by drag or click. Regions are overlay ids `1..N`, `ans[k-1]` answers region `k`, `ans` is the pool, optional `distractors`. Model, factory and `LabelExercise.vue` (blanks are HTML boxes at each region's bounding box, percent-sized, never below `--sf-min-touch`); `labelOverlay.ts` validates ids, count and distractors. Included in review and spaced review (`REVIEWABLE_TYPES`, plus the two hard-coded lists in `reviewExtractor.ts`). `test` course gets a working example, `template` and the schemas document it. ADR-029 added; review.prd.md updated, including a corrected reason for the `imap` exclusion.
+**Gates:** `make` exit 0 (663 unit tests, no stderr); `make test` exit 0 after updating the journey's expected totals (saved entries 32 to 33; summary 39/33/85% to 42/36/86%); replay diff 0 deviations.
+**Blocked:** none.
+**Next session:** PRD-012 (title trail); CTX-002 gets `label` once a real course uses it; consider `imap` in review.
+
+---
+

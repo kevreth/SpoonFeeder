@@ -46,6 +46,8 @@ export { GAP, GapFactory } from './types/gap/factoryGap';
 export { Gap } from './types/gap/slideTypeGap';
 export { IMAP, ImapFactory } from './types/imap/factoryImap';
 export { Imap } from './types/imap/slideTypeImap';
+export { LABEL, LabelFactory } from './types/label/factoryLabel';
+export { Label } from './types/label/slideTypeLabel';
 export { INFO, InfoFactory } from './types/info/factoryInfo';
 export { Info } from './types/info/slideTypeInfo';
 export { MaFactory } from './types/ma/factoryMa';

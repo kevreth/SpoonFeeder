@@ -177,6 +177,7 @@ The menu also offers a **Due** entry (PRD-007) that samples exercises whose sche
 | `mc` | Used as-is |
 | `ma` | Used as-is |
 | `gap` | Used as-is |
+| `label` | Used as-is; the review renderer shows the diagram and overlay (PRD-011) |
 | `sort` | Used as-is |
 | `bool` | Used as-is |
 | `select` | Used as-is |
@@ -186,7 +187,7 @@ The menu also offers a **Due** entry (PRD-007) that samples exercises whose sche
 
 | Type | Reason |
 |---|---|
-| `imap` | Review rows are text-only; an image-map question needs its image and overlay (still excluded after PRD-010) |
+| `imap` | Not yet included. The old reason (needs the original image) no longer holds now that review renders `label` diagrams; adding `imap` is a candidate follow-up |
 | `info` | Not an exercise |
 
 ---

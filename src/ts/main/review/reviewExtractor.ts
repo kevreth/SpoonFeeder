@@ -190,6 +190,7 @@ export function hasReviewableExercises(pool: SlideInterface[]): boolean {
       s.type === 'mc' ||
       s.type === 'ma' ||
       s.type === 'gap' ||
+      s.type === 'label' ||
       s.type === 'sort' ||
       s.type === 'bool' ||
       s.type === 'select' ||
@@ -212,6 +213,7 @@ export function countReviewableExercises(
       slide.type === 'mc' ||
       slide.type === 'ma' ||
       slide.type === 'gap' ||
+      slide.type === 'label' ||
       slide.type === 'sort' ||
       slide.type === 'bool' ||
       slide.type === 'select'

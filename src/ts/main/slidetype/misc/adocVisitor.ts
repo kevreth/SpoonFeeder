@@ -10,6 +10,7 @@ export interface AdocVisitorInterface {
   visitGap(clazz: SlideInterface): void;
   visitImap(clazz: SlideInterface): void;
   visitInfo(clazz: SlideInterface): void;
+  visitLabel(clazz: SlideInterface): void;
   visitMa(clazz: SlideInterface): void;
   visitMatrixMulti(clazz: SlideInterface): void;
   visitMatrixSingle(clazz: SlideInterface): void;
@@ -48,6 +49,9 @@ export class AdocVisitor implements AdocVisitorInterface {
     stdReplacement(clazz);
   }
   visitInfo(clazz: SlideInterface): void {
+    stdReplacement(clazz);
+  }
+  visitLabel(clazz: SlideInterface): void {
     stdReplacement(clazz);
   }
   visitMa(clazz: SlideInterface): void {

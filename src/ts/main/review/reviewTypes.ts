@@ -57,7 +57,7 @@ export const SAMPLE_SIZES: Record<ScopeType, number> = {
   due: 10,
 };
 
-export const REVIEWABLE_TYPES = new Set(['mc', 'ma', 'gap', 'sort', 'bool', 'select', 'vocab']);
+export const REVIEWABLE_TYPES = new Set(['mc', 'ma', 'gap', 'label', 'sort', 'bool', 'select', 'vocab']);
 
 /** Pseudo-boundary for the Due review scope (PRD-007). */
 export const DUE_BOUNDARY: ReviewBoundary = {

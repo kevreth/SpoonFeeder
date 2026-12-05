@@ -25,6 +25,8 @@ export interface SlideInterface {
   // Image-map overlay for imap (PRD-010): inline SVG markup, a path to an
   // SVG file, or an HTML-image-map-style area list. See imapOverlay.ts.
   map: string | ImapArea[];
+  // Extra labels for the label exercise: offered in the pool, never correct.
+  distractors: string[];
   numans: number;
   list: Map<string, string>;
   set: Array<SlideInterface>;

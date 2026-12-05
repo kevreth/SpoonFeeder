@@ -18,6 +18,7 @@ import {
   doneCy,
   continueCy,
   placeToken,
+  answerLabel,
   answerNgnTypes,
 } from './functions';
 
@@ -81,6 +82,9 @@ function navigateToLesson1Boundary() {
   // imap — ImapExercise (Vue)
   cy.get('[data-cy="imap-region-blue"]').click();
   continueCy();
+
+  // label — LabelExercise (Vue)
+  answerLabel();
   // mc bus (click wrong) — ChoiceExercise (Vue)
   chooseOption(1);
   continueCy();
