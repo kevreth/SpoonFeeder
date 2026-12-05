@@ -7,7 +7,7 @@ status: "TODO"
 
 ## Setup
 
-- [ ] **T-001** Resolve the PRD's open questions with the owner (wording, internationalization, duplicate titles) and update the PRD; record each answer in `DEC-012.jsonl`
+- [x] **T-001** Resolve the PRD's open questions with the owner (wording, internationalization, duplicate titles) and update the PRD; record each answer in `DEC-012.jsonl` (resolved 2026-12-05)
 - [ ] **T-002** Pull the latest `main` and create branch `feat/012-title-slide-trail`
 - [ ] **T-003** Re-read ADR-026 (no cross-referencing in course content), ADR-015 (differential replay), and the review PRD sections on boundary detection and the title slides injected by `JsonProcessor`
 - [ ] **T-004** Record a baseline snapshot with `yarn test:e2e:snapshot` and confirm `yarn test:diff` shows no deviations before any code changes
@@ -23,16 +23,17 @@ status: "TODO"
 
 ## Presentation
 
-- [ ] **T-110** Render the trail above the heading in `InfoExercise.vue` when present, using the wording decided in T-001
+- [ ] **T-110** Render the trail above the heading in `InfoExercise.vue` when present, using the abbreviations `CRS`, `UNT` and `LSN` with their numbers
 - [ ] **T-120** Style the trail so long names wrap, in both light and dark themes
 - [ ] **T-130** Make the reading order sensible for screen readers (trail first, then the heading)
-- [ ] **T-140** If T-001 chooses translation keys, add them to the locale files
+- [ ] **T-135** Give each abbreviation an accessible expansion ("Course", "Unit", "Lesson") so screen readers do not spell out the letters
+- [ ] **T-140** Add translation keys for the trail labels and their expansions to the en-US and zh-CN locale files; leave the headings (`txt`) untranslated, since `txt` is the save key
 
 ## Tests
 
 - [ ] **T-210** `JsonProcessor` unit tests: the trail at each division level, correct counters, resets between units and lessons, and no state carried across two consecutive courses
 - [ ] **T-220** A test that title-slide `txt` values and slide counts match the T-005 capture, so review boundaries cannot shift
-- [ ] **T-230** `InfoExercise` component tests: with and without a trail, long names, and both themes
+- [ ] **T-230** `InfoExercise` component tests: with and without a trail, long names, both themes, both locales, and the accessible expansions
 - [ ] **T-240** Cypress e2e: unit, lesson and module title slides display the trail, with selectors kept in lockstep (ADR-022)
 
 ## Docs

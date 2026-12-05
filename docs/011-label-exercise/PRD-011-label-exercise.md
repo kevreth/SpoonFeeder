@@ -26,6 +26,7 @@ SpoonFeeder can ask a learner to fill blanks in a sentence (`gap`) or click a re
 - Authoring or editing tools for diagrams and overlays.
 - Free-text labels. Learners choose from the offered labels.
 - Partial-credit scoring beyond per-blank correctness, which is how `gap` already scores.
+- Adding `label` to CTX-002 (the pedagogy writeup). That waits until a real course, not just the test-course example, uses the type.
 - Hiding the diagram's own printed labels automatically. Authors cover them with opaque blanks, as in the design below.
 
 ## Design
@@ -47,7 +48,7 @@ SpoonFeeder can ask a learner to fill blanks in a sentence (`gap`) or click a re
 
 ### Presentation
 
-- The label pool sits across the top of the exercise, as the issue describes, and wraps on narrow screens.
+- The label pool sits across the top of the exercise, as the issue describes, and wraps on narrow screens. Its order follows the course-wide `RANDOM` setting, as for `mc`, `ema` and `vocab`: shuffled when it is on, authored order otherwise.
 - The diagram is drawn with the overlay exactly on top at the same size. Each blank has an opaque background so it is visibly a drop target and covers any printed label in the diagram.
 - A blank holds one label. A placed label can be moved to another blank or returned to the pool. What happens when a label is dropped on an occupied blank (swap, or return the previous label to the pool) should match `GapExercise.vue`, which is confirmed in the first task.
 - A remaining-labels counter and a feedback summary follow the pattern of `GapExercise.vue`.
@@ -65,12 +66,14 @@ Following the "Adding a New Exercise Type" structure in `CLAUDE.md`:
 - Registered in `slideFactory.ts`, `exerciseComponents.ts` (which also serves `ReviewSession.vue`) and the `slidetype/index.ts` barrel.
 - `label` added to `REVIEWABLE_TYPES` in `reviewTypes.ts`. Review and schedule keys use the slide's `txt`, as for every other type, so no new key scheme is needed.
 
-### Open questions
+### Decisions
 
-1. **Answer shape.** An ordered `ans` list tied to the overlay's document order is simple, but reordering regions in the overlay silently breaks answers. The alternative is keying answers by region id, which needs a new `ans` shape. The default here is the ordered list, to avoid a new answer type.
-2. **Review inclusion.** `imap` is excluded from review because it needs its original image context. `label` carries its own diagram and map, so including it should be safe, but this should be confirmed against the review renderer in the first task.
-3. **Pool shuffling.** Whether the label pool is shuffled for each attempt (as `RANDOM` does elsewhere) or kept in authored order.
-4. **Pedagogy documentation.** After the first real course uses `label`, add it to CTX-002's list of retrieval-battery techniques.
+Resolved with the owner on 2026-12-05 and logged in `DEC-011.jsonl`.
+
+1. **Answer shape.** An ordered `ans` list matched to blanks in overlay document order, the same shape as `gap`. Saving, restore, review and spaced review work unchanged. The known weakness is that reordering regions in the overlay silently changes the answer key; validation catches a wrong count but not a reorder, so authors must keep the overlay order stable.
+2. **Review inclusion.** Include `label` in review sessions and spaced review. The first implementation task that touches review confirms the renderer handles it, and falls back to exclusion if it does not.
+3. **Pool order.** Follow the `RANDOM` setting.
+4. **CTX-002.** Add `label` to the retrieval techniques only when a real course uses it, citing that course as evidence.
 
 ## Success Criteria
 
