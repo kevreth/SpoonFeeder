@@ -35,3 +35,12 @@ exercise:
   exp: str(required=False)
   o: list(str(),required=False)
   list: map(str(),required=False)
+  img: str(required=False)
+  map: any(str(), list(include('area')), required=False)
+---
+# imap overlay area (HTML image-map style). coords are in the image's pixel size.
+area:
+  id: str()
+  shape: enum('rect','circle','poly','polygon')
+  coords: any(list(num()), str())
+  name: str(required=False)

@@ -3,6 +3,7 @@ import type {
   EvaluateType,
   Evaluation,
 } from './index';
+import type { ImapArea } from '../slidetype/types/imap/imapOverlay';
 export type AnswerType = string | Array<string> | Array<number>;
 // number = fractional (0..1) partial-credit score — used by extended
 // (partial-credit) multiple response. See Result.PARTIAL.
@@ -21,6 +22,9 @@ export interface SlideInterface {
   o: string[];
   inst: string;
   img: string;
+  // Image-map overlay for imap (PRD-010): inline SVG markup, a path to an
+  // SVG file, or an HTML-image-map-style area list. See imapOverlay.ts.
+  map: string | ImapArea[];
   numans: number;
   list: Map<string, string>;
   set: Array<SlideInterface>;

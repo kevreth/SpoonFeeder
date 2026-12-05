@@ -22,10 +22,18 @@ units:
         q: ''
         o: []
         ans: ''
+      # imap: an ordinary image plus an invisible overlay of clickable regions.
+      # `img` is any SVG or raster image. `map` is the overlay, in any of three forms:
+      #   - a path to an SVG file whose shapes have ids (as here),
+      #   - inline SVG markup, or
+      #   - a list of areas: [{id: a, shape: rect|circle|poly, coords: [...]}]
+      #     (coords are in the image's pixel size, so use a raster image).
+      # `ans` is the id of the correct region.
       - type: imap
-        txt: ''
-        img: src/svg/test.svg
-        ans: ''
+        txt: Click the blue square.
+        img: src/courses/template/imap.svg
+        map: src/courses/template/imap.map.svg
+        ans: blue
       - type: gap
         text: " (1)  (2)  (3)"
         ans:

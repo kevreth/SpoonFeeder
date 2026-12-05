@@ -439,13 +439,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/runtime@npm:^7.28.6":
-  version: 7.29.2
-  resolution: "@babel/runtime@npm:7.29.2"
-  checksum: 10c0/30b80a0140d16467792e1bbeb06f655b0dab70407da38dfac7fedae9c859f9ae9d846ef14ad77bd3814c064295fe9b1bc551f1541ea14646ae9f22b71a8bc17a
-  languageName: node
-  linkType: hard
-
 "@babel/template@npm:^7.28.6":
   version: 7.28.6
   resolution: "@babel/template@npm:7.28.6"
@@ -2751,17 +2744,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tanem/svg-injector@npm:11.3.2":
-  version: 11.3.2
-  resolution: "@tanem/svg-injector@npm:11.3.2"
-  dependencies:
-    "@babel/runtime": "npm:^7.28.6"
-    content-type: "npm:^1.0.5"
-    tslib: "npm:^2.8.1"
-  checksum: 10c0/baf9fdc876105936b4156924a6e066a8610643dff44d80be021fec6000d45b0772a359092a74c1bc46bea8dddb513b96a0f77503ae5767940e7b76091b6fd88f
-  languageName: node
-  linkType: hard
-
 "@tybys/wasm-util@npm:^0.10.1":
   version: 0.10.1
   resolution: "@tybys/wasm-util@npm:0.10.1"
@@ -4933,7 +4915,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"content-type@npm:^1.0.5, content-type@npm:~1.0.4, content-type@npm:~1.0.5":
+"content-type@npm:~1.0.4, content-type@npm:~1.0.5":
   version: 1.0.5
   resolution: "content-type@npm:1.0.5"
   checksum: 10c0/b76ebed15c000aee4678c3707e0860cb6abd4e680a598c0a26e17f0bfae723ec9cc2802f0ff1bc6e4d80603719010431d2231018373d4dde10f9ccff9dadf5af
@@ -10976,7 +10958,6 @@ __metadata:
     "@rushstack/eslint-patch": "npm:1.16.1"
     "@stryker-mutator/core": "npm:^9.6.1"
     "@stryker-mutator/vitest-runner": "npm:^9.6.1"
-    "@tanem/svg-injector": "npm:11.3.2"
     "@types/js-yaml": "npm:4.0.9"
     "@types/jsdom": "npm:28.0.3"
     "@types/lodash": "npm:4.17.24"

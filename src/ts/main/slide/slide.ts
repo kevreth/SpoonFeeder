@@ -10,6 +10,7 @@ import { Evaluation } from '../quiz/evaluation';
 import { SaveData } from '../dataaccess/saveData/saveData';
 import { adoc2html } from './adoc2html';
 import { fireFirstAnswer } from '../review/reviewBridge';
+import type { ImapArea } from '../slidetype/types/imap/imapOverlay';
 type ResultTypeIntersection = boolean & boolean[] & number;
 export abstract class Slide implements SlideInterface {
   txt = '';
@@ -23,6 +24,7 @@ export abstract class Slide implements SlideInterface {
   o: string[] = [];
   inst = '';
   img = '';
+  map: string | ImapArea[] = '';
   numans = 0;
   list: Map<string, string> = new Map<string, string>();
   set: Array<SlideInterface> = [];

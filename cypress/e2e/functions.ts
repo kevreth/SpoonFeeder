@@ -139,9 +139,11 @@ export function runFullJourney() {
   doneCy();
   continueCy();
 
-  // imap 'choose blue' — ImapExercise (Vue); SVG shape ids come from imap.svg
+  // imap 'choose blue' — ImapExercise (Vue); region ids come from imap.map.svg
   existVisibleNotEmpty('body');
-  cy.get('#blue').click();
+  cy.get('[data-cy="imap-image"]').should('be.visible');
+  cy.get('[data-cy="imap-overlay"] [role="button"]').should('have.length', 2);
+  cy.get('[data-cy="imap-region-blue"]').click();
   continueCy();
 
   // mc 'Choose the bus' — ChoiceExercise (Vue); click car (option 1)

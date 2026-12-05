@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 50">
+	<rect id="blue" aria-label="Blue square" x="0" y="0" width="50" height="50"/>
+	<rect id="yellow" aria-label="Yellow square" x="50" y="0" width="50" height="50"/>
+</svg>

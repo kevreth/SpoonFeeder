@@ -8,6 +8,7 @@ export class Imap extends Slide implements SlideType {
     ({
       txt: this.txt,
       img: this.img,
+      map: this.map,
       ans: this.ans,
       isExercise: this.isExercise,
     } = props);

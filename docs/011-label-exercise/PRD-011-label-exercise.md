@@ -2,8 +2,8 @@
 title: "PRD-011: Diagram Label Exercise (`label`)"
 repo: "spoonfeeder/SpoonFeeder"
 created: "2026-12-05"
-status: "Blocked"
-priority: "2 — blocked by PRD-010 (image map overlay)"
+status: "Active"
+priority: "2 (PRD-010 complete; ready)"
 ---
 
 ## Problem
