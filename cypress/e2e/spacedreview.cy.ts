@@ -260,3 +260,47 @@ describe('Review state persistence (PRD-008)', () => {
 });
 
 export {};
+
+describe('Mastery view (PRD-009)', () => {
+  beforeEach(() => {
+    cy.clearLocalStorage();
+    cy.clearCookies();
+  });
+
+  it('shows progress bars on completed scopes only and reflects the schedule', () => {
+    playLesson1();
+
+    // Two answered items: one comfortable (box 3), one learning (box 1), both due.
+    cy.then(() => {
+      const keys = Object.keys(readSchedule()).filter(
+        (k) => k.includes('Choose the bus') || k.includes('periodic table'),
+      );
+      expect(keys).to.have.length(2);
+      const seeded: Record<string, Entry> = {};
+      keys.forEach((k) => {
+        seeded[k] = {
+          key: k,
+          box: k.includes('bus') ? 3 : 1,
+          streak: 1,
+          lastSeen: 1000,
+          due: 2000,
+        };
+      });
+      localStorage.setItem('srs_test', JSON.stringify({ version: 1, data: seeded }));
+    });
+
+    openDueMenu();
+
+    // Lesson 1 is complete: it has a bar with a summary and an accessible description.
+    cy.get('[data-cy="mastery-bar-u0_l0"]', { timeout: 8000 })
+      .should('have.attr', 'aria-label')
+      .and('match', /0 mastered, 1 getting comfortable, 1 learning, \d+ not started yet, of \d+/);
+    cy.get('[data-cy="mastery-text-u0_l0"]').invoke('text').should('match', /^0 of \d+ mastered$/);
+    cy.get('[data-cy="mastery-due-u0_l0"]').invoke('text').then((t) => {
+      expect(t.trim()).to.eq('2 ready for another look');
+    });
+
+    // The course is not finished, so its row stays locked with no bar.
+    cy.get('[data-cy="mastery-bar-course"]').should('not.exist');
+  });
+});

@@ -414,3 +414,27 @@ describe('countReviewableExercises', () => {
     expect(countReviewableExercises(course, boundary, 'focused')).toBe(1);
   });
 });
+
+describe('extractPool — course scope spans every unit', () => {
+  const mod = (txts: string[]) => [{ name: 'm', exercises: txts.map((t) => makeSlide('mc', t)) }];
+  const course = buildCourse([
+    { name: 'U0', lessons: [{ name: 'L0', modules: mod(['a', 'b']) }] },
+    { name: 'U1', lessons: [{ name: 'L1', modules: mod(['c']) }, { name: 'L2', modules: mod(['d']) }] },
+    { name: 'U2', lessons: [{ name: 'L3', modules: mod(['e']) }] },
+  ]);
+  const bmap = buildBoundaryMap(course);
+  const txts = (key: string, type: 'focused' | 'cumulative' = 'focused') =>
+    extractPool(course, bmap.find((b) => b.scopeKey === key)!, type).map((s) => s.txt);
+
+  it('the course boundary collects exercises from all units, not just unit 0', () => {
+    expect(txts('course')).toEqual(['a', 'b', 'c', 'd', 'e']);
+  });
+  it('focused unit and lesson scopes are unchanged', () => {
+    expect(txts('u1')).toEqual(['c', 'd']);
+    expect(txts('u1_l1')).toEqual(['d']);
+  });
+  it('cumulative scopes still stop at their own boundary', () => {
+    expect(txts('u1', 'cumulative')).toEqual(['a', 'b', 'c', 'd']);
+    expect(txts('u0_l0', 'cumulative')).toEqual(['a', 'b']);
+  });
+});

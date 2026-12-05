@@ -391,6 +391,8 @@ Indices are zero-based, matching the order in `course.yml`.
 
 `ReviewMenu` shows, for each scope: the most recent score ("8/10 — 80%") and the number of times reviewed ("3 reviews"). Full per-session history is not shown in v1.
 
+**Mastery summary (PRD-009).** Each completed (unlocked) lesson, unit and course row also shows a segmented progress bar and a one-line summary ("12 of 20 mastered", or "Not started yet"), plus "N ready for another look" when items in that scope are due. Items fall into four buckets from their spaced-review schedule entry: not started (no entry), learning (box 0–2), getting comfortable (box 3–4, or the top box with a streak below the mastered threshold) and mastered (top box with a streak of at least 2). Locked scopes show no bar. The view is derived on read from `srs_<course>`; nothing extra is stored.
+
 ---
 
 ## 15. Architecture
