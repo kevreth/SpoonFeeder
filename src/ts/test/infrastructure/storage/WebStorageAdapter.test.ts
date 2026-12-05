@@ -1,4 +1,5 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { muteConsoleError } from '../../support/console';
 import { z } from 'zod';
 import { WebStorageAdapter } from '../../../main/infrastructure/storage/WebStorageAdapter';
 import { SchemaRegistry } from '../../../main/infrastructure/storage/schemas/Registry';
@@ -17,6 +18,7 @@ function makeAdapter(target: Storage = localStorage) {
 }
 
 describe('WebStorageAdapter', () => {
+  afterEach(() => vi.restoreAllMocks());
   beforeEach(() => {
     localStorage.clear();
     sessionStorage.clear();
@@ -55,6 +57,7 @@ describe('WebStorageAdapter', () => {
   });
 
   it('returns undefined and clears the key when schema validation fails on read', async () => {
+    muteConsoleError();
     const { adapter, registry, bus } = makeAdapter();
     // Write raw invalid data directly to bypass adapter
     localStorage.setItem('typed', JSON.stringify({ version: 1, data: 'wrong' }));
@@ -77,6 +80,7 @@ describe('WebStorageAdapter', () => {
   });
 
   it('returns undefined and removes the key on corrupted JSON', async () => {
+    muteConsoleError();
     const { adapter, bus } = makeAdapter();
     localStorage.setItem('bad', 'not-json{{{');
     await expect(adapter.get('bad')).resolves.toBeUndefined();
@@ -99,6 +103,7 @@ describe('WebStorageAdapter', () => {
   });
 
   it('returns undefined and clears the key when migration is missing for stale version', async () => {
+    muteConsoleError();
     const { adapter, registry, bus } = makeAdapter();
     registry.register({ key: 'migrated', version: 2, schema: z.string() });
     localStorage.setItem('migrated', JSON.stringify({ version: 1, data: 'old' }));

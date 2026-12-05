@@ -1,4 +1,5 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { muteConsoleError } from '../support/console';
 import { Course, Unit, Lesson, Module } from '../../main/course/courseData/course';
 import {
   getHighestReachedIndex, setHighestReachedIndex, reconcileHighestReached,
@@ -18,6 +19,7 @@ const C = 'state-course';
 const key = `highest_reached_${C}`;
 
 describe('highest reached index (durable)', () => {
+  afterEach(() => vi.restoreAllMocks());
   beforeEach(() => { localStorage.clear(); sessionStorage.clear(); });
 
   it('is -1 when nothing has been reached', () => {
@@ -37,6 +39,7 @@ describe('highest reached index (durable)', () => {
     expect(getHighestReachedIndex(C)).toBe(11);
   });
   it('falls back to -1 on corrupt data', () => {
+    muteConsoleError();
     localStorage.setItem(key, '{oops');
     expect(getHighestReachedIndex(C)).toBe(-1);
     localStorage.setItem(key, JSON.stringify({ version: 1, data: 'x' }));
