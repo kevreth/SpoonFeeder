@@ -5,7 +5,7 @@ import type {
   ResultReturnType,
   ResultType,
 } from '../slidetype/index';
-import type { SlideInterface } from './index';
+import type { SlideInterface, TrailEntry } from './slideInterface';
 import { Evaluation } from '../quiz/evaluation';
 import { SaveData } from '../dataaccess/saveData/saveData';
 import { adoc2html } from './adoc2html';
@@ -26,6 +26,7 @@ export abstract class Slide implements SlideInterface {
   img = '';
   map: string | ImapArea[] = '';
   distractors: string[] = [];
+  trail: TrailEntry[] = [];
   numans = 0;
   list: Map<string, string> = new Map<string, string>();
   set: Array<SlideInterface> = [];

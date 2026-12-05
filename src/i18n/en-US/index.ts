@@ -14,6 +14,10 @@ export default {
     title: 'Course',
     course: '{course}',
   },
+  trail: {
+    abbr: { CRS: 'CRS', UNT: 'UNT', LSN: 'LSN' },
+    full: { CRS: 'Course', UNT: 'Unit', LSN: 'Lesson' },
+  },
   tableColumns: {
     name: 'Name',
     score: 'COR',

@@ -9,6 +9,15 @@ export type AnswerType = string | Array<string> | Array<number>;
 // (partial-credit) multiple response. See Result.PARTIAL.
 export type ResultReturnType = boolean | Array<boolean> | number;
 export type ResultType = (ans: AnswerType, res: AnswerType) => ResultReturnType;
+// One line of a title slide's location trail (PRD-012): the enclosing course,
+// unit or lesson. Display-only and in-memory: produced by JsonProcessor, never
+// read from course YAML and never persisted (txt stays the save key).
+export interface TrailEntry {
+  label: 'CRS' | 'UNT' | 'LSN';
+  /** The division's automatic number; the course has none. */
+  n?: number;
+  name: string;
+}
 export interface SlideInterface {
   txt: string;
   type: string;
@@ -27,6 +36,7 @@ export interface SlideInterface {
   map: string | ImapArea[];
   // Extra labels for the label exercise: offered in the pool, never correct.
   distractors: string[];
+  trail: TrailEntry[];
   numans: number;
   list: Map<string, string>;
   set: Array<SlideInterface>;

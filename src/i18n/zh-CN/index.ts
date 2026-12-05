@@ -14,6 +14,10 @@ export default {
     title: '课程',
     course: '{course}'
   },
+  trail: {
+    abbr: { CRS: '课程', UNT: '单元', LSN: '课时' },
+    full: { CRS: '课程', UNT: '单元', LSN: '课时' },
+  },
   tableColumns: {
     name: '名字',
     score: '总正确', //COR

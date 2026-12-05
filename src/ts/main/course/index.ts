@@ -13,7 +13,11 @@ export { INFO } from '../slidetype/types/info/factoryInfo';
 export { initSlide } from '../slidetype/misc/slideFactory';
 export { percentCorrect } from '../quiz/evaluate';
 export { showSlides } from '../quiz/slideDispatcher';
-export type { AnswerType, SlideInterface } from '../slide/slideInterface';
+export type {
+  AnswerType,
+  SlideInterface,
+  TrailEntry,
+} from '../slide/slideInterface';
 export type { Course, Division, Module } from './courseData/course';
 export { CourseFile } from './courseData/courseFile';
 export { JsonProcessor } from './courseData/jsonProcessor';
