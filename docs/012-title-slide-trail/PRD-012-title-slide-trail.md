@@ -2,7 +2,7 @@
 title: "PRD-012: Title Slide Trail — Course, Unit and Lesson Location on Division Title Slides"
 repo: "spoonfeeder/SpoonFeeder"
 created: "2026-12-05"
-status: "Active"
+status: "Complete"
 priority: "3 — small, independent; delivers part of CTX-002's orientation principle"
 ---
 

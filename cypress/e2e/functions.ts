@@ -92,18 +92,29 @@ export function runFullJourney() {
 
   existVisibleNotEmpty('body');
   elementContains('body', 'course 1');
+  cy.get('[data-cy="title-trail"]').should('not.exist'); // course title: no trail
   continueCy();
 
+  // Title-slide trail (PRD-012): each division lists the ones enclosing it.
   existVisibleNotEmpty('body');
   elementContains('body', 'unit 1');
+  cy.get('[data-cy="trail-crs"]').should('contain.text', 'course 1');
+  cy.get('[data-cy="trail-unt"]').should('not.exist');
   continueCy();
 
   existVisibleNotEmpty('body');
   elementContains('body', 'lesson 1');
+  cy.get('[data-cy="trail-crs"]').should('contain.text', 'course 1');
+  cy.get('[data-cy="trail-unt"]').should('contain.text', 'unit 1').and('contain.text', '1');
+  cy.get('[data-cy="trail-lsn"]').should('not.exist');
   continueCy();
 
   existVisibleNotEmpty('body');
   elementContains('body', 'module 1');
+  cy.get('[data-cy="trail-crs"]').should('contain.text', 'course 1');
+  cy.get('[data-cy="trail-unt"]').should('contain.text', 'unit 1');
+  cy.get('[data-cy="trail-lsn"]').should('contain.text', 'lesson 1');
+  cy.get('[data-cy="trail-crs"] .sf-sr-only').should('have.text', 'Course');
   continueCy();
 
   continueCy(); //Mathjax (info)

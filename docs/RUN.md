@@ -203,3 +203,12 @@ simulation) — both were blocked on this epic's types.
 
 ---
 
+## 2026-12-06 | SpoonFeeder (feat/012-title-slide-trail) | 012-title-slide-trail
+
+**What changed:** Unit, lesson and module title slides now show a trail of the divisions enclosing them (`CRS`, `UNT n`, `LSN n`, with the course, unit and lesson names) above the heading. `JsonProcessor` remembers the current course, unit and lesson as each starts and attaches a display-only `trail` to the title slide; `txt` is unchanged so saved records still match, and the course title slide has no trail. `InfoExercise.vue` renders it with screen-reader-only full words and the abbreviations hidden from assistive tech; labels are translated in en-US and zh-CN, names and headings are not. A leak found by the first test (a new unit saw the previous unit and its last lesson) is fixed.
+**Gates:** `make` exit 0 (683 unit tests, no stderr); `make test` exit 0 (journey asserts the trail on unit, lesson and module title slides); replay diff 0 deviations; title text and slide counts for test, docker and history match a pre-change capture.
+**Blocked:** none. Eight courses (algebra1, android, aws, bash, javascript, spring, vue, word.problems) already fail to parse standalone on main; unrelated to this epic and not fixed here.
+**Next session:** CTX-002 gets `label` once a real course uses it; consider `imap` in review; fix or retire the eight unparsable courses; remaining GitHub issues #117, #167, #215.
+
+---
+

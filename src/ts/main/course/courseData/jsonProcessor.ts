@@ -3,6 +3,7 @@ import type {
   DivisionProcessor,
   Module,
   SlideInterface,
+  TrailEntry,
 } from '../index';
 import { shuffle } from 'lodash';
 import { RANDOM } from '../../dataaccess/webstorage/webStorage';
@@ -12,6 +13,16 @@ import { initSlide } from '../../slidetype/misc/slideFactory';
 export class JsonProcessor
   implements DivisionProcessor<void, void, SlideInterface[]>
 {
+  // The traversal passes no parent, so the enclosing divisions are remembered
+  // here as each one starts (PRD-012) and reset when a course starts.
+  private _course: TrailEntry | null = null;
+  private _unit: TrailEntry | null = null;
+  private _lesson: TrailEntry | null = null;
+  private _trail(): TrailEntry[] {
+    return [this._course, this._unit, this._lesson].filter(
+      (e): e is TrailEntry => e !== null
+    );
+  }
   private _addNewInfoSlide(
     name: string,
     ctr: number,
@@ -19,11 +30,15 @@ export class JsonProcessor
     retval: SlideInterface[]
   ) {
     const title = _titleSlideText(name, ctr, child.name);
-    const slide = _createTitleSlide(title);
+    const slide = _createTitleSlide(title, this._trail());
     retval.push(slide);
   }
   course_start(course: Division, retval: SlideInterface[]): void {
-    const slide = _createTitleSlide(course.name);
+    this._course = { label: 'CRS', name: course.name };
+    this._unit = null;
+    this._lesson = null;
+    // The course title slide has no trail.
+    const slide = _createTitleSlide(course.name, []);
     retval.push(slide);
   }
   unit_start(
@@ -33,7 +48,12 @@ export class JsonProcessor
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     _parent: void
   ): void {
+    // A new unit ends the previous unit and its last lesson before its own
+    // title slide is built, so neither can appear in this slide's trail.
+    this._unit = null;
+    this._lesson = null;
     this._addNewInfoSlide('Unit', ctr, child, retval);
+    this._unit = { label: 'UNT', n: ctr + 1, name: child.name };
   }
   lesson_start(
     child: Division,
@@ -42,7 +62,9 @@ export class JsonProcessor
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     _parent: void
   ): void {
+    this._lesson = null; // the previous lesson has ended
     this._addNewInfoSlide('Lesson', ctr, child, retval);
+    this._lesson = { label: 'LSN', n: ctr + 1, name: child.name };
   }
   module_start(
     child: Module,
@@ -101,10 +123,14 @@ export class JsonProcessor
   }
 }
 
-function _createTitleSlide(text: string): SlideInterface {
+function _createTitleSlide(
+  text: string,
+  trail: TrailEntry[]
+): SlideInterface {
   const slide = INFO() as SlideInterface;
   slide.immediateConclusion = true;
   slide.txt = text;
+  slide.trail = trail;
   return slide;
 }
 function _titleSlideText(type: string, counter: number, name: string): string {

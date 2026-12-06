@@ -13,4 +13,4 @@
 | [009-mastery-view/PRD-009-mastery-view.md](009-mastery-view/PRD-009-mastery-view.md) | PRD-009: Mastery View — Per-Lesson and Per-Unit Progress in the Review Menu | Complete |
 | [010-imap-overlay/PRD-010-imap-overlay.md](010-imap-overlay/PRD-010-imap-overlay.md) | PRD-010: Image Map Overlay — Decouple `imap` From SVG Internals | Complete |
 | [011-label-exercise/PRD-011-label-exercise.md](011-label-exercise/PRD-011-label-exercise.md) | PRD-011: Diagram Label Exercise (`label`) | Complete |
-| [012-title-slide-trail/PRD-012-title-slide-trail.md](012-title-slide-trail/PRD-012-title-slide-trail.md) | PRD-012: Title Slide Trail — Course, Unit and Lesson Location on Division Title Slides | Active |
+| [012-title-slide-trail/PRD-012-title-slide-trail.md](012-title-slide-trail/PRD-012-title-slide-trail.md) | PRD-012: Title Slide Trail — Course, Unit and Lesson Location on Division Title Slides | Complete |
