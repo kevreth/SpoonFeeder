@@ -1,6 +1,8 @@
 import { percentCorrect } from '../../quiz/evaluate';
 export interface ISummaryLine {
   name: string;
+  /** Indexes of this line's division from the course root: [] course, [u], [u, l], [u, l, m]. */
+  path: number[];
   score: number;
   complete: number;
   pctCorrect: string;
@@ -14,6 +16,7 @@ export interface ISummaryLine {
 }
 export class SummaryLine implements ISummaryLine {
   name = '';
+  path: number[] = [];
   score = 0;
   complete = 0;
   pctCorrect = '';

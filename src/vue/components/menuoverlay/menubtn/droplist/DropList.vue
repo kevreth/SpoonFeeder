@@ -133,11 +133,7 @@
     </div>
   </q-menu>
 
-  <OverlayTable
-    :isEnable="isEnable"
-    v-model="overlay"
-    @handleOverlay="handleOverlay"
-  />
+  <OverlayTable :isEnable="isEnable" v-model:showOverlay="overlay" />
   <CourseSelector
     :isEnable="isEnable"
     v-model="courseList"
@@ -163,10 +159,6 @@ const droplist = ref(false);
 const overlay = ref(false);
 const courseList = ref(false);
 const settingOverlay = ref(false);
-
-function handleOverlay() {
-  overlay.value = !overlay.value;
-}
 </script>
 
 <style>

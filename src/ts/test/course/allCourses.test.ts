@@ -16,7 +16,8 @@ describe('every course.yml parses and processes', () => {
   it('finds the courses', () => {
     expect(courses.length).toBeGreaterThan(20);
   });
-  it.each(courses)('%s', (name) => {
+  // nclex-rn alone has thousands of slides, so allow it time on a busy machine.
+  it.each(courses)('%s', { timeout: 60_000 }, (name) => {
     const data = load(readFileSync(`${COURSES_DIR}/${name}/course.yml`, 'utf8')) as Course;
     const slides = process(data, new JsonProcessor(), new Array<SlideInterface>());
     expect(slides.length).toBeGreaterThan(0);

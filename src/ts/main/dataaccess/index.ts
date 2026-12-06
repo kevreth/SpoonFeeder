@@ -4,7 +4,7 @@ export { dispatch2, getQuizState } from '../quiz/stateActionDispatcher';
 export { explanation } from '../slide/explanation';
 export { fillMatchingSlide, showSlides } from '../quiz/slideDispatcher';
 export { marked } from '../index';
-export type { AnswerType, SlideInterface } from '../slide/slideInterface';
+export type { AnswerType, SectionRange, SlideInterface } from '../slide/slideInterface';
 export type { StateActions, QuizState } from '../quiz/stateActionDispatcher';
 export { getYaml2 } from './persistence/filePersistence';
 export { timestampNow } from './saveData/date';

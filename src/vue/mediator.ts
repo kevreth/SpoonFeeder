@@ -1,5 +1,14 @@
 export { loadCourseListing } from '../ts/main/course/courseData/loadCourse';
-export { CourseFile } from '../ts/main/course/index';
+export {
+  CourseFile,
+  deleteSection,
+  findSection,
+  isSectionComplete,
+  restartSection,
+  sectionCrumbs,
+  sectionSlides,
+} from '../ts/main/course/index';
+export type { Crumb, SectionRange } from '../ts/main/course/index';
 export { COURSE_NAME, SaveData, TRANSITION, getCourseListing, setCourseListing } from '../ts/main/dataaccess/index';
 export { Score, switchCourse, Json, MUTE, evaluate, showSlides } from '../ts/main/quiz/index';
 export { evaluateAnswer } from '../ts/main/quiz/evaluateAnswer';

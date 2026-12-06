@@ -44,7 +44,15 @@ export function getQuizState(
 ): QuizState {
   if (saves === undefined || saves.length === 0) return 'BEGIN';
   const save = last(saves) as SaveData;
-  if (save.cont && slides.length === saves.length) return 'END';
+  // Finished: every slide answered, or the last saved slide is the last slide
+  // (a deleted section leaves fewer saves than slides, PRD-117).
+  const finalSlide = slides[slides.length - 1];
+  if (
+    save.cont &&
+    (slides.length === saves.length ||
+      (finalSlide !== undefined && finalSlide.txt === save.txt))
+  )
+    return 'END';
   if (save.cont && advance) return 'NEXT';
   if (save.cont) return 'CURRENT';
   return 'DECORATE';

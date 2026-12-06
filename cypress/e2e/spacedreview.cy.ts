@@ -308,3 +308,75 @@ describe('Mastery view (PRD-009)', () => {
     cy.get('[data-cy="mastery-bar-course"]').should('not.exist');
   });
 });
+
+// Issue #117: the S link on a Progress row opens that section's summary.
+function savedCount(): number {
+  const raw = localStorage.getItem('test');
+  return raw ? (JSON.parse(raw).data as unknown[]).length : 0;
+}
+
+describe('Section summary (issue #117)', () => {
+  beforeEach(() => {
+    cy.clearLocalStorage();
+    cy.clearCookies();
+  });
+
+  function openProgress() {
+    cy.get('.menuBtn').click();
+    cy.get('.dropItem').first().click();
+    cy.get('#overlayTable', { timeout: 8000 }).should('be.visible');
+  }
+
+  it('opens for the chosen row, and offers Delete only for completed sections', () => {
+    playLesson1();
+    openProgress();
+
+    // Lesson 1 is finished: it names its course, unit and lesson, and can be deleted.
+    cy.get('[data-cy="summary-icon-0-0"]').click();
+    cy.get('[data-cy="section-summary"]').should('be.visible');
+    cy.get('[data-cy="summary-crumb-crs"]').should('exist');
+    cy.get('[data-cy="summary-crumb-unt"]').should('contain.text', '1');
+    cy.get('[data-cy="summary-crumb-lsn"]').should('contain.text', '1');
+    cy.get('[data-cy="summary-evaluation"]').should('exist');
+    cy.get('[data-cy="summary-delete"]').should('not.be.disabled');
+    cy.get('[data-cy="summary-restart"]').should('not.be.disabled');
+    cy.get('[data-cy="section-summary"] #btn_exit').click();
+    cy.get('[data-cy="section-summary"]').should('not.exist');
+
+    // The whole course is not finished yet: no Delete, and the reason is shown.
+    cy.get('[data-cy="summary-icon-course"]').click();
+    cy.get('[data-cy="summary-delete"]').should('be.disabled');
+    cy.get('[data-cy="summary-incomplete"]').should('be.visible');
+  });
+
+  it('Delete removes only that section after confirmation', () => {
+    playLesson1();
+    let before = 0;
+    cy.then(() => {
+      before = savedCount();
+      expect(before).to.be.greaterThan(0);
+    });
+    openProgress();
+    cy.get('[data-cy="summary-icon-0-0"]').click();
+    cy.get('[data-cy="summary-delete"]').click();
+    cy.get('[data-cy="summary-warning"]').should('be.visible');
+    cy.get('[data-cy="summary-confirm-no"]').click();
+    cy.then(() => expect(savedCount()).to.equal(before));
+
+    cy.get('[data-cy="summary-delete"]').click();
+    cy.get('[data-cy="summary-confirm-yes"]').click();
+    cy.get('[data-cy="section-summary"]').should('not.exist');
+    cy.then(() => expect(savedCount()).to.be.lessThan(before));
+  });
+
+  it('Restart removes the section and resumes the course at its start', () => {
+    playLesson1();
+    openProgress();
+    cy.get('[data-cy="summary-icon-0-0"]').click();
+    cy.get('[data-cy="summary-restart"]').click();
+    cy.get('[data-cy="summary-confirm-yes"]').click();
+    // The page reloads and the course begins again at the lesson's title slide.
+    cy.get('[data-cy="title-trail"]', { timeout: 20000 }).should('exist');
+    cy.get('[data-cy="info-exercise"]').should('contain.text', 'Lesson 1');
+  });
+});

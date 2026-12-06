@@ -10,8 +10,8 @@ const LISTING_FILE_NAME = PREFIX_COURSE_FILE + 'listing.yml';
 export function loadCourse(yamlFilename: string, doc: Document) {
   const load = (course: Course) => {
     CourseFile.set(course);
-    const slides = ProcessJson.processJson(course);
-    Json.set(slides);
+    const { slides, sections } = ProcessJson.processWithSections(course);
+    Json.set(slides, sections);
     showSlides(doc);
     fireCourseLoaded(course);
   };

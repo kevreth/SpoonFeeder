@@ -15,7 +15,9 @@ export class ScoreProcessor
   public retval: ISummaryLine = new SummaryLine(); //DI candidate
   private getResults = SaveData.getResults; //DI candidate
   course_start(division: Division, retval: SummaryLine): ISummaryLine {
-    return this.module_start(division, 0, retval, new SummaryLine());
+    const line = this.module_start(division, 0, retval, new SummaryLine());
+    line.path = []; // the course is the root
+    return line;
   }
   unit_start(
     division: Division,
@@ -35,15 +37,13 @@ export class ScoreProcessor
   }
   module_start(
     division: Division,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    _ctr: number,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    ctr: number,
     _retval: SummaryLine,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    _parent: ISummaryLine
+    parent: ISummaryLine
   ): ISummaryLine {
     const summary: ISummaryLine = new SummaryLine();
     summary.name = division.name;
+    summary.path = [...parent.path, ctr];
     return summary;
   }
   inst(

@@ -28,6 +28,18 @@ export class SaveData {
     return [...(raw as SaveData[])];
   }
 
+  /**
+   * Sync read of every saved record, for the progress screens. Same source as
+   * getResults: localStorage is synchronous.
+   */
+  public static getSaved(): Array<SaveData> {
+    const courseName = COURSE_NAME.get();
+    if (!courseName) return [];
+    ensureCourseRegistered(courseName);
+    const raw = localSync.get<unknown[]>(courseName);
+    return raw ? [...(raw as SaveData[])] : [];
+  }
+
   /** Resolves true only when a new record was written (first answer for `txt`). */
   public static async set(txt: string, res: AnswerType, cont: boolean): Promise<boolean> {
     if (txt === '') return false;
@@ -39,6 +51,17 @@ export class SaveData {
     ensureCourseRegistered(courseName);
     await localAsync.set(courseName, saves);
     return true;
+  }
+
+  /** Drops the saved records for these keys and writes back the rest. */
+  public static async removeKeys(keys: Set<string>): Promise<void> {
+    const courseName = COURSE_NAME.get();
+    if (!courseName || keys.size === 0) return;
+    const saves = await SaveData.get();
+    const kept = saves.filter((s) => !keys.has(s.txt));
+    if (kept.length === saves.length) return;
+    ensureCourseRegistered(courseName);
+    await localAsync.set(courseName, kept);
   }
 
   public static async lastSavedItem(): Promise<SaveData> {

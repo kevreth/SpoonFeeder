@@ -3,13 +3,14 @@ import { process } from '../courseFileProcessor';
 import { JsonProcessor } from './jsonProcessor';
 export class ProcessJson {
   public static processJson(course: Course) {
-    const slides = process(
-      course,
-      new JsonProcessor(),
-      new Array<SlideInterface>()
-    );
+    return ProcessJson.processWithSections(course).slides;
+  }
+  /** The slide list plus where each course, unit, lesson and module sits in it. */
+  public static processWithSections(course: Course) {
+    const processor = new JsonProcessor();
+    const slides = process(course, processor, new Array<SlideInterface>());
     _checkForDuplicateText(slides);
-    return slides;
+    return { slides, sections: [...processor.sections] };
   }
 }
 

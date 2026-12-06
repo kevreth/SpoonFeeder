@@ -221,3 +221,12 @@ simulation) — both were blocked on this epic's types.
 **Next session:** CTX-002 gets `label` once a real course uses it; consider `imap` in review; remaining GitHub issues #117, #167, #215.
 
 ---
+
+## 2026-12-06 | SpoonFeeder | issues #117 and #167
+
+**What changed:** #117: the S link on a Progress row opens a section summary (course/unit/lesson/module heading, an evaluation of that section's answered questions, DELETE and RESTART with a confirmation step; both enabled only for completed sections). DELETE removes just that section's saved answers; RESTART removes it and every later section's and reloads (ADR-030). `JsonProcessor` now records each division's slide range, `SummaryLine` carries its path, and `getQuizState` ends the course when the last slide was the last answer. The Progress overlay had never rendered its table because `DropList` bound `v-model` where `OverlayTable` takes `showOverlay`; fixed. #167: the course list moved out of `CourseSelector.vue` into `CourseList.vue`, which reads the listing once instead of on every update.
+**Gates:** see commit message.
+**Blocked:** none.
+**Next session:** #215 (other platforms) is research needing a shared-screen demo; CTX-002 gets `label` once a real course uses it; consider `imap` in review.
+
+---
