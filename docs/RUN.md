@@ -245,3 +245,10 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Install with `yarn android:deploy` on a phone (USB debugging) and check it by hand; decide on `electron-builder` for a Linux installer.
 
 ---
+## 2026-12-06 | SpoonFeeder | issue #215 (Android emulator check, status-bar fix)
+
+**What changed:** Corrects the previous entry: the APK has now been run. The emulator package and the `system-images;android-35;google_apis;x86_64` image are installed in the external-drive SDK, and an AVD `sf_pixel` (Pixel 6) lives in `/home/kev/library0/temp0/opt/avd` (needs `ANDROID_AVD_HOME` set to that path). The debug APK installed on the headless emulator, started, loaded the test course and advanced to the unit title slide with its CRS trail. On Android 15 the app drew edge-to-edge, so the toolbar icons sat under the system status bar. `src-capacitor/capacitor.config.json` now sets `android.adjustMarginsForEdgeToEdge` to `force`, which moves the web view clear of the system bars; verified by screenshot after a rebuild.
+**Blocked:** Still not tried on a physical phone. With the margins forced, the status and navigation bars show on a light background with light icons, so the clock is hard to read; not changed. Windows, macOS, iOS and a Linux installer are not built.
+**Next session:** Decide the status-bar colour (theme the bars to match the dark UI); try on a phone with `yarn android:deploy`.
+
+---
