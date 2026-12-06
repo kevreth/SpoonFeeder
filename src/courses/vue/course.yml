@@ -47,8 +47,8 @@ units:
         modules:
           - name: create-vue
             inst:
-              type: info
-              txt: "<p>The <b>create-vue</b> command is executed on a command line to create a new Vue project. After execution a bare Vue project will be available.<p>"
+              - type: info
+                txt: "<p>The <b>create-vue</b> command is executed on a command line to create a new Vue project. After execution a bare Vue project will be available.<p>"
       - name: A basic Hellow World project
       - name: A complete Vue project
   - name: Global API
@@ -73,11 +73,14 @@ units:
       - name: app.config.globalProperties
       - name: app.config.optionMergeStrategies
   - name: General
-    - name: version
-    - name: nextTick
-    - name: defineComponent
-    - name: defineAsyncComponent
-    - name: defineCustomElement
+    lessons:
+    - name: General
+      modules:
+      - name: version
+      - name: nextTick
+      - name: defineComponent
+      - name: defineAsyncComponent
+      - name: defineCustomElement
   - name: Composition API
     lessons:
     - name: Core
@@ -129,37 +132,38 @@ units:
       modules:
       - name: provide
       - name: inject
-== Built-ins
-  - name: Directives
-    modules:
-    - name: text
-    - name: html
-    - name: show
-    - name: if
-    - name: else
-    - name: else-if
-    - name: for
-    - name: on
-    - name: bind
-    - name: model
-    - name: slot
-    - name: pre
-    - name: once
-    - name: memo
-    - name: cloak
-  - name: Components
-    modules:
-    - name: Transition
-    - name: TransitionGroup
-    - name: KeepAlive
-    - name: Teleport
-    - name: Suspense
-  - name: Elements
-    modules:
-    - name: component
-    - name: slot
-  - name: Attributes
-    modules:
-    - name: key
-    - name: ref
-    - name: is
+  - name: Built-ins
+    lessons:
+    - name: Directives
+      modules:
+      - name: text
+      - name: html
+      - name: show
+      - name: if
+      - name: else
+      - name: else-if
+      - name: for
+      - name: on
+      - name: bind
+      - name: model
+      - name: slot
+      - name: pre
+      - name: once
+      - name: memo
+      - name: cloak
+    - name: Components
+      modules:
+      - name: Transition
+      - name: TransitionGroup
+      - name: KeepAlive
+      - name: Teleport
+      - name: Suspense
+    - name: Elements
+      modules:
+      - name: component
+      - name: slot
+    - name: Attributes
+      modules:
+      - name: key
+      - name: ref
+      - name: is

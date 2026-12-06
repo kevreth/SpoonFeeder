@@ -61,8 +61,6 @@ units:
         o: []
         ans: ''
 - name: 'Rational Equations'
-- name: 'Inequalities'
-- name: 'Systems of Equations'
   lessons:
   - name: ''
     modules:
@@ -75,6 +73,20 @@ units:
         q: ''
         o: []
         ans: ''
+- name: 'Inequalities'
+  lessons:
+  - name: ''
+    modules:
+    - name: ''
+      inst:
+      - type: info
+        txt: 'info'
+      exercises:
+      - type: mc
+        q: ''
+        o: []
+        ans: ''
+- name: 'Systems of Equations'
   lessons:
   - name: ''
     modules:

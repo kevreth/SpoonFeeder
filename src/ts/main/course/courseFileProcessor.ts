@@ -19,24 +19,24 @@ export function process<C, D, T>(
   const _course: C = division.course_start(courseData, retval);
   for (const [unit_ctr, unit] of courseData.units.entries()) {
     const _unit: D = division.unit_start(unit, unit_ctr, retval, _course);
-    for (const [lesson_ctr, lesson] of unit.lessons.entries()) {
+    for (const [lesson_ctr, lesson] of (unit.lessons ?? []).entries()) {
       const _lesson: D = division.lesson_start(
         lesson,
         lesson_ctr,
         retval,
         _unit
       );
-      for (const [module_ctr, module] of lesson.modules.entries()) {
+      for (const [module_ctr, module] of (lesson.modules ?? []).entries()) {
         const _module: D = division.module_start(
           module,
           module_ctr,
           retval,
           _lesson
         );
-        if (module.inst !== undefined)
+        if (module.inst != null)
           for (const [inst_ctr, inst] of module.inst.entries())
             division.inst(inst, inst_ctr, retval, _module);
-        if (module.exercises !== undefined)
+        if (module.exercises != null)
           for (const [exercise_ctr, exercise] of module.exercises.entries())
             division.exercises(exercise, exercise_ctr, retval, _module);
         division.module_end(_module, retval, _lesson);

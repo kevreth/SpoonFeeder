@@ -212,3 +212,12 @@ simulation) — both were blocked on this epic's types.
 
 ---
 
+
+## 2026-12-06 | SpoonFeeder | fix-unparsable-courses
+
+**What changed:** Eight courses that failed to parse standalone now parse and process: algebra1 (duplicate `lessons`, empty units), android (missing space after `name:`, unquoted colons, ~30,000 lines of pasted book prose moved to `android/notes.txt`), aws (`----` header, `-name:`, missing `inst:`), bash (duplicate `ccq`), javascript (unescaped quotes in double-quoted scalars, mis-indented switch/loops outline), spring (block-scalar bodies not indented), vue (lessons-less unit, `== Built-ins` stray heading, `inst` as a mapping), word.problems (null `inst`/`exercises`). `courseFileProcessor` and `JsonProcessor` now treat null or missing lessons, modules, `inst` and `exercises` as empty, since several courses are outlines. New `src/ts/test/course/allCourses.test.ts` parses and processes every `course.yml`, so this cannot regress unnoticed.
+**Gates:** `make` exit 0 (708 unit tests); `make test` exit 0.
+**Blocked:** none. Content in these courses is mostly outline or placeholder; the fixes make them load, they do not complete them. `asp.net-core` has no `course.yml`.
+**Next session:** CTX-002 gets `label` once a real course uses it; consider `imap` in review; remaining GitHub issues #117, #167, #215.
+
+---

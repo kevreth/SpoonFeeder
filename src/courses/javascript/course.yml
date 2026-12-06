@@ -7,7 +7,8 @@ units:
         - name: Prerequisites
           inst:
             - type: info
-              txt: "<pre>
+              txt: |
+                <pre>
                 This course assumes students know the following:
                 <ol>
                   <li>basic computer operations, such as using a mouse and the parts of a computer;</li>
@@ -15,29 +16,33 @@ units:
                   <li>what the World-Wide Web is and how to navigate it using a Web browser.</li>
                 </ol>
                 If you don't have this knowledge then gaining it first is recommended.
-              </pre>"  
+                </pre>
         - name: What is Javascript?
           inst: 
             - type: info
               txt: Javascript is a computer programming language primarily used for client-side Web programming.
             - type: info
-              txt: "<pre>
+              txt: |
+                <pre>
                 <b>Javascript is a <i>computer programming language</i> primarily used for client-side Web programming.</b>
-                A <i>computer programming language</i> is a complex set of instructions describing how a computer operates.</pre>"
+                A <i>computer programming language</i> is a complex set of instructions describing how a computer operates.</pre>
             - type: info
-              txt: "<pre>
+              txt: |
+                <pre>
                 <b>Javascript is a computer programming language primarily used for <i>client-side Web programming</i>.</b>
                 <i>Client-side Web programming</i> is programming the browswer. This contrasts from server-size progarmming which programs the server a Web page originates from.
-                </pre>"
+                </pre>
             - type: info
-              txt: "<pre>
+              txt: |
+                <pre>
                 Client-side Web programming vs. Server-side programming
                 (use a digram to illustrate client v. server)
-                </pre>"
+                </pre>
         - name: The client-side ecosystem
           inst:
             - type: info
-              txt: "<pre>
+              txt: |
+                <pre>
                 Javascript is one of three technologies used for client-side programming. The full list is:
                 <ol>
                   <li>HTML</li>
@@ -45,17 +50,19 @@ units:
                   <li>Javascript</li>
                 <ol>
                 HTML and CSS each have dedicated courses. Client-side Javascript cannot be used independently of HTML, so we will cover basic HTML here. Basic CSS will be covered much later in this course.
-              </pre>"
+                </pre>
         - name: Introduction to HTML
           inst:
             - type: info
-              txt: "<pre>
+              txt: |
+                <pre>
                 HTML stands for Hypertext Markup Language.
-                <i>Hypertext</i> means text content that is "active" such as the ability to use hyperlinks. Printed documents cannot use hypertext, only computers can.
+                <i>Hypertext</i> means text content that is “active” such as the ability to use hyperlinks. Printed documents cannot use hypertext, only computers can.
                 A <i>Markup Language</p> is a type of computer language that isn't for programming. Intead, it is used to describe text documents. For example <code><b>This is boldface</b></code>. The <code><b></code> and <code></b></code> are markup to indicate the text should be displayed as boldface.
-                </pre>"
+                </pre>
             - type: info
-              txt: "<pre>
+              txt: |
+                <pre>
                 Here is an HTML document.
                 <code>
                   <!DOCTYPE html>
@@ -68,41 +75,47 @@ units:
                   </body>
                   </html>
                 </code>
-              </pre>"                    
+                </pre>
         - name: A basic Javascript example
           inst:
             - type: info
-              txt: "<pre>
+              txt: |
+                <pre>
                 Example:
                 <code>document.write("Hello World");</code>
                 This is a very short Javascript program that will display "Hello World" on an otherwise blank Web page.
-                </pre>"
+                </pre>
             - type: info
-              txt: "<pre>
+              txt: |
+                <pre>
                 All Javascript programs are contains in plain-text computer files ending with "js".
                 For example, HelloWorld.js.
-              </pre>"
+                </pre>
             - type: info
-              txt: "<pre>
+              txt: |
+                <pre>
                 To create a plain-text computer file, we use a software program called a <i>text editor</i>.
-              </pre>"
+                </pre>
             - type: info
-              txt: "<pre>
+              txt: |
+                <pre>
                 Visual Studio Code is the most popular text editor for Javascript code. 
                 Download it <a href="https://code.visualstudio.com/download">here</a>. However,
                 it is not necessary for this course.
-              </pre>"
+                </pre>
             - type: info
-              txt: "<pre>
+              txt: |
+                <pre>
                 To see the output of HelloWorld.js we would:
                 <ol>
                   <li>Save the text <code>document.write("Hello World");</code> in the plain-text file HelloWorld.js (This is wrong- we need an HTML file as well)
                 </ol>
-              </pre>"
+                </pre>
             - type: info
-              txt: "<pre>
+              txt: |
+                <pre>
 
-              </pre>"                                        
+                </pre>
     - name: prerequisites
       modules: 
   - name: data
@@ -116,11 +129,12 @@ units:
     - name: else
     - name: else-if
     - name: switch
-        modules:
-        - name: introduction
-          inst:
-          - type: info
-            txt: "<pre>The <i>switch</i> statement chooses from several conditionals in a concise manner. Intead of this:
+      modules:
+      - name: introduction
+        inst:
+        - type: info
+          txt: |
+            <pre>The <i>switch</i> statement chooses from several conditionals in a concise manner. Intead of this:
             if(a===1) {b=b+1}
             else if (a === 2) {b=b+2}
 
@@ -128,14 +142,12 @@ units:
             switch(a):
               case 1: b=b+1;
               case 2: b=b+2;
-              </pre>"
-        - name: switch 2
-          inst: 
+            </pre>
       - name: switch 2
-- name: loops
-  - lessons:
-      - name: for
-      - name: while
-      - name: do
+  - name: loops
+    lessons:
+    - name: for
+    - name: while
+    - name: do
   - name: functions
   - name: classes

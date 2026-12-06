@@ -1,4 +1,4 @@
-----
+---
 # artificial intelligence
     # Amazon Augmented AI
     # Amazon CodeGuru
@@ -505,7 +505,7 @@ units:
         txt: |
           invisibility to users
           Users don't know if the service they connect to is a dedicated server or a cloud service.
-    -name: Amazon Web Services # module
+    - name: Amazon Web Services # module
       inst:
       - type: info
         txt: Amazon Web Services (AWS) is a collection of <i>cloud computing</i> services provided by Amazon.
@@ -544,6 +544,7 @@ units:
   - name: '' # lesson
     modules:
     - name: Introducing Managed Services # module
+      inst:
       - type: info
         txt: "The advantage of EC2 is <b>flexibility</b>: with a full operating system available, the choice of software is unlimited."
       - type: info
