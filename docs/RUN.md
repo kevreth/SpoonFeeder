@@ -230,3 +230,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** #215 (other platforms) is research needing a shared-screen demo; CTX-002 gets `label` once a real course uses it; consider `imap` in review.
 
 ---
+
+## 2026-12-06 | SpoonFeeder | issue #215 (Linux desktop app)
+
+**What changed:** Added Quasar's Electron mode (`quasar mode add electron`: `src-electron/`, `electron` and `@electron/packager` dev dependencies) and `yarn electron:build` (`quasar build -m electron -T linux`), which writes `dist/electron/Packaged/spoonfeeder-linux-x64/` (about 570 MB unpacked). The main process serves the built files from an `app://` origin instead of `loadFile`: the app fetches course files by absolute path (`/courses/test/course.yml`), which `file://` resolves against the filesystem root, so the course never loaded in the first build. The handler refuses paths outside the app directory. Checked by launching the packaged app under Xvfb and driving it over the DevTools protocol: the course loads, six slides advance (including the injected HTML table), and a relaunch with the same profile resumes at the same slide.
+**Blocked:** Android needs the SDK (`ANDROID_HOME` points at a missing directory). Windows, macOS and iOS were not built here; iOS and macOS need a Mac. No installer (AppImage/deb) is produced: the packager bundler gives a plain folder. Not checked by hand on a real display.
+**Next session:** Android SDK and APK; decide on `electron-builder` if an installable package is wanted.
+
+---
