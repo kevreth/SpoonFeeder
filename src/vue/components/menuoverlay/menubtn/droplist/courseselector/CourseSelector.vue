@@ -18,27 +18,10 @@
             $t('courseSelector.title')
           }}</q-item-label>
         </q-item>
-        <div class="scrollable-course" id="courses">
-          <q-item
-            class="courseItem"
-            clickable
-            v-for="course in courses"
-            :key="course"
-            id="wrapCourses"
-            @click="selectedCourse = course"
-            :class="{ selected: course === selectedCourse }"
-          >
-            <q-item-section
-              class="courseItemSection"
-              :id="createValidHtmlId(course)"
-            >
-              <!-- {{ course.toUpperCase() }} -->
-              {{
-                $t('courseSelector.course', { course: course.toUpperCase() })
-              }}
-            </q-item-section>
-          </q-item>
-        </div>
+        <CourseList
+          :selectedCourse="selectedCourse"
+          @select="selectedCourse = $event"
+        />
         <SavedCourse
           id="savedCourse"
           class="savedCourse"
@@ -65,15 +48,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onBeforeUpdate } from 'vue';
+import { ref } from 'vue';
 import { getCourseData, switchCourse } from '../../../../../mediator';
 import SwitchCourse from './SwitchCourse.vue';
 import SavedCourse from './SavedCourse.vue';
-import { createValidHtmlId } from '../../../../../composables/createValidHtmlId';
+import CourseList from './CourseList.vue';
 import ExitBtn from '../../../../common/ExitBtn.vue';
 
-let courseData = ref(getCourseData());
-let courses = ref(courseData.value.availableCourses);
 const selectedCourse = ref<string | null>(null);
 const savedCourse = ref<string>('');
 const disableExit = ref(false);
@@ -85,16 +66,9 @@ defineProps({
   },
 });
 
-onBeforeUpdate(() => {
-  courseData = ref(getCourseData());
-  courses = ref(courseData.value.availableCourses);
-});
-
 function selectCourse(course: string): void {
-  if (
-    courseData.value.courseName === null ||
-    courseData.value.courseName === undefined
-  ) {
+  const courseName = getCourseData().courseName;
+  if (courseName === null || courseName === undefined) {
     disableExit.value = false;
   } else {
     disableExit.value = true;

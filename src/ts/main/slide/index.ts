@@ -13,5 +13,6 @@ export type {
   ResultReturnType,
   ResultType,
   SlideInterface,
+  SectionRange,
   TrailEntry,
 } from './slideInterface';

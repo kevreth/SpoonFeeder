@@ -12,6 +12,16 @@ export type ResultType = (ans: AnswerType, res: AnswerType) => ResultReturnType;
 // One line of a title slide's location trail (PRD-012): the enclosing course,
 // unit or lesson. Display-only and in-memory: produced by JsonProcessor, never
 // read from course YAML and never persisted (txt stays the save key).
+/**
+ * Where one division's slides sit in the processed slide list: `start` up to
+ * but not including `end`. `path` holds the unit, lesson and module indexes
+ * from the course root ([] is the whole course), matching SummaryLine.path.
+ */
+export interface SectionRange {
+  path: number[];
+  start: number;
+  end: number;
+}
 export interface TrailEntry {
   label: 'CRS' | 'UNT' | 'LSN';
   /** The division's automatic number; the course has none. */

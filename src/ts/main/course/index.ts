@@ -15,6 +15,7 @@ export { percentCorrect } from '../quiz/evaluate';
 export { showSlides } from '../quiz/slideDispatcher';
 export type {
   AnswerType,
+  SectionRange,
   SlideInterface,
   TrailEntry,
 } from '../slide/slideInterface';
@@ -29,3 +30,13 @@ export { Score } from './score/score';
 export { ScoreProcessor } from './score/scoreProcessor';
 export { SummaryLine } from './score/summaryLine';
 export type { ISummaryLine } from './score/summaryLine';
+export {
+  findSection,
+  isSectionComplete,
+  ownedKeys,
+  pathKey,
+  sectionCrumbs,
+  sectionSlides,
+} from './section/sectionData';
+export type { Crumb } from './section/sectionData';
+export { deleteSection, restartSection } from './section/sectionActions';

@@ -1,7 +1,8 @@
 <template>
   <transition appear group :name="isEnable ? 'transitions-zoom' : ''">
     <q-dialog
-      v-model="props.showOverlay"
+      :model-value="props.showOverlay"
+      @update:model-value="emit('update:showOverlay', $event)"
       id="overlay"
       @click.stop=""
       :class="{ transition: isEnable }"
@@ -52,12 +53,10 @@ const props = defineProps({
 
 const emit = defineEmits<{
   (e: 'update:showOverlay', value: boolean): void;
-  (e: 'handleOverlay'): void;
 }>();
 
 function closeOverlay() {
   emit('update:showOverlay', false);
-  emit('handleOverlay');
 }
 
 // start over functionality

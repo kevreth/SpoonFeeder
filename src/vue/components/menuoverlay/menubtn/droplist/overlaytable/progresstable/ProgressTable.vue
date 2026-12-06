@@ -18,6 +18,17 @@
       @closeInfo="infoOverlay = false"
     />
 
+    <!-- One summary for whichever row's S was clicked (PRD-117). -->
+    <SummaryTable
+      v-if="selected !== null"
+      id="summaryTable"
+      :isEnable="isEnable"
+      :path="selected.path"
+      :complete="selected.complete"
+      @closeSummary="selected = null"
+      @changed="refresh"
+    />
+
     <q-hierarchy
       id="progress"
       class="progressTable center"
@@ -115,15 +126,14 @@
           {{ props.item.pctComplete }}
         </td>
         <td class="summary text-left" :class="rowClass(props.item)">
-          <a v-bind:href="props.item.summary">
-            <SummaryIcon id="summaryIcon" @click="summaryOverlay = true" />
-            <SummaryTable
-              :isEnable="isEnable"
-              id="summaryTable"
-              v-model="summaryOverlay"
-              @closeSummary="summaryOverlay = false"
-            />
-          </a>
+          <SummaryIcon
+            class="summaryIcon"
+            :data-cy="`summary-icon-${(props.item.path ?? []).join('-') || 'course'}`"
+            role="button"
+            tabindex="0"
+            @click="openSummary(props.item)"
+            @keydown.enter="openSummary(props.item)"
+          />
         </td>
       </template>
     </q-hierarchy>
@@ -132,9 +142,24 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue';
-import { Score, CourseFile } from '../../../../../../mediator';
+import {
+  Score,
+  CourseFile,
+  Json,
+  SaveData,
+  findSection,
+  isSectionComplete,
+} from '../../../../../../mediator';
 
-type TableRow = { pctCorrect: string; _level?: number; level?: number; depth?: number };
+type TableRow = {
+  pctCorrect: string;
+  path?: number[];
+  count?: number;
+  complete?: number;
+  _level?: number;
+  level?: number;
+  depth?: number;
+};
 import SummaryIcon from './SummaryIcon.vue';
 import SummaryTable from './SummaryTable.vue';
 import InfoIcon from './InfoIcon.vue';
@@ -148,7 +173,7 @@ defineProps({
   },
 });
 
-const summaryOverlay = ref(false);
+const selected = ref<{ path: number[]; complete: boolean } | null>(null);
 const infoOverlay = ref(false);
 const { t } = useI18n();
 const _columns = [
@@ -204,9 +229,24 @@ const _columns = [
 ];
 
 const course = CourseFile.get();
-let summary = Score.summary(course);
 const columns = ref(_columns);
-const data = ref(summary);
+const data = ref(Score.summary(course));
+
+function refresh(): void {
+  data.value = Score.summary(CourseFile.get());
+}
+
+function openSummary(item: TableRow): void {
+  const path = item.path ?? [];
+  selected.value = {
+    path,
+    complete: isSectionComplete(
+      Json.get(),
+      findSection(Json.sections(), path),
+      SaveData.getSaved()
+    ),
+  };
+}
 const classes = ref('bg-secondary');
 const dark = ref(true);
 

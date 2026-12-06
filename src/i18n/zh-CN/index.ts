@@ -15,8 +15,20 @@ export default {
     course: '{course}'
   },
   trail: {
-    abbr: { CRS: '课程', UNT: '单元', LSN: '课时' },
-    full: { CRS: '课程', UNT: '单元', LSN: '课时' },
+    abbr: { CRS: '课程', UNT: '单元', LSN: '课时', MOD: '模块' },
+    full: { CRS: '课程', UNT: '单元', LSN: '课时', MOD: '模块' },
+  },
+  sectionSummary: {
+    delete: '删除',
+    restart: '重新开始',
+    close: '关闭',
+    confirm: '确认',
+    cancel: '取消',
+    notComplete: '回答完本部分的所有问题后，才能删除或重新开始。',
+    deleteWarning: '删除本部分已保存的答案？此操作无法撤销。',
+    restartWarning: '重新开始本部分？本部分的答案将被清除，并从头开始。',
+    restartWarningLater: '重新开始本部分？本部分及之后所有部分的答案都将被清除，并从头开始。',
+    empty: '本部分尚无已回答的问题。',
   },
   tableColumns: {
     name: '名字',

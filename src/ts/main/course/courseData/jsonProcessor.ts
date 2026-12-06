@@ -3,6 +3,7 @@ import type {
   DivisionProcessor,
   Module,
   SlideInterface,
+  SectionRange,
   TrailEntry,
 } from '../index';
 import { shuffle } from 'lodash';
@@ -13,6 +14,22 @@ import { initSlide } from '../../slidetype/misc/slideFactory';
 export class JsonProcessor
   implements DivisionProcessor<void, void, SlideInterface[]>
 {
+  /**
+   * Where each division's slides sit in the slide list (PRD-117), filled in as
+   * divisions end. Paths use the same indexes as SummaryLine.path.
+   */
+  public readonly sections: SectionRange[] = [];
+  private _open: { path: number[]; start: number }[] = [];
+  private _begin(ctr: number | null, retval: SlideInterface[]): void {
+    const parent = this._open[this._open.length - 1];
+    const path = ctr === null || parent === undefined ? [] : [...parent.path, ctr];
+    this._open.push({ path, start: retval.length });
+  }
+  private _finish(retval: SlideInterface[]): void {
+    const done = this._open.pop();
+    if (done !== undefined)
+      this.sections.push({ path: done.path, start: done.start, end: retval.length });
+  }
   // The traversal passes no parent, so the enclosing divisions are remembered
   // here as each one starts (PRD-012) and reset when a course starts.
   private _course: TrailEntry | null = null;
@@ -34,6 +51,9 @@ export class JsonProcessor
     retval.push(slide);
   }
   course_start(course: Division, retval: SlideInterface[]): void {
+    this._open = [];
+    this.sections.length = 0;
+    this._begin(null, retval);
     this._course = { label: 'CRS', name: course.name };
     this._unit = null;
     this._lesson = null;
@@ -52,6 +72,7 @@ export class JsonProcessor
     // title slide is built, so neither can appear in this slide's trail.
     this._unit = null;
     this._lesson = null;
+    this._begin(ctr, retval);
     this._addNewInfoSlide('Unit', ctr, child, retval);
     this._unit = { label: 'UNT', n: ctr + 1, name: child.name };
   }
@@ -63,6 +84,7 @@ export class JsonProcessor
     _parent: void
   ): void {
     this._lesson = null; // the previous lesson has ended
+    this._begin(ctr, retval);
     this._addNewInfoSlide('Lesson', ctr, child, retval);
     this._lesson = { label: 'LSN', n: ctr + 1, name: child.name };
   }
@@ -73,6 +95,7 @@ export class JsonProcessor
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     _parent: void
   ): void {
+    this._begin(ctr, retval);
     this._addNewInfoSlide('Module', ctr, child, retval);
     if (child.inst != null)
       _loadQuestions(retval, child.inst, false);
@@ -106,20 +129,19 @@ export class JsonProcessor
     return new Array<SlideInterface>();
   }
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  module_end(_child: void, _retval: SlideInterface[], _parent: void): void {
-    return;
+  module_end(_child: void, retval: SlideInterface[], _parent: void): void {
+    this._finish(retval);
   }
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  lesson_end(_child: void, _retval: SlideInterface[], _parent: void): void {
-    return;
+  lesson_end(_child: void, retval: SlideInterface[], _parent: void): void {
+    this._finish(retval);
   }
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  unit_end(_child: void, _retval: SlideInterface[], _parent: void): void {
-    return;
+  unit_end(_child: void, retval: SlideInterface[], _parent: void): void {
+    this._finish(retval);
   }
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  course_end(_course: void, _retval: SlideInterface[]): void {
-    return;
+  course_end(_course: void, retval: SlideInterface[]): void {
+    this._finish(retval);
   }
 }
 

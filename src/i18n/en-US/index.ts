@@ -15,8 +15,20 @@ export default {
     course: '{course}',
   },
   trail: {
-    abbr: { CRS: 'CRS', UNT: 'UNT', LSN: 'LSN' },
-    full: { CRS: 'Course', UNT: 'Unit', LSN: 'Lesson' },
+    abbr: { CRS: 'CRS', UNT: 'UNT', LSN: 'LSN', MOD: 'MOD' },
+    full: { CRS: 'Course', UNT: 'Unit', LSN: 'Lesson', MOD: 'Module' },
+  },
+  sectionSummary: {
+    delete: 'Delete',
+    restart: 'Restart',
+    close: 'Close',
+    confirm: 'Confirm',
+    cancel: 'Cancel',
+    notComplete: 'Delete and Restart are available once every question in this section has been answered.',
+    deleteWarning: 'Delete the saved answers for this section? This cannot be undone.',
+    restartWarning: 'Restart this section? Your answers in it will be erased and you will start it again.',
+    restartWarningLater: 'Restart this section? Your answers in it and in every later section will be erased, and you will start it again.',
+    empty: 'Nothing answered in this section yet.',
   },
   tableColumns: {
     name: 'Name',
