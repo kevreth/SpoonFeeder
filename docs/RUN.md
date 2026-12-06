@@ -238,3 +238,10 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Android SDK and APK; decide on `electron-builder` if an installable package is wanted.
 
 ---
+## 2026-12-06 | SpoonFeeder | issue #215 (Android debug APK)
+
+**What changed:** No source change. The Android SDK lives on the external drive at `/home/kev/library0/temp0/opt/android-sdk` (command-line tools, platform-tools, `platforms;android-35`, `build-tools;35.0.0`) and the Gradle cache at `/home/kev/library0/temp0/opt/gradle`, because the internal drive is nearly full. `~/.bashrc` exports `ANDROID_HOME`, `ANDROID_SDK_ROOT`, `GRADLE_USER_HOME` and the `PATH` entries for them. `yarn android:build` first failed with "Please globally install ./gradlew": `src-capacitor/android/` (gitignored) held only leftover build output and no Gradle wrapper, so it was moved aside and regenerated with `npx cap add android` inside `src-capacitor`. After that the build succeeds (about 3.5 minutes cold) and writes `dist/capacitor/android/apk/debug/app-debug.apk` (15 MB, application id `com.spoonfeeder.app`, all 23 course folders and `index.html` bundled in `assets/public`).
+**Blocked:** The APK was inspected with `apkanalyzer` but not installed or run: there is no device or emulator here. The build needs the external drive mounted. Windows, macOS and iOS are not built; iOS and macOS need a Mac. No signed release build or Play Store packaging.
+**Next session:** Install with `yarn android:deploy` on a phone (USB debugging) and check it by hand; decide on `electron-builder` for a Linux installer.
+
+---
