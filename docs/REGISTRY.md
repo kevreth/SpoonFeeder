@@ -14,3 +14,4 @@
 | [010-imap-overlay/PRD-010-imap-overlay.md](010-imap-overlay/PRD-010-imap-overlay.md) | PRD-010: Image Map Overlay — Decouple `imap` From SVG Internals | Complete |
 | [011-label-exercise/PRD-011-label-exercise.md](011-label-exercise/PRD-011-label-exercise.md) | PRD-011: Diagram Label Exercise (`label`) | Complete |
 | [012-title-slide-trail/PRD-012-title-slide-trail.md](012-title-slide-trail/PRD-012-title-slide-trail.md) | PRD-012: Title Slide Trail — Course, Unit and Lesson Location on Division Title Slides | Complete |
+| [013-info-stage/PRD-013-info-stage.md](013-info-stage/PRD-013-info-stage.md) | PRD-013: Info Stage — A Persistent Animated Scene Behind Consecutive Info Slides | Active |

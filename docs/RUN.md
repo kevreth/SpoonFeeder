@@ -252,3 +252,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Decide the status-bar colour (theme the bars to match the dark UI); try on a phone with `yarn android:deploy`.
 
 ---
+
+## 2026-12-07 | SpoonFeeder | 013-info-stage (PRD, TSK, ADR-031)
+
+**What changed:** Docs only. Wrote PRD-013, TSK-013, `DEC-013.jsonl` and ADR-031 for the info stage: a persistent canvas scene behind consecutive info slides, with one engine in the app and one stage module per course. It follows five throwaway prototypes (Big History timeline and cosmological era, Docker, Bash, JavaScript) built as standalone pages from the courses' own slide text; the owner accepted the Big History timeline as the right kind of animation, with the constraints that info slides never auto-advance and have no beats. No application code was changed.
+**Blocked:** PRD-013 has four open questions (module language, YAML shape, behaviour across a non-stage slide, first-view animation); TSK-013 T-001 resolves them with the owner before implementation. The prototype source lives only in the published pages and in the session scratch directory, which may be cleared (T-006 copies it into the tree).
+**Next session:** Resolve T-001, then implement TSK-013 on `feat/013-info-stage`, starting with the engine and the `history` timeline stage.
+
+---

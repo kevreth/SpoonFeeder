@@ -1,0 +1,147 @@
+---
+title: "PRD-013: Info Stage — A Persistent Animated Scene Behind Consecutive Info Slides"
+repo: "spoonfeeder/SpoonFeeder"
+created: "2026-12-07"
+status: "Active"
+priority: "2 — optional presentation layer; first delivered for the Big History course"
+---
+
+## Problem
+
+Info slides are an AsciiDoc card, and each one is destroyed and recreated when the learner continues (`IndexPage.vue` keys the exercise component on `currentSlide.txt`). A run of info slides therefore reads as a stack of unrelated pages joined by hard cuts. For some material this loses the point. In Big History the subject *is* a picture: a time axis on which four eras become thinner and thinner toward the present. A table (the current `html=big.history.timeline` embed) states the fact, but it cannot show it.
+
+Adding transitions or effects around the card does not help. Prototypes (see References) showed that the useful change is different in kind: the slides should be moments in one continuous scene, where the visual is the subject and each slide moves it to its next state. The camera zooms; markers glide; units, eras and labels appear because the scene reached them, not because a caption said so.
+
+Learners study for long sessions, so the layer must add no effort. It must not require extra clicks, must not advance by itself, and must not hide anything the text says.
+
+## Scope
+
+**In scope:**
+- A **stage**: a canvas scene shown above the info card, which stays mounted across consecutive info slides that name the same stage, and animates between per-slide target states.
+- A **stage engine** in the application: eased and linear scalars stepping toward targets, optional enter choreography with cancellable timers, reduced-motion snapping, idle detection, and drawing helpers. Written once, unit-tested.
+- A **stage module** per course, authored in the course folder, that supplies the scene: its virtual size, its scalars, its named states, and its draw function.
+- Course schema additions: a `stages` map in `course.yml`, and an optional `stage` field on info slides naming a stage and a state.
+- A `StagePlayer.vue` component integrated into `IndexPage.vue` outside the keyed exercise component.
+- Delivering the first two stage modules for the `history` course (the timeline of the four eras, and the cosmological era), ported from the prototypes.
+- A smoke test, run by the unit suite, that loads every stage module and draws every state against a fake canvas context.
+- An authoring guide (CTX) and updates to the course template and schema documentation.
+
+**Out of scope:**
+- Auto-play, auto-advance, timed sequences the learner must wait for, or beats within a slide. A slide is one learner action; the stage only changes its state in response.
+- Backward navigation. The app has none today (the last save entry is the cursor). Target states are absolute per slide, so stages will work with it when it exists, but this epic does not add it.
+- Stages on exercises (`bool`, `mc`, `sort`, `gap`, and so on) or in reviews. Using the stage as an answer surface is a separate, later question.
+- Stage modules for any course other than `history`. The Docker, Bash and JavaScript prototypes are evidence the engine generalises; their courses are separate work.
+- Narration, audio, or text-to-speech.
+- A visual editor or authoring tool for stages. Authors write a module in TypeScript or JavaScript.
+- Changing how `html=` embeds work. Existing embeds keep working and are not migrated.
+
+## Design
+
+### The stage module contract
+
+A stage module is an ES module in the course folder, imported at build time by the course-content plugin (see Course content delivery). It exports one default object:
+
+```ts
+interface StageModule {
+  vw: number; vh: number;                 // virtual drawing size; the canvas scales to the container
+  def: Record<string, number>;            // every animatable scalar and its resting value
+  rate?: Record<string, number>;          // per-scalar easing rate (default 2.4 per second)
+  lin?: Record<string, number>;           // scalars that move linearly, in units per second (e.g. typed characters)
+  states: Record<string, StageState>;     // named states, referenced from slides
+  draw(c: CanvasRenderingContext2D, k: Record<string, number>, state: string, t: number): void;
+}
+interface StageState {
+  targets: Record<string, number>;        // scalar targets; omitted scalars return to `def`
+  enter?(api: { cur; tgt; later(ms, fn) }): void;   // optional per-slide choreography
+}
+```
+
+`draw` is a pure function of the current scalar values; it reads no globals and owns no animation. Everything that moves is a scalar, so the engine can snap, pause, skip and test it. `enter` is the only place timers are scheduled, through `later`, which the engine cancels when the slide changes.
+
+### The engine
+
+The engine is framework-agnostic TypeScript in `src/ts/main/stage/`, with no Vue and no DOM beyond the canvas context handed to it.
+
+- **Stepping.** Each frame, every scalar moves toward its target: exponentially at its `rate`, or linearly at its `lin` speed. The camera in the prototypes is two ordinary scalars in an inverse-hyperbolic-sine space, so a zoom across five orders of magnitude eases smoothly without a special case.
+- **Idle.** The loop runs only while some scalar is moving or a timer is pending, then stops and does a final draw.
+- **Reduced motion.** When `prefers-reduced-motion: reduce` is set, scalars snap to their targets and `later` callbacks run immediately.
+- **Cancellation.** Changing slide cancels pending timers; unmounting cancels the frame loop.
+- **Helpers.** Text, rounded rectangle (with a fallback for engines lacking `roundRect`), line, arrow and dot, shared by stage modules.
+
+### Course YAML
+
+```yaml
+stages:
+  timeline: stage.timeline.ts
+  cosmological: stage.cosmological.ts
+
+units:
+  - name: Introduction to Big History
+    ...
+              - type: info
+                stage: timeline/units-of-time-ga      # <stage id>/<state name>
+                txt: |
+                  Abbreviations indicate large units of time ...
+```
+
+`stage` is optional and only meaningful on `info` slides. Its absence leaves a slide exactly as it renders today. `txt` stays the save key and is unchanged by this epic. The `stage` field is display-only, like the trail in PRD-012.
+
+### Where the stage sits and how long it lives
+
+`StagePlayer.vue` is rendered by `IndexPage.vue` outside the `:key="currentSlide.txt"` exercise component, directly above it. It stays mounted while consecutive slides name the same stage id, and the engine's scalar values carry over, so the next slide's state is reached by animation from where the previous one left the scene. It unmounts when a slide has no `stage` or names a different stage id, and nothing is kept.
+
+On reload into an unanswered slide (the `restored` path), the stage draws the slide's state immediately, with no tween and no enter choreography, so the learner is not made to watch an introduction they have already seen.
+
+### Learner experience
+
+The learner clicks Continue once per slide, as today. The `ContinueButton` is never disabled or delayed by the stage. A slide's enter choreography (for example, era bands appearing one after another) runs on its own timers while the learner reads; clicking Continue during it simply moves on and cancels it. Nothing waits, and nothing advances without a click.
+
+### Accessibility and content rule
+
+The canvas is `aria-hidden`. The slide's text card remains the complete statement of the content. A stage may add labels, but a learner who never looks at it must lose no information. This rule is checked in review of each stage module; it is not machine-enforced.
+
+### Responsive layout
+
+The canvas fills the card width and scales its virtual `vw` by `vh` size to fit, redrawing on resize. The stage sits above the info card at every width. Very narrow screens simply see a smaller scene; stage modules size their type for legibility at the 360 px width noted in the Testing section.
+
+### Course content delivery
+
+`quasar.config.cjs` has a custom plugin that injects course content by the `COURSE` environment variable. Stage modules are imported by that same mechanism, as dynamic imports of files named in the selected course's `stages` map, so a build for one course bundles only that course's stage modules. This works offline and in the Capacitor and Electron builds, which bundle course folders. Stage modules are trusted authored content, as `html=` embeds with scripts already are.
+
+## Success Criteria
+
+- A `history` course info slide that names a stage shows the animated scene above its card, and the scene persists across consecutive slides with the same stage id without remounting or flashing.
+- Every state of every stage module draws without error against the fake context, and the smoke test fails the build if one throws.
+- A course with no `stages` renders byte-for-byte as before, and `yarn test:diff` shows no deviations.
+- Info slides remain one click each, with no auto-advance, and the Continue button is never delayed or disabled by the stage.
+- With `prefers-reduced-motion: reduce`, stages show each slide's final state with no movement.
+- Reloading into a stage slide shows its state immediately.
+- Save data is unchanged: `txt` keys are untouched and no migration is needed.
+- `make` and `make test` pass, with coverage thresholds met and no stderr output.
+
+## Testing
+
+Surfaces that need coverage, with no specific cases:
+
+- **Engine (unit):** exponential and linear stepping, convergence and snapping, idle stop and restart, timer cancellation on slide change, reduced-motion behaviour, and behaviour after unmount.
+- **Schema and loading (unit):** the `stages` map and `stage` field parse; unknown stage ids, unknown state names and missing files fail with clear, located errors; slides without `stage` are unchanged.
+- **Stage modules (smoke):** every state of every stage module draws against a fake context at its target values and at intermediate values.
+- **`StagePlayer` (component):** mount and unmount, persistence across same-stage slides, unmount on a slide without a stage, the restored path, canvas sizing on resize, and `aria-hidden`.
+- **Integration (e2e):** the `history` journey completes with stages present; Continue stays one click per slide; selectors are kept in lockstep per ADR-022; the `test` course journey is unchanged.
+- **Regression:** replay diff shows no deviations (nothing saved is orphaned).
+- **Manual:** the `history` course on desktop width and at a 360 px width, with and without reduced motion, and in the Android build.
+
+## References
+
+- Prototypes, built as standalone pages from the course's own slide text (private to the author; the source is in each page's HTML): Big History timeline https://claude.ai/artifact/2TRRX1D17Rqaub2YPnbYCF and cosmological era https://claude.ai/artifact/9gs7WTb2wwVhgfLgeKR87W; Docker https://claude.ai/artifact/DstgDPSMFarHvv7rYJJHTG; Bash https://claude.ai/artifact/BRi1X8UEaR1vkNYvMm9Ew4; JavaScript https://claude.ai/artifact/WDdXiBp2RB5jP2kKP2CWkA.
+- ADR-031 (stage engine in the app, stage module per course).
+- ADR-019 (Pinia slide-store bridge), ADR-022 (e2e selector lockstep), PRD-012 (display-only `SlideInterface` field precedent), CTX-002 (pedagogical approach).
+
+## Open questions
+
+These are resolved with the owner in TSK-013 T-001 before implementation, and each answer goes in `DEC-013.jsonl`.
+
+1. **Module language.** TypeScript or plain JavaScript for stage modules? TypeScript gets the contract checked by `yarn type-check`, at the cost of a build step that course authors may not expect. Recommended: TypeScript.
+2. **YAML shape.** A `<stage>/<state>` string, or an object `{ id, state }`? Recommended: the string, for brevity in long courses.
+3. **Behaviour across a non-stage slide.** When a question interrupts a run of stage slides (as the `history` course alternates info slides and `bool` questions), should the stage resume from its last state when the next stage slide arrives, or restart from its resting state? Recommended: resume, by keeping the last scalar values for that stage id for the rest of the lesson.
+4. **Intro animation on first view.** Should a stage's opening state be animated in from `def` the first time it is shown, or drawn already complete? Recommended: animate in on first view, draw complete on restore.
