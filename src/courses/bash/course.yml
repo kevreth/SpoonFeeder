@@ -203,10 +203,6 @@ units:
           - type: bool
             txt: question
             ans: 'no'
-        ccq:
-          - type: bool
-            txt: question
-            ans: 'no'
         txt: |
           Arrows represent containership.
           [graphviz, format="svg"]

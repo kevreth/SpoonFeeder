@@ -74,9 +74,9 @@ export class JsonProcessor
     _parent: void
   ): void {
     this._addNewInfoSlide('Module', ctr, child, retval);
-    if (child.inst !== undefined)
+    if (child.inst != null)
       _loadQuestions(retval, child.inst, false);
-    if (child.exercises !== undefined) {
+    if (child.exercises != null) {
       if (RANDOM.is()) child.exercises = shuffle(child.exercises);
       _loadQuestions(retval, child.exercises, true);
     }
