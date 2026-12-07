@@ -13,6 +13,7 @@ status: "TODO"
 - [ ] **T-004** Record a baseline snapshot with `yarn test:e2e:snapshot` and confirm `yarn test:diff` shows no deviations
 - [ ] **T-005** Check whether the Android WebView at min SDK 23 exposes `speechSynthesis` and which voices; record in `DEC-014.jsonl`
 - [ ] **T-006** Check the Electron build on Linux for available voices; record in `DEC-014.jsonl`
+- [ ] **T-007** Shortlist open-source voices (for example Kokoro, Piper), check each licence and quality for the first languages, and record in `DEC-014.jsonl`
 
 ## Course type
 
@@ -37,7 +38,12 @@ status: "TODO"
 - [ ] **T-415** Unit tests for the `Access` preference: default, persistence, unknown stored values
 - [ ] **T-420** Unit tests for segment extraction
 - [ ] **T-430** Unit tests for the narrator against a fake backend, including no backend present
-- [ ] **T-440** Code-only guard: no audio, voice or model files are added
+- [ ] **T-440** Guard: no audio files are committed to the repository or included in course files
+- [ ] **T-450** Implement the audio-needed rule from ADR-032 as a pure function of course type, access and preference, with tests over the full table
+- [ ] **T-460** Define the voice pack: a text manifest and hash-named per-segment clips; a `make audio` step that generates missing clips from course text with a pinned open-source voice and checks the voice licence
+- [ ] **T-470** Implement the clip backend in front of the on-device backend, falling back on a missing pack or clip
+- [ ] **T-480** Implement on-demand pack download and offline cache on web, Electron and Capacitor; bundle the default pack into `CHILD` and `LANGUAGE` builds as separate files
+- [ ] **T-490** Choose the audio format after checking support on the Android WebView and Electron
 
 ## Docs
 

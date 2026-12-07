@@ -14,7 +14,8 @@ Adult students in long study sessions often prefer to listen instead of read, or
 
 **In scope:**
 - Read-aloud of `ADULT` courses: info slides, and the text of questions and options.
-- A play, pause and replay control, and a preference that is remembered and off by default.
+- A play, pause and replay control, and an "audio on" preference that is remembered and off by default.
+- Using the generated voice pack (ADR-032) when the learner has audio on, downloaded on demand, with on-device speech as the fallback.
 - Highlighting the sentence being spoken in the text card.
 - The shared narrator and on-device speech backend from PRD-014, delivered as part of this epic.
 - An optional `say` override on any slide for text that does not read well aloud.

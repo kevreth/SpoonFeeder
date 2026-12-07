@@ -26,6 +26,7 @@ Modes 1 and 2 cannot be produced by adding narration to the adult courses. They 
 - A **course type** enumeration, `ADULT | CHILD | LANGUAGE`, declared in `course.yml` and defaulting to `ADULT` so every existing course is unchanged.
 - An **access** enumeration, `STANDARD | AUDIO | VISUAL | TACTILE`, a learner setting that is independent of course type (see Design).
 - A **narrator**: a framework-agnostic service in `src/ts/main/narration/` that turns a slide into speakable segments, speaks them, and cancels on slide change, behind an interface with a replaceable speech backend.
+- **Voice packs**: generated audio delivered separately from course files, one pack per course per voice, chosen by the rule in ADR-032.
 - An **on-device speech backend** using the platform text-to-speech (the Web Speech API in the browser and Electron, the system engine under Capacitor), with feature detection and a silent fallback.
 - A user preference for narration, persisted locally, with the narrator off by default.
 - Coordination rules between narration and the other presentation layers (the info stage of PRD-013, screen readers).
@@ -34,7 +35,7 @@ Modes 1 and 2 cannot be produced by adding narration to the adult courses. They 
 **Out of scope:**
 - Auto-advancing slides. Narration never advances, delays or disables Continue.
 - Speech recognition. No mode asks the learner to speak.
-- Pre-generated or cloud-generated audio files (see "Code only" below).
+- Live cloud text-to-speech at run time.
 - Writing the CHILD or LANGUAGE course content.
 - A dedicated deafblind mode (see Design: `TACTILE` is a conformance target).
 
@@ -42,7 +43,7 @@ Modes 1 and 2 cannot be produced by adding narration to the adult courses. They 
 
 ### Where the voice comes from
 
-Three sources were considered:
+Superseded in part by ADR-032: generated audio files are accepted, because plain text always backs them up and they are generated from it. They are delivered as voice packs, separate from course files, by rule from course type, `access` and an audio preference (default off). On-device speech remains the fallback and the first-run path. The sources considered:
 
 - **On-device speech.** No files, works for any text in any course, offline once voices are installed. Voice quality and the set of voices vary by device; the Linux Electron build depends on a system speech service and may expose no voices.
 - **Pre-generated AI audio files.** Better and consistent voices, but they are binary assets, large across long courses, and conflict with the code-only rule recorded in PRD-013.
@@ -86,21 +87,23 @@ A slide becomes a list of **segments**: a piece of text, a language tag, and a r
 - The info stage is `aria-hidden` and is unaffected; narration reads the text card, which is already a complete statement of the content.
 - Narration is not a screen reader. It must not announce through live regions in a way that doubles with a screen reader; mode 3 defines that boundary.
 
-### Code only
+### Audio delivery
 
-Narration adds no audio, voice, or model files to the repository or the bundle.
+See ADR-032. In short: audio is never in the course files; `CHILD` and `LANGUAGE` builds ship the default voice pack as separate files; `ADULT` builds ship none and download a pack when a learner is `AUDIO` or turns audio on; `VISUAL` and `TACTILE` learners never get audio. Packs are build outputs, not committed. Extra voices are optional downloads, at no cost where an open-source voice with a suitable licence is used.
 
 ## Success Criteria
 
 - A course with no `course_type` loads and behaves exactly as before.
 - Every stub PRD names its audience, scope and open questions, and a mode can be developed without changing another mode's PRD.
 - The narrator can speak, pause, resume and cancel a slide's segments in a supported browser, and degrades to silence, with a visible indication, where no voice exists.
-- No new binary files are added.
+- No audio is committed to the repository or included in any course file; packs are build outputs.
+- An adult at `STANDARD` with the audio preference off downloads and bundles no audio.
 
 ## Testing
 
 - Unit tests for course-type validation and the default.
 - Unit tests for segment extraction and for the narrator's state machine against a fake speech backend, including cancel on slide change and behaviour when the backend is absent.
+- Unit tests for the audio-needed rule over every course type, access value and preference value, and for the pack manifest and clip lookup.
 - A manual check of the speech backend in Chrome, the Electron build, and the Android WebView.
 
 ## Open questions

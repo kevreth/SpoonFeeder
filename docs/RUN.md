@@ -276,3 +276,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Develop PRD-018 (mode 4): resolve its open questions, write its design and TSK.
 
 ---
+
+## 2026-12-07 | SpoonFeeder | 014-narration (ADR-032 audio delivery)
+
+**What changed:** Docs only. Added ADR-032: generated audio is accepted and delivered as voice packs, one per course per voice, separate from course files, each a text manifest plus hash-named per-segment clips built from course text and not committed. A rule over course type, `access` and an audio preference (default off) says who needs audio: `CHILD`, `LANGUAGE` and `AUDIO` always, `ADULT` at `STANDARD` only with audio on, `VISUAL` and `TACTILE` never. `CHILD` and `LANGUAGE` builds ship the default pack; `ADULT` builds download on demand. Updated PRD-014, TSK-014, DEC-014 and PRD-018.
+**Blocked:** Audio format support on the Android WebView and Electron, voice licences, pack hosting, and whether a deaf or deafblind child has any course are open.
+**Next session:** Develop PRD-018 (mode 4): resolve its open questions, write its design and TSK.
+
+---
