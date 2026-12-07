@@ -1,7 +1,7 @@
 <template>
   <div class="sf-narration" data-cy="narration">
     <q-btn
-      v-if="settings.audioOn"
+      v-if="audible"
       flat
       round
       dense
@@ -11,7 +11,7 @@
       @click="onToggle"
     />
     <q-btn
-      v-if="settings.audioOn"
+      v-if="audible"
       flat
       round
       dense
@@ -21,7 +21,7 @@
       @click="narrator.replay()"
     />
     <q-btn
-      v-if="settings.audioOn"
+      v-if="audible"
       flat
       round
       dense
@@ -45,7 +45,7 @@
           <div class="text-h6">Narration</div>
         </q-card-section>
         <q-card-section class="column q-gutter-md">
-          <q-toggle v-model="settings.audioOn" label="Read aloud" data-cy="setting-audio" />
+          <q-toggle v-if="!silentAccess" v-model="settings.audioOn" label="Read aloud" data-cy="setting-audio" />
           <q-select
             v-model="settings.readAlong"
             :options="READ_ALONG"
@@ -53,12 +53,14 @@
             data-cy="setting-readalong"
           />
           <q-select
+            v-if="!silentAccess"
             v-model="settings.voice"
             :options="voices"
             label="Voice"
             data-cy="setting-voice"
           />
           <q-slider
+            v-if="!silentAccess"
             v-model="settings.speed"
             :min="0.5"
             :max="2"
@@ -84,8 +86,8 @@
 </template>
 
 <script setup lang="ts">
-import { onBeforeUnmount, ref } from 'vue';
-import { ACCESS_VALUES, READ_ALONG_VALUES, listVoices } from '../../../ts/main/narration';
+import { computed, onBeforeUnmount, ref } from 'vue';
+import { ACCESS_VALUES, READ_ALONG_VALUES, activeCourseType, audioNeeded, listVoices } from '../../../ts/main/narration';
 import { useNarration } from '../../composables/useNarration';
 
 const { narrator, settings } = useNarration();
@@ -96,6 +98,9 @@ const state = ref(narrator.getState());
 const off = narrator.subscribe((s) => (state.value = s));
 onBeforeUnmount(off);
 const voices = listVoices();
+// Deaf and braille-display learners are offered no audio controls (PRD-019).
+const audible = computed(() => audioNeeded(activeCourseType.get(), settings.access, settings.audioOn));
+const silentAccess = computed(() => settings.access === 'VISUAL' || settings.access === 'TACTILE');
 
 function onToggle(): void {
   if (state.value === 'speaking') narrator.pause();

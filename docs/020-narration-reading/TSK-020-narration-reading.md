@@ -2,7 +2,7 @@
 title: "TSK-020: Narration Mode 6 — Reading Courses for Children"
 prd: "PRD-020-narration-reading.md"
 created: "2026-12-07"
-status: "TODO"
+status: "In Progress"
 ---
 
 Depends on the course type, settings, narrator, voice-pack and read-along tasks in `TSK-014` and `TSK-018`; implement those first.
@@ -15,7 +15,7 @@ Depends on the course type, settings, narrator, voice-pack and read-along tasks 
 
 ## Load checks
 
-- [ ] **T-010** In a `READING` course accept only `info`, `mc`, `bool` and `gap` slides and fail with a located error otherwise
+- [x] **T-010** In a `READING` course accept only `info`, `mc`, `bool` and `gap` slides and fail with a located error otherwise
 - [ ] **T-020** Allow `syllable` read-along in a course only when the course declares it
 
 ## Display
@@ -39,7 +39,7 @@ Depends on the course type, settings, narrator, voice-pack and read-along tasks 
 
 ## Course validation
 
-- [ ] **T-300** Add the rule to the PRD-022 validator (CTX-006) instead of writing a separate check: `reading-types`: a `READING` course uses only `info`, `mc`, `bool` and `gap`
+- [x] **T-300** Add the rule to the PRD-022 validator (CTX-006) instead of writing a separate check: `reading-types`: a `READING` course uses only `info`, `mc`, `bool` and `gap`
 
 ## Docs
 

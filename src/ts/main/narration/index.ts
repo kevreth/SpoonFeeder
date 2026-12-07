@@ -5,7 +5,7 @@ export { spokenForm, explanationForm, OPTION_TYPES, type SpeakableSlide } from '
 export { Narrator, type NarratorState } from './narrator';
 export { createWebSpeechBackend, listVoices } from './webSpeechBackend';
 export { audioNeeded } from './audioNeeded';
-export { parseCourseType } from './courseType';
+export { parseCourseType, activeCourseType } from './courseType';
 export { findSentenceRange, markSentence, HIGHLIGHT_NAME } from './highlight';
 export { parseCourseOverrides, courseOverrides } from './overrides';
 export { applySpokenForms } from './applySpokenForms';

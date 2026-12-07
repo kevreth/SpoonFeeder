@@ -1,5 +1,6 @@
+import { audioNeeded } from './audioNeeded';
 import { explanationForm, spokenForm, type SpeakableSlide } from './spoken';
-import type { LearnerSettings, Segment, SpeechBackend } from './types';
+import type { CourseType, LearnerSettings, Segment, SpeechBackend } from './types';
 
 export type NarratorState = 'idle' | 'speaking' | 'paused';
 
@@ -19,6 +20,7 @@ export class Narrator {
   constructor(
     private backend: SpeechBackend | null,
     private getSettings: () => LearnerSettings,
+    private getCourseType: () => CourseType = () => 'ADULT',
   ) {}
 
   getState(): NarratorState {
@@ -46,10 +48,16 @@ export class Narrator {
     this.listeners.forEach((fn) => fn(s));
   }
 
-  /** Speak segments in order, cancelling whatever was speaking. No-op when audio is off. */
+  /** ADR-032: whether this learner on this course gets audio at all. */
+  audible(): boolean {
+    const { access, audioOn } = this.getSettings();
+    return audioNeeded(this.getCourseType(), access, audioOn);
+  }
+
+  /** Speak segments in order, cancelling whatever was speaking. No-op when no audio is due. */
   async speak(segments: Segment[]): Promise<void> {
     this.cancel();
-    if (!this.backend || !this.getSettings().audioOn || segments.length === 0) return;
+    if (!this.backend || !this.audible() || segments.length === 0) return;
     this.last = segments;
     const my = ++this.token;
     this.set('speaking');

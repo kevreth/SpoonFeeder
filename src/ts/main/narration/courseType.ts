@@ -9,3 +9,12 @@ export function parseCourseType(value: unknown, courseName: string): CourseType 
     `Course "${courseName}": unknown course_type ${JSON.stringify(value)}; expected one of ${COURSE_TYPES.join(', ')}`,
   );
 }
+
+let current: CourseType = 'ADULT';
+/** The loaded course's type, set by course loading. */
+export const activeCourseType = {
+  get: (): CourseType => current,
+  set: (t: CourseType): void => {
+    current = t;
+  },
+};

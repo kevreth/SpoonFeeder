@@ -176,7 +176,9 @@ function handleAnswer({ selected, correct }: { selected: AnswerType; correct: bo
   slide.setRes(selected);
   // immediateConclusion slides (info) record a save but play no audio —
   // mirrors the legacy conclude2 path.
-  if (!slide.immediateConclusion) audioPlayer?.playAudio(correct);
+  // Visual and tactile learners hear no sound cues; the feedback is on screen.
+  const silent = settings.access === 'VISUAL' || settings.access === 'TACTILE';
+  if (!slide.immediateConclusion && !silent) audioPlayer?.playAudio(correct);
   void slide.saveData();
   if (!slide.immediateConclusion) void narrator.onAnswer(slide, correct);
   showExplain.value = !!slide.exp;

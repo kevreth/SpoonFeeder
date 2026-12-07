@@ -2,7 +2,7 @@
 title: "TSK-019: Access Mode 5 — Visual-Only Instruction for Deaf Learners"
 prd: "PRD-019-access-visual.md"
 created: "2026-12-07"
-status: "TODO"
+status: "In Progress"
 ---
 
 Depends on the `access` setting in `TSK-014` and the `skill` field and progress rules in `TSK-016`.
@@ -15,11 +15,11 @@ Depends on the `access` setting in `TSK-014` and the `skill` field and progress 
 
 ## Behaviour
 
-- [ ] **T-010** Hide narration and voice-pack controls when `access` is `VISUAL`
-- [ ] **T-020** Never play, offer or download audio for a `VISUAL` learner
-- [ ] **T-030** Give every sound cue (correct, wrong, prompts) a visible equivalent
-- [ ] **T-040** Skip `listening` and `speaking` modules for `VISUAL` (TSK-016 T-210) and exclude them from totals (TSK-016 T-230)
-- [ ] **T-050** Confirm no course can override `access`
+- [x] **T-010** Hide narration and voice-pack controls when `access` is `VISUAL`
+- [x] **T-020** Never play, offer or download audio for a `VISUAL` learner
+- [ ] **T-030** (answer feedback is already visible and chimes are muted; no full audit of other cues) Give every sound cue (correct, wrong, prompts) a visible equivalent
+- [ ] **T-040** (waits for TSK-016 module skipping) Skip `listening` and `speaking` modules for `VISUAL` (TSK-016 T-210) and exclude them from totals (TSK-016 T-230)
+- [x] **T-050** Confirm no course can override `access`
 
 ## Tests
 

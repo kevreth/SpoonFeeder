@@ -197,6 +197,55 @@ const stage: Rule = {
   },
 };
 
+const typed = (data: unknown, courseType: string) => isMap(data) && data.course_type === courseType;
+
+const onlyTypes = (id: string, courseType: string, allowed: string[]): Rule => ({
+  id,
+  severity: 'error',
+  check(data, ctx, report) {
+    if (!typed(data, courseType)) return;
+    eachSlide(ctx, ({ slide, path }, type) => {
+      if (!allowed.includes(type))
+        report(`a ${courseType} course allows only ${allowed.join(', ')}; found ${type}`, { path, slide: slide.txt });
+    });
+  },
+});
+
+const childPictures: Rule = {
+  id: 'child-pictures',
+  severity: 'error',
+  check(data, ctx, report) {
+    if (!typed(data, 'CHILD')) return;
+    const picture = (v: unknown) => /\bsvg=\w/.test(String(v));
+    eachSlide(ctx, ({ slide, path }, type) => {
+      const at = { path, slide: slide.txt };
+      if (type === 'info' && !picture(slide.txt)) report('a CHILD info slide needs an svg= picture', at);
+      if (type === 'mc' && Array.isArray(slide.o) && !(slide.o as unknown[]).every(picture))
+        report('every option in a CHILD course must be an svg= picture', at);
+    });
+  },
+};
+
+const SKILLS = ['listening', 'speaking', 'reading', 'writing'];
+
+const skill: Rule = {
+  id: 'skill',
+  severity: 'error',
+  check(data, _ctx, report) {
+    if (!typed(data, 'LANGUAGE')) return;
+    const list = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
+    const units = list((data as Record<string, unknown>).units);
+    units.forEach((u, ui) =>
+      list(isMap(u) ? u.lessons : null).forEach((l, li) =>
+        list(isMap(l) ? l.modules : null).forEach((m, mi) => {
+          if (!isMap(m) || !SKILLS.includes(String(m.skill)))
+            report(`a LANGUAGE module needs skill: ${SKILLS.join(', ')}`, { path: [ui, li, mi] });
+        }),
+      ),
+    );
+  },
+};
+
 /** Add a rule by writing one object above and listing it here, with one test. */
 export const RULES: readonly Rule[] = [
   parse,
@@ -208,4 +257,8 @@ export const RULES: readonly Rule[] = [
   assetsExist,
   courseType,
   stage,
+  onlyTypes('child-types', 'CHILD', ['info', 'mc']),
+  childPictures,
+  onlyTypes('reading-types', 'READING', ['info', 'mc', 'bool', 'gap']),
+  skill,
 ];

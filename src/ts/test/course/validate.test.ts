@@ -63,6 +63,16 @@ describe('rules', () => {
     expect(rules(course([{ ...info, stage: 'x' }]))).toEqual(['stage']);
     expect(rules(course([{ ...good, stage: 'a/b' }]))).toEqual(['stage']);
   });
+  it('child, reading and language course rules', () => {
+    const child = { course_type: 'CHILD' };
+    expect(rules(course([{ type: 'info', txt: 'svg=bus' }, { type: 'mc', txt: 'q', o: ['svg=bus'] }], child), [])).toEqual(
+      ['assets-exist', 'assets-exist'],
+    );
+    expect(rules(course([{ type: 'bool', txt: 'b', ans: true }], child))).toEqual(['child-types']);
+    expect(rules(course([{ type: 'info', txt: 'words' }, good], child))).toEqual(['child-pictures', 'child-pictures']);
+    expect(rules(course([{ type: 'sort', ans: ['a'] }], { course_type: 'READING' }))).toEqual(['reading-types']);
+    expect(rules(course([good], { course_type: 'LANGUAGE' }))).toEqual(['skill']);
+  });
   it('course-type', () => {
     expect(rules(course([good], { course_type: 'KID' }))).toEqual(['course-type']);
     expect(rules(course([good], { narration: { access: 'AUDIO' } }))).toEqual(['course-type']);

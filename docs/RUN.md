@@ -364,3 +364,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Owner review, then CTX-003.
 
 ---
+
+## 2026-12-08 | SpoonFeeder | 014 to 020 (access rules and course-type checks)
+
+**What changed:** The narrator now follows ADR-032: never audio for `VISUAL` or `TACTILE`, always for `AUDIO` and for `CHILD`, `LANGUAGE` and `READING` courses. Answer chimes are muted for `VISUAL` and `TACTILE`. Validator rules `child-types`, `child-pictures`, `reading-types` and `skill`.
+**Blocked:** The mode interfaces themselves (015, 016, 017, 020) are not built; there is no CHILD, LANGUAGE or READING course to build them against, and voice packs do not exist.
+**Next session:** Author a first course of one of the new types, or build voice packs.
+
+---

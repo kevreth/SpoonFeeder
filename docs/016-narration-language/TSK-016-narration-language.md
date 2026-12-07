@@ -2,7 +2,7 @@
 title: "TSK-016: Narration Mode 2 — Second-Language Learners"
 prd: "PRD-016-narration-language.md"
 created: "2026-12-07"
-status: "TODO"
+status: "In Progress"
 ---
 
 Depends on the course type, settings, narrator, voice-pack and read-along tasks in `TSK-014` and `TSK-018`; implement those first.
@@ -42,7 +42,7 @@ Depends on the course type, settings, narrator, voice-pack and read-along tasks 
 
 ## Course validation
 
-- [ ] **T-300** Add the rule to the PRD-022 validator (CTX-006) instead of writing a separate check: `skill` and `native`: every module of a `LANGUAGE` course has a known `skill`
+- [x] **T-300** Add the rule to the PRD-022 validator (CTX-006) instead of writing a separate check: `skill` and `native`: every module of a `LANGUAGE` course has a known `skill`
 
 ## Docs
 

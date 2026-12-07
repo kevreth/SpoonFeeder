@@ -251,3 +251,22 @@ describe('course overrides', () => {
     courseOverrides.set({});
   });
 });
+
+describe('audio follows ADR-032', () => {
+  const slide = { type: 'info', txt: 'Hi.' };
+  const spoken = async (settings: Partial<LearnerSettings>, type: 'ADULT' | 'CHILD') => {
+    const b = new FakeBackend();
+    const n = new Narrator(b, () => ({ ...DEFAULT_SETTINGS, ...settings }), () => type);
+    void n.onSlide(slide);
+    await tick();
+    return b.spoken.length;
+  };
+  it('never speaks to VISUAL or TACTILE learners, even with audio on', async () => {
+    expect(await spoken({ audioOn: true, access: 'VISUAL' }, 'CHILD')).toBe(0);
+    expect(await spoken({ audioOn: true, access: 'TACTILE' }, 'ADULT')).toBe(0);
+  });
+  it('speaks to AUDIO learners and CHILD courses with audio off', async () => {
+    expect(await spoken({ access: 'AUDIO' }, 'ADULT')).toBe(1);
+    expect(await spoken({}, 'CHILD')).toBe(1);
+  });
+});

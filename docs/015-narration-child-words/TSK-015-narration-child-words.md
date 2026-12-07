@@ -2,7 +2,7 @@
 title: "TSK-015: Narration Mode 1 — Pre-Literate Child Word Courses"
 prd: "PRD-015-narration-child-words.md"
 created: "2026-12-07"
-status: "TODO"
+status: "In Progress"
 ---
 
 Depends on the course type, settings, narrator and voice-pack tasks in `TSK-014` and `TSK-018`; implement those first.
@@ -15,8 +15,8 @@ Depends on the course type, settings, narrator and voice-pack tasks in `TSK-014`
 
 ## Load checks
 
-- [ ] **T-010** In a `CHILD` course, accept only `info` and `mc` slides and fail with a located error otherwise
-- [ ] **T-020** In a `CHILD` course, require every `mc` option and every info picture to be an `svg=` reference and fail on a text option
+- [x] **T-010** In a `CHILD` course, accept only `info` and `mc` slides and fail with a located error otherwise
+- [x] **T-020** In a `CHILD` course, require every `mc` option and every info picture to be an `svg=` reference and fail on a text option
 
 ## Display
 
@@ -44,7 +44,7 @@ Depends on the course type, settings, narrator and voice-pack tasks in `TSK-014`
 
 ## Course validation
 
-- [ ] **T-300** Add the rule to the PRD-022 validator (CTX-006) instead of writing a separate check: `child-types`: a `CHILD` course uses only `info` and `mc`
+- [x] **T-300** Add the rule to the PRD-022 validator (CTX-006) instead of writing a separate check: `child-types`: a `CHILD` course uses only `info` and `mc`
 
 ## Docs
 
