@@ -19,6 +19,7 @@ Learners study for long sessions, so the layer must add no effort. It must not r
 **In scope:**
 - A **stage**: a canvas scene shown above the info card, which stays mounted across consecutive info slides that name the same stage, and animates between per-slide target states.
 - A **stage engine** in the application: eased and linear scalars stepping toward targets, optional enter choreography with cancellable timers, reduced-motion snapping, idle detection, and drawing helpers. Written once, unit-tested.
+- **Code only.** A stage is plain-text source that draws everything at runtime. It uses no binary assets: no images, sprites, video, audio, GIF or Lottie files, bundled fonts, or compiled blobs. It uses no third-party animation library.
 - A **stage module** per course, authored in the course folder, that supplies the scene: its virtual size, its scalars, its named states, and its draw function.
 - Course schema additions: a `stages` map in `course.yml`, and an optional `stage` field on info slides naming a stage and a state.
 - A `StagePlayer.vue` component integrated into `IndexPage.vue` outside the keyed exercise component.
@@ -32,6 +33,7 @@ Learners study for long sessions, so the layer must add no effort. It must not r
 - Stages on exercises (`bool`, `mc`, `sort`, `gap`, and so on) or in reviews. Using the stage as an answer surface is a separate, later question.
 - Stage modules for any course other than `history`. The Docker, Bash and JavaScript prototypes are evidence the engine generalises; their courses are separate work.
 - Narration, audio, or text-to-speech.
+- Binary or opaque assets of any kind in a stage (raster or video media, sprite sheets, animation-runtime files, font files, WebAssembly). Everything a stage shows is drawn by its code.
 - A visual editor or authoring tool for stages. Authors write a module in TypeScript or JavaScript.
 - Changing how `html=` embeds work. Existing embeds keep working and are not migrated.
 
@@ -96,6 +98,10 @@ On reload into an unanswered slide (the `restored` path), the stage draws the sl
 
 The learner clicks Continue once per slide, as today. The `ContinueButton` is never disabled or delayed by the stage. A slide's enter choreography (for example, era bands appearing one after another) runs on its own timers while the learner reads; clicking Continue during it simply moves on and cancels it. Nothing waits, and nothing advances without a click.
 
+### Code only, no binary assets
+
+A stage is text: the engine and every stage module are source files that diff and review like any other code in the repository. Everything on screen is drawn at runtime by canvas calls, so shapes, lines, labels and glyphs come from code, with fonts taken from the system or the app's existing stylesheet. A stage may not import an image, video, audio, font, `.wasm` or animation-runtime file, and the engine takes no animation or rendering dependency. The unit suite enforces the import half (see Testing).
+
 ### Accessibility and content rule
 
 The canvas is `aria-hidden`. The slide's text card remains the complete statement of the content. A stage may add labels, but a learner who never looks at it must lose no information. This rule is checked in review of each stage module; it is not machine-enforced.
@@ -116,6 +122,7 @@ The canvas fills the card width and scales its virtual `vw` by `vh` size to fit,
 - Info slides remain one click each, with no auto-advance, and the Continue button is never delayed or disabled by the stage.
 - With `prefers-reduced-motion: reduce`, stages show each slide's final state with no movement.
 - Reloading into a stage slide shows its state immediately.
+- Every stage module and the engine are text source with no binary asset imports and no new animation dependency, and a unit test fails the build if one appears.
 - Save data is unchanged: `txt` keys are untouched and no migration is needed.
 - `make` and `make test` pass, with coverage thresholds met and no stderr output.
 
@@ -128,6 +135,7 @@ Surfaces that need coverage, with no specific cases:
 - **Stage modules (smoke):** every state of every stage module draws against a fake context at its target values and at intermediate values.
 - **`StagePlayer` (component):** mount and unmount, persistence across same-stage slides, unmount on a slide without a stage, the restored path, canvas sizing on resize, and `aria-hidden`.
 - **Integration (e2e):** the `history` journey completes with stages present; Continue stays one click per slide; selectors are kept in lockstep per ADR-022; the `test` course journey is unchanged.
+- **Code-only rule (unit):** a test scans every stage module and the engine for imports of non-code files (images, media, fonts, `.wasm`) and fails on any; `package.json` gains no animation or rendering dependency.
 - **Regression:** replay diff shows no deviations (nothing saved is orphaned).
 - **Manual:** the `history` course on desktop width and at a 360 px width, with and without reduced motion, and in the Android build.
 

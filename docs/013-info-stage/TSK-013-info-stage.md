@@ -56,6 +56,7 @@ status: "TODO"
 - [ ] **T-410** Engine unit tests: exponential and linear stepping, convergence and snapping, idle stop and restart, timer cancellation, reduced motion, and behaviour after unmount
 - [ ] **T-420** Schema and loading unit tests: valid `stages` and `stage`, unknown id, unknown state, missing file, `stage` on a non-info slide, and slides without `stage` unchanged
 - [ ] **T-430** Stage-module smoke test: load every stage module in every course and draw every state against a fake context at its target values and at intermediate values; wire it into `yarn test:unit`
+- [ ] **T-435** Code-only guard: a unit test that scans the engine and every stage module for imports of non-code files (images, media, fonts, `.wasm`) and fails on any, wired into `yarn test:unit`
 - [ ] **T-440** `StagePlayer` component tests: mount and unmount, persistence across same-stage slides, unmount on a slide without a stage, the restored path, resize, and `aria-hidden`
 - [ ] **T-450** Cypress e2e: the `history` journey completes with stages present, Continue is one click per slide, and selectors are kept in lockstep (ADR-022); the `test` course journey is unchanged
 
