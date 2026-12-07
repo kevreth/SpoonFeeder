@@ -8,7 +8,7 @@ priority: "3 — umbrella for four narration modes; the shared layer ships with 
 
 ## Problem
 
-SpoonFeeder is read-only. Every slide is text on a screen, which excludes learners who cannot read yet, who are learning to read a second language, who cannot see the screen, or who simply prefer to listen. Four distinct audiences want a spoken layer, but they are not the same product:
+SpoonFeeder is read-only. Every slide is text on a screen, which excludes learners who cannot read yet, who are learning to read a second language, who cannot see the screen, or who simply prefer to listen. Four distinct audiences want a spoken layer, and a fifth (deaf learners) needs the opposite: a course that never depends on sound. They are not the same product:
 
 | Mode | Audience | Needs | Epic |
 |---|---|---|---|
@@ -16,6 +16,7 @@ SpoonFeeder is read-only. Every slide is text on a screen, which excludes learne
 | 2 | Second-language students | Like mode 1, with more use of text | PRD-016 |
 | 3 | Blind learners | Audio only; no displayed text; large mouse targets | PRD-017 |
 | 4 | Adult students who prefer not to read | The existing courses, read aloud | PRD-018 |
+| 5 | Deaf learners | No dependence on sound; audio-based content skipped or converted | PRD-019 |
 
 Modes 1 and 2 cannot be produced by adding narration to the adult courses. They need new course types with their own content. Mode 3 must work for every course type. Mode 4 is narration added to existing content.
 
@@ -23,6 +24,7 @@ Modes 1 and 2 cannot be produced by adding narration to the adult courses. They 
 
 **In scope (this epic):**
 - A **course type** enumeration, `ADULT | CHILD | LANGUAGE`, declared in `course.yml` and defaulting to `ADULT` so every existing course is unchanged.
+- An **access** enumeration, `STANDARD | AUDIO | VISUAL | TACTILE`, a learner setting that is independent of course type (see Design).
 - A **narrator**: a framework-agnostic service in `src/ts/main/narration/` that turns a slide into speakable segments, speaks them, and cancels on slide change, behind an interface with a replaceable speech backend.
 - An **on-device speech backend** using the platform text-to-speech (the Web Speech API in the browser and Electron, the system engine under Capacitor), with feature detection and a silent fallback.
 - A user preference for narration, persisted locally, with the narrator off by default.
@@ -34,6 +36,7 @@ Modes 1 and 2 cannot be produced by adding narration to the adult courses. They 
 - Speech recognition. No mode asks the learner to speak.
 - Pre-generated or cloud-generated audio files (see "Code only" below).
 - Writing the CHILD or LANGUAGE course content.
+- A dedicated deafblind mode (see Design: `TACTILE` is a conformance target).
 
 ## Design
 
@@ -58,6 +61,21 @@ The narrator is written against an interface so a second backend can be added la
 | `LANGUAGE` | the language mode (mode 2), audio-only (mode 3) |
 
 The type is validated at load time; an unknown value fails with an error naming the course.
+
+### Access
+
+`access` is a learner preference, stored locally, not a course property, and it combines with any course type. The values name the channel the learner uses, not the person.
+
+| Value | Channel | Mode |
+|---|---|---|
+| `STANDARD` | Sight and hearing as the course was written | default; narration optional (PRD-018) |
+| `AUDIO` | Sound only; no displayed text | PRD-017 |
+| `VISUAL` | Sight only; nothing depends on sound | PRD-019 |
+| `TACTILE` | Touch, through a refreshable braille display driven by a screen reader | conformance target, no mode of its own |
+
+`TACTILE` is delivered by semantic text, correct ARIA and complete keyboard operation, which any screen reader and braille display then use. It cannot be tested without a deafblind user or a braille display, so it is stated as a requirement and is not claimed to work until it has been tried.
+
+For language courses the four skills interact with `access`: for `VISUAL` the listening and speaking modules are skipped and reading and writing stay; for `AUDIO` listening and speaking stay and reading and writing are converted to audio-only forms.
 
 ### The narrator
 
@@ -90,6 +108,8 @@ Narration adds no audio, voice, or model files to the repository or the bundle.
 1. Does the Android WebView at the project's minimum SDK expose the Web Speech API, or is a Capacitor text-to-speech plugin needed? (TSK-014 T-005)
 2. Does the Electron build on Linux find any voices without extra system packages? (T-006)
 3. The field name `course_type` against alternatives, and whether the type belongs in the course schema or the template only.
+4. Where the `access` preference is set and whether it can be overridden per session.
+5. How a `TACTILE` learner is involved in testing before any claim is made.
 
 ## References
 

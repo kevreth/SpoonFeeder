@@ -19,6 +19,8 @@ status: "TODO"
 - [ ] **T-010** Add `course_type` (`ADULT | CHILD | LANGUAGE`, default `ADULT`) to the course schema and the template
 - [ ] **T-020** Add a `CourseType` enumeration to `src/ts/main/course/` and carry it through course loading
 - [ ] **T-030** Reject an unknown type at load time with an error naming the course
+- [ ] **T-040** Add an `Access` enumeration (`STANDARD | AUDIO | VISUAL | TACTILE`, default `STANDARD`) as a locally persisted learner preference, independent of course type
+- [ ] **T-050** Audit slide, exercise and control markup for semantic text, ARIA and keyboard operation as the `TACTILE` conformance target; list the gaps
 
 ## Narrator
 
@@ -32,6 +34,7 @@ status: "TODO"
 ## Tests
 
 - [ ] **T-410** Unit tests for course-type validation, the default and unknown values
+- [ ] **T-415** Unit tests for the `Access` preference: default, persistence, unknown stored values
 - [ ] **T-420** Unit tests for segment extraction
 - [ ] **T-430** Unit tests for the narrator against a fake backend, including no backend present
 - [ ] **T-440** Code-only guard: no audio, voice or model files are added

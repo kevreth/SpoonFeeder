@@ -14,6 +14,7 @@ A blind learner needs to complete a course without seeing the screen. Screen rea
 
 **In scope:**
 - An audio-only delivery mode: no displayed text, large click or tap areas, and every action reachable and announced by sound.
+- The `AUDIO` value of the `access` enumeration (PRD-014).
 - Support for all three course types (`ADULT`, `CHILD`, `LANGUAGE`).
 - An audio-only interaction for every exercise type a course in that mode uses, or a rule that excludes the type.
 - Authored spoken text (`say`) for math, code, tables and diagrams.
@@ -38,7 +39,7 @@ Unit tests for the audio-only interaction mapping and the spoken-position logic;
 
 ## Open questions
 
-1. For language courses, what is the intended handling of the listening, speaking, reading and writing modules? The owner's note says listening and speaking are skipped and reading and writing are converted; the exact meaning is to be confirmed.
+1. For language courses, listening and speaking stay and reading and writing are converted to audio-only forms; what does a converted writing exercise look like without a keyboard and screen?
 2. Which exercise types can have a sensible audio-only form, and which are excluded?
 3. Should this mode build on the browser's screen reader support, or replace it while active?
 4. How are math and code presented aloud, and who authors the spoken forms?

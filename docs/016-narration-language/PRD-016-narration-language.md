@@ -19,7 +19,7 @@ Students learning a second language need to hear words and sentences in the targ
 - Narration through the PRD-014 narrator.
 
 **Out of scope:**
-- Speaking and listening-comprehension modules in this epic. Per the owner, language courses skip the listening and speaking modules; what that means for each mode is an open question below.
+- The access variants of language courses: `VISUAL` skips listening and speaking and keeps reading and writing (PRD-019); `AUDIO` converts reading and writing (PRD-017).
 - Speech recognition and pronunciation scoring.
 - Adapting any existing adult course.
 
@@ -38,5 +38,5 @@ Unit tests for the LANGUAGE slide formats and per-segment language selection aga
 ## Open questions
 
 1. Which source and target languages does the first course cover? On-device voices differ greatly by language.
-2. What exactly is skipped and what is converted, and does the answer differ between this mode and mode 3?
+2. How are the four skills (listening, speaking, reading, writing) divided into modules so that `access` can skip or convert them?
 3. How are exercises evaluated when the answer is a spoken or written word in another script?

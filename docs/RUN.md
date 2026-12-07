@@ -268,3 +268,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Develop PRD-018 (mode 4): resolve its open questions, write its design and TSK.
 
 ---
+
+## 2026-12-07 | SpoonFeeder | 014-narration (access enumeration, deaf mode)
+
+**What changed:** Docs only. Added the `ACCESS` learner setting (`STANDARD | AUDIO | VISUAL | TACTILE`) to PRD-014, TSK-014 and DEC-014, with labels naming the channel the learner uses. Added stub PRD-019 (mode 5, visual-only for deaf learners). Corrected the language-course handling: for `VISUAL` listening and speaking are skipped and reading and writing stay; for `AUDIO` reading and writing are converted. `TACTILE` (deafblind) is a conformance target (semantic text, ARIA, keyboard) with no mode of its own.
+**Blocked:** `TACTILE` cannot be verified without a braille display or a deafblind tester. Platform voice availability (T-005, T-006) is still unchecked.
+**Next session:** Develop PRD-018 (mode 4): resolve its open questions, write its design and TSK.
+
+---

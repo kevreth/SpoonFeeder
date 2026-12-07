@@ -20,3 +20,4 @@
 | [016-narration-language/PRD-016-narration-language.md](016-narration-language/PRD-016-narration-language.md) | PRD-016: Narration Mode 2 — Second-Language Learners | Deferred |
 | [017-narration-audio-only/PRD-017-narration-audio-only.md](017-narration-audio-only/PRD-017-narration-audio-only.md) | PRD-017: Narration Mode 3 — Audio-Only Instruction for Blind Learners | Deferred |
 | [018-narration-read-aloud/PRD-018-narration-read-aloud.md](018-narration-read-aloud/PRD-018-narration-read-aloud.md) | PRD-018: Narration Mode 4 — Read-Aloud for Adult Courses | Active |
+| [019-access-visual/PRD-019-access-visual.md](019-access-visual/PRD-019-access-visual.md) | PRD-019: Access Mode 5 — Visual-Only Instruction for Deaf Learners | Deferred |
