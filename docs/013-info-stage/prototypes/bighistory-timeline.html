@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big History: one scene, eight slides</title>
+<style>
+  :root{--bg:#0b1020;--card:#151c36;--ink:#e9ecf5;--mute:#aab2cc;--line:#2a3358;--accent:#f2c14e}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:980px;margin:0 auto;padding:24px 16px 40px;display:flex;flex-direction:column;gap:14px}
+  h1{margin:0;font-size:20px;font-weight:650}
+  .sub{margin:0;color:var(--mute);font-size:14px;line-height:1.5}
+  .stage{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:linear-gradient(#0d1226,#121936)}
+  canvas{display:block;width:100%}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:16px}
+  .text{min-height:132px;font-size:20px;line-height:1.5;transition:opacity .25s}
+  .text p{margin:0 0 8px}.text ul{margin:0;padding-left:1.2em}.text li{margin:2px 0}
+  .text.swap{opacity:0}
+  .bar{display:flex;align-items:center;gap:12px}
+  .bar .pos{flex:1;text-align:center;color:var(--mute);font-size:14px}
+  button{font:inherit;min-height:44px;padding:0 22px;border-radius:10px;cursor:pointer;font-weight:600;font-size:16px}
+  .go{background:var(--accent);color:#1a1405;border:0}
+  .back{background:transparent;color:var(--ink);border:1px solid #4a5580}
+  button:disabled{opacity:.4;cursor:default}
+  button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .note{color:var(--mute);font-size:13px;line-height:1.5;margin:0}
+</style>
+</head>
+<body>
+<main>
+  <h1>Big History: eight info slides, one continuous scene</h1>
+  <p class="sub">The text is the course's own. The picture is the subject: a single time axis that the slides move a camera along. Nothing advances on its own; one click per slide.</p>
+  <div class="stage"><canvas id="cv" aria-hidden="true"></canvas></div>
+  <section class="panel" aria-live="polite">
+    <div class="text" id="text"></div>
+    <div class="bar">
+      <button class="back" id="back">Back</button>
+      <div class="pos" id="pos"></div>
+      <button class="go" id="go">Continue</button>
+    </div>
+  </section>
+  <p class="note">Linear time axis, present at the right edge. Slides 4, 7 and 8 change the camera; the unit chips and tick labels are computed from what the camera is showing, so “Ga”, “Ma” and “ka” appear as you zoom, not as captions. Arrow keys also work.</p>
+</main>
+<script>
+(() => {
+const SLIDES = [
+ {html:'<p><strong>Big History</strong> is the study of <em>history</em></p><ul><li>from the beginning of the universe</li><li>to the present moment.</li></ul>'},
+ {html:'<p>Because most of history was caused by nature, such as the formation of the Earth, <em>studying science</em> occurs while studying big history.</p>'},
+ {html:'<p>Big history initially examines</p><ul><li>large scale eras,</li><li>trends, and</li><li>cause-and effect relationships,</li></ul><p>leaving details to ordinary history and science courses.</p>'},
+ {html:'<p>Abbreviations indicate large units of time that has passed:</p><ul><li><em>ka</em>: One <strong>thousand</strong> years ago (kilo years ago)</li><li><em>Ma</em>: One <strong>million</strong> years ago (mega years ago), and</li><li><em>Ga</em>: One <strong>billion</strong> years ago.</li></ul>'},
+ {html:'<p>So, we can say,<br><em>Tyrannosaurus Rex roamed the Earth 65Ma</em> (65 million years ago).</p>'},
+ {html:'<p>The largest eras of history are:</p><ul><li>The <strong>cosmological</strong> era, starting with the Big Bang 13.8 Ga;</li><li>The <strong>solar</strong> era starts with the formation of the Solar System 4.6 Ga;</li><li>The <strong>animal</strong> era started about 600 Ma.</li><li>Finally, the <strong>human</strong> era started about 120 ka.</li></ul>'},
+ {html:'<p>The <strong>cosmological</strong> era starts with the <em>beginning of the Universe</em> 13.8 Ga and ends with the <em>beginning of the Solar System</em> 4.6 Ga.</p>'},
+ {html:'<p>Time differences become shorter as we get closer to the present. You will see this pattern often regarding human history. Interesting events occur more frequently as time approaches the present.</p>'}
+];
+const WIDE=[14.6e9,-0.6e9];
+const CAM=[WIDE,WIDE,WIDE,WIDE,[102e6,-4e6],WIDE,[14.6e9,3.6e9],[1.6e5,-6e3]];
+const DUR=[0,1700,1700,1700,2600,2200,2600,8000];
+// scalar targets per slide
+const T=(o)=>Object.assign({sweepA:0,nat:0,detail:0,units:0,mini:0,bb:0,earth:0,sol:0,trex:0,now:0,e0:0,e1:0,e2:0,e3:0,hcall:0,foc:0},o);
+const TARGET=[
+ T({sweepA:1,bb:1,now:1}),
+ T({sweepA:.3,nat:1,earth:1,bb:1,now:1}),
+ T({sweepA:.3,detail:1,bb:.6,now:1}),
+ T({units:1,mini:1,now:1,bb:.6}),
+ T({units:1,mini:1,trex:1,now:1}),
+ T({units:1,mini:1,now:1}), // eras staggered in
+ T({units:1,mini:1,bb:1,sol:1,e0:1,e1:1,e2:1,e3:1,foc:1}),
+ T({units:1,mini:1,now:1,e0:1,e1:1,e2:1,e3:1,hcall:1})
+];
+const ERAS=[
+ {name:'cosmological',a:13.8e9,b:4.6e9,fill:'#5646b8',ink:'#ffffff'},
+ {name:'solar',a:4.6e9,b:6e8,fill:'#e8b923',ink:'#1a1405'},
+ {name:'animal',a:6e8,b:1.2e5,fill:'#a2602f',ink:'#ffffff'},
+ {name:'human',a:1.2e5,b:0,fill:'#f28c28',ink:'#1a1405'}
+];
+const EV={
+ bb:{age:13.8e9,name:'Big Bang · 13.8 Ga',lane:112},
+ sol:{age:4.6e9,name:'Solar System forms · 4.6 Ga',lane:112},
+ earth:{age:4.5e9,name:'Earth forms',lane:84},
+ trex:{age:65e6,name:'Tyrannosaurus rex · 65 Ma',lane:112},
+ now:{age:0,name:'Present',lane:112}
+};
+const S0=1e3, asinh=x=>Math.asinh(x/S0), sinh=f=>Math.sinh(f)*S0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+const textEl=document.getElementById('text'), posEl=document.getElementById('pos');
+const goBtn=document.getElementById('go'), backBtn=document.getElementById('back');
+
+let pending=0, idx=0, cur=T({sweepP:0}), tgt=T({sweepP:0}), focIdx=0;
+let cam={fa:asinh(WIDE[0]),fb:asinh(WIDE[1])}, from=null, to=null, t0=0, dur=0, camActive=false;
+let timers=[], raf=0, last=0, W=900, H=380, dpr=1;
+
+function fmt(age){
+  if(age<=0) return 'now';
+  const p=v=>String(parseFloat(v.toPrecision(3)));
+  if(age>=1e9) return p(age/1e9)+' Ga';
+  if(age>=1e6) return p(age/1e6)+' Ma';
+  if(age>=1e3) return p(age/1e3)+' ka';
+  return p(age)+' yr';
+}
+function span(s){return s>=1e9?'Ga':s>=1e6?'Ma':s>=1e3?'ka':''}
+
+function go(i){
+  idx=Math.max(0,Math.min(SLIDES.length-1,i));
+  timers.forEach(clearTimeout); timers=[]; pending=0;
+  const tg=Object.assign({},TARGET[idx]);
+  const stag=idx===5?['e0','e1','e2','e3','hcall']:null;
+  if(stag){ stag.forEach(k=>{tg[k]=tgt[k]||0}); stag.forEach((k,n)=>{ const v=k==='hcall'?1:1; pending++; timers.push(setTimeout(()=>{pending--;tgt[k]=v;kick()}, reduce?0:900+n*650)); }); }
+  Object.assign(tgt,tg);
+  if(idx===6) focIdx=0;
+  if(idx===0) tgt.sweepP=1;
+  const c=CAM[idx];
+  from={fa:cam.fa,fb:cam.fb}; to={fa:asinh(c[0]),fb:asinh(c[1])};
+  t0=performance.now(); dur=reduce?0:DUR[idx]; camActive=true;
+  textEl.classList.add('swap');
+  setTimeout(()=>{textEl.innerHTML=SLIDES[idx].html;textEl.classList.remove('swap')},reduce?0:160);
+  posEl.textContent=(idx+1)+' / '+SLIDES.length;
+  backBtn.disabled=idx===0;
+  goBtn.textContent=idx===SLIDES.length-1?'Replay':'Continue';
+  kick();
+}
+const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+
+function kick(){ if(!raf){ last=performance.now(); raf=requestAnimationFrame(frame);} }
+function frame(now){
+  raf=0;
+  const dt=Math.min(.05,(now-last)/1000); last=now;
+  let busy=false;
+  if(camActive){
+    const p=dur<=0?1:Math.min(1,(now-t0)/dur), e=ease(p);
+    cam.fa=from.fa+(to.fa-from.fa)*e; cam.fb=from.fb+(to.fb-from.fb)*e;
+    if(p>=1) camActive=false; else busy=true;
+  }
+  for(const k in tgt){
+    const kk=k==='sweepP'?.7:2.4;
+    const d=tgt[k]-(cur[k]||0);
+    if(Math.abs(d)>.002){ cur[k]=(cur[k]||0)+d*(reduce?1:1-Math.exp(-dt*kk)); busy=true; } else cur[k]=tgt[k];
+  }
+  draw();
+  if(busy||pending>0) raf=requestAnimationFrame(frame);
+}
+
+function size(){
+  dpr=window.devicePixelRatio||1; W=cv.clientWidth||900; H=W<560?330:380;
+  cv.style.height=H+'px'; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0); kick();
+}
+
+let A,B,X=age=>0;
+function text(t,x,y,o){
+  ctx.font=(o.font||'13px system-ui,sans-serif'); const w=ctx.measureText(t).width;
+  let l=o.align==='right'?x-w:o.align==='left'?x:x-w/2; l=Math.max(6,Math.min(W-6-w,l));
+  ctx.globalAlpha=o.a==null?1:o.a; ctx.fillStyle=o.c||'#e9ecf5'; ctx.textBaseline='alphabetic'; ctx.fillText(t,l,y); ctx.globalAlpha=1; return w;
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  A=sinh(cam.fa); B=sinh(cam.fb); const sp=A-B; X=age=>W*(A-age)/sp;
+  const axisY=214, bandY=156, bandH=44;
+
+  // overview sweep along the axis
+  if(cur.sweepA>.01){
+    const x0=X(13.8e9), x1=X(13.8e9*(1-cur.sweepP));
+    const g=ctx.createLinearGradient(x0,0,X(0),0); g.addColorStop(0,'#7c6cf0'); g.addColorStop(1,'#f2c14e');
+    ctx.globalAlpha=cur.sweepA; ctx.fillStyle=g; ctx.fillRect(x0,axisY-2,x1-x0,5); ctx.globalAlpha=1;
+  }
+  // marker lines
+  for(const k in EV){ const a=cur[k]; if(a<.02) continue; const x=X(EV[k].age); if(x<-20||x>W+20) continue;
+    ctx.globalAlpha=a*.55; ctx.strokeStyle='#c9d0ea'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x+.5,EV[k].lane+8); ctx.lineTo(x+.5,axisY); ctx.stroke(); ctx.globalAlpha=1; }
+  // era bands
+  const focusOn=cur.foc;
+  ERAS.forEach((e,i)=>{
+    const r=cur['e'+i]; if(r<.01) return;
+    const xa=X(e.a), xb=X(e.b), xe=xa+(xb-xa)*r;
+    let x1=Math.min(xa,xe), x2=Math.max(xa,xe); if(x2-x1<1.6) x2=x1+1.6;
+    if(x2<0||x1>W) return;
+    const al=1-.78*focusOn*(i===focIdx?0:1);
+    ctx.globalAlpha=al; ctx.fillStyle=e.fill; ctx.fillRect(x1,bandY,x2-x1,bandH);
+    const vx1=Math.max(0,x1), vx2=Math.min(W,x2), vw=vx2-vx1;
+    ctx.font='600 13px system-ui,sans-serif';
+    const lab=e.name+' era', tw=ctx.measureText(lab).width;
+    const fit=Math.max(0,Math.min(1,(vw-tw-14)/24));
+    if(fit>0.02 && r>.9){ ctx.globalAlpha=al*fit; ctx.fillStyle=e.ink; ctx.textBaseline='alphabetic'; ctx.fillText(lab,(vx1+vx2)/2-tw/2,bandY+bandH/2+5); }
+    if(i===3){
+      const co=(1-fit)*cur.hcall*cur.e3;
+      if(co>.02){ const cx=Math.max(2,Math.min(W-2,(x1+x2)/2));
+        ctx.globalAlpha=co; ctx.strokeStyle=e.fill; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(cx,bandY); ctx.lineTo(cx,bandY-16); ctx.stroke();
+        ctx.globalAlpha=1; text('human era · 120 ka',cx+10,bandY-20,{align:'right',c:e.fill,a:co,font:'600 13px system-ui,sans-serif'}); }
+    }
+    ctx.globalAlpha=1;
+  });
+  // axis + ticks (log-crossfaded so zooming never pops)
+  ctx.strokeStyle='#8e97b3'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(0,axisY+.5); ctx.lineTo(W,axisY+.5); ctx.stroke();
+  const t=Math.log10(sp/6), k=Math.floor(t), fr=t-k, step=Math.pow(10,k);
+  const i0=Math.max(0,Math.ceil(Math.max(B,0)/step)), i1=Math.floor(A/step);
+  for(let i=i0;i<=i1&&i-i0<400;i++){
+    const age=i*step, x=X(age), big=i%10===0, a=big?1:Math.pow(1-fr,1.5);
+    if(a<.03) continue;
+    ctx.globalAlpha=a; ctx.strokeStyle='#8e97b3'; ctx.beginPath(); ctx.moveTo(x+.5,axisY); ctx.lineTo(x+.5,axisY+(big?9:5)); ctx.stroke();
+    text(fmt(age),x,axisY+26,{c:'#aab2cc',a:a,font:'12px system-ui,sans-serif'});
+  }
+  ctx.globalAlpha=1;
+  // marker labels + dots
+  for(const k in EV){ const a=cur[k]; if(a<.02) continue; const x=X(EV[k].age); if(x<-20||x>W+20) continue;
+    ctx.globalAlpha=a; ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(x,axisY,4,0,7); ctx.fill(); ctx.globalAlpha=1;
+    text(EV[k].name,x,EV[k].lane,{align:x>W*.7?'right':x<W*.3?'left':'center',a:a,font:'600 13px system-ui,sans-serif'}); }
+  // "caused by nature" bracket
+  if(cur.nat>.02){ const xa=X(13.8e9), xb=X(1.2e5), y=58; ctx.globalAlpha=cur.nat; ctx.strokeStyle='#7c6cf0'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(xa,y+8); ctx.lineTo(xa,y); ctx.lineTo(xb,y); ctx.lineTo(xb,y+8); ctx.stroke(); ctx.globalAlpha=1;
+    text('Almost all of history was caused by nature',(xa+xb)/2,y-10,{a:cur.nat,c:'#cfc8ff',font:'600 14px system-ui,sans-serif'}); }
+  // sliver where ordinary history lives
+  if(cur.detail>.02){ const x=X(0); ctx.globalAlpha=cur.detail; ctx.fillStyle='#f2c14e'; ctx.fillRect(x-2,92,3,axisY-92); ctx.globalAlpha=1;
+    text('Ordinary history works here:',x-12,100,{align:'right',a:cur.detail,c:'#f2c14e',font:'600 13px system-ui,sans-serif'});
+    text('the details are too small to see at this scale',x-12,118,{align:'right',a:cur.detail,c:'#e9ecf5'}); }
+  // unit chips + live window readout
+  if(cur.units>.02){ const u=span(sp); ['Ga','Ma','ka'].forEach((c,i)=>{ const x=14+i*44, on=c===u;
+      ctx.globalAlpha=cur.units; ctx.fillStyle=on?'#f2c14e':'transparent'; ctx.strokeStyle=on?'#f2c14e':'#4a5580'; ctx.lineWidth=1.2;
+      ctx.beginPath(); ctx.roundRect(x,14,38,26,13); ctx.fill(); ctx.stroke();
+      ctx.font='700 13px system-ui,sans-serif'; ctx.fillStyle=on?'#1a1405':'#aab2cc'; const w=ctx.measureText(c).width; ctx.textBaseline='alphabetic'; ctx.fillText(c,x+19-w/2,32); });
+    text('Showing '+fmt(sp).replace(' yr',' years'),W-14,32,{align:'right',a:cur.units,c:'#aab2cc',font:'13px system-ui,sans-serif'}); ctx.globalAlpha=1; }
+  // minimap with camera frame
+  if(cur.mini>.02){ const m=16, mw=W-2*m, y=H-34, a0=WIDE[0], b0=WIDE[1], mx=age=>m+mw*(a0-age)/(a0-b0);
+    ctx.globalAlpha=cur.mini; ctx.fillStyle='#1d2547'; ctx.fillRect(m,y,mw,12);
+    ERAS.forEach(e=>{ const x1=mx(e.a), x2=Math.max(mx(e.b),x1+1.5); ctx.fillStyle=e.fill; ctx.fillRect(x1,y,x2-x1,12); });
+    const c1=mx(A), c2=Math.max(mx(B),c1+3);
+    ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.strokeRect(Math.max(m-2,c1)-1,y-4,Math.min(c2,m+mw+2)-Math.max(m-2,c1)+2,20);
+    text('Whole timeline · the frame is what the stage is showing',m,y-9,{c:'#aab2cc',font:'12px system-ui,sans-serif'}); ctx.globalAlpha=1; }
+}
+
+goBtn.onclick=()=>go(idx===SLIDES.length-1?0:idx+1);
+backBtn.onclick=()=>go(idx-1);
+addEventListener('keydown',e=>{ if(e.key==='ArrowRight') go(idx===SLIDES.length-1?idx:idx+1); else if(e.key==='ArrowLeft') go(idx-1); });
+addEventListener('resize',size);
+size(); go(0);
+})();
+</script>
+</body>
+</html>
