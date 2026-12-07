@@ -74,3 +74,4 @@ dashboard.html
 .venv/
 .qwen/*
 *.codex
+tsconfig.typecheck.tsbuildinfo
