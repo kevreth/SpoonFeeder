@@ -1,0 +1,54 @@
+---
+title: "TSK-014: Narration — A Spoken Layer and a Course Type Enumeration"
+prd: "PRD-014-narration.md"
+created: "2026-12-07"
+status: "TODO"
+---
+
+## Setup
+
+- [ ] **T-001** Resolve the PRD's open questions with the owner
+- [ ] **T-002** Pull the latest `main` and create branch `feat/014-narration`
+- [ ] **T-003** Re-read ADR-019 (Pinia slide-store bridge), PRD-013 and `InfoExercise.vue`
+- [ ] **T-004** Record a baseline snapshot with `yarn test:e2e:snapshot` and confirm `yarn test:diff` shows no deviations
+- [ ] **T-005** Check whether the Android WebView at min SDK 23 exposes `speechSynthesis` and which voices; record in `DEC-014.jsonl`
+- [ ] **T-006** Check the Electron build on Linux for available voices; record in `DEC-014.jsonl`
+
+## Course type
+
+- [ ] **T-010** Add `course_type` (`ADULT | CHILD | LANGUAGE`, default `ADULT`) to the course schema and the template
+- [ ] **T-020** Add a `CourseType` enumeration to `src/ts/main/course/` and carry it through course loading
+- [ ] **T-030** Reject an unknown type at load time with an error naming the course
+
+## Narrator
+
+- [ ] **T-110** Define the `Narrator` and `SpeechBackend` interfaces and the segment type in `src/ts/main/narration/`
+- [ ] **T-120** Implement the Web Speech backend with feature detection and a silent fallback
+- [ ] **T-130** Implement segment extraction from slide text, with the `say` override
+- [ ] **T-140** Implement the narrator state machine: speak, pause, resume, skip, cancel on slide change
+- [ ] **T-150** Persist the narration preference locally; default off
+- [ ] **T-160** Keep the narration code free of Vue and global state so it runs under Vitest with a fake backend
+
+## Tests
+
+- [ ] **T-410** Unit tests for course-type validation, the default and unknown values
+- [ ] **T-420** Unit tests for segment extraction
+- [ ] **T-430** Unit tests for the narrator against a fake backend, including no backend present
+- [ ] **T-440** Code-only guard: no audio, voice or model files are added
+
+## Docs
+
+- [ ] **T-510** Write `docs/ctx/CTX-004-narration.md`: the segment model, the `say` override and the backend interface
+- [ ] **T-520** Update the course template and schema documentation for `course_type`
+- [ ] **T-530** Mark PRD-014 and this list Complete, update `REGISTRY.md`, append a `RUN.md` entry, log decisions
+
+## Validation
+
+- [ ] **T-900** `yarn type-check`, `yarn lint` and `yarn circular` clean
+- [ ] **T-910** `make` passes with no stderr output
+- [ ] **T-920** `make test` passes
+- [ ] **T-930** Replay diff shows no deviations
+- [ ] **T-950** Confirm the session is on the host, run `make pipeline` from `/workspace`, resolve every SpoonFeeder issue in `audit.json`
+- [ ] **T-960** Commit and push the branch
+
+Note: the shared layer is delivered with the first mode epic (PRD-018); the mode epics carry their own task lists.

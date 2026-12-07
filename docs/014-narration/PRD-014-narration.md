@@ -1,0 +1,96 @@
+---
+title: "PRD-014: Narration — A Spoken Layer and a Course Type Enumeration"
+repo: "spoonfeeder/SpoonFeeder"
+created: "2026-12-07"
+status: "Active"
+priority: "3 — umbrella for four narration modes; the shared layer ships with the first mode"
+---
+
+## Problem
+
+SpoonFeeder is read-only. Every slide is text on a screen, which excludes learners who cannot read yet, who are learning to read a second language, who cannot see the screen, or who simply prefer to listen. Four distinct audiences want a spoken layer, but they are not the same product:
+
+| Mode | Audience | Needs | Epic |
+|---|---|---|---|
+| 1 | Pre-literate children | No text at all; teach the words for everyday objects, shapes, numbers | PRD-015 |
+| 2 | Second-language students | Like mode 1, with more use of text | PRD-016 |
+| 3 | Blind learners | Audio only; no displayed text; large mouse targets | PRD-017 |
+| 4 | Adult students who prefer not to read | The existing courses, read aloud | PRD-018 |
+
+Modes 1 and 2 cannot be produced by adding narration to the adult courses. They need new course types with their own content. Mode 3 must work for every course type. Mode 4 is narration added to existing content.
+
+## Scope
+
+**In scope (this epic):**
+- A **course type** enumeration, `ADULT | CHILD | LANGUAGE`, declared in `course.yml` and defaulting to `ADULT` so every existing course is unchanged.
+- A **narrator**: a framework-agnostic service in `src/ts/main/narration/` that turns a slide into speakable segments, speaks them, and cancels on slide change, behind an interface with a replaceable speech backend.
+- An **on-device speech backend** using the platform text-to-speech (the Web Speech API in the browser and Electron, the system engine under Capacitor), with feature detection and a silent fallback.
+- A user preference for narration, persisted locally, with the narrator off by default.
+- Coordination rules between narration and the other presentation layers (the info stage of PRD-013, screen readers).
+- The four mode epics, each as a stub PRD to be developed in turn.
+
+**Out of scope:**
+- Auto-advancing slides. Narration never advances, delays or disables Continue.
+- Speech recognition. No mode asks the learner to speak.
+- Pre-generated or cloud-generated audio files (see "Code only" below).
+- Writing the CHILD or LANGUAGE course content.
+
+## Design
+
+### Where the voice comes from
+
+Three sources were considered:
+
+- **On-device speech.** No files, works for any text in any course, offline once voices are installed. Voice quality and the set of voices vary by device; the Linux Electron build depends on a system speech service and may expose no voices.
+- **Pre-generated AI audio files.** Better and consistent voices, but they are binary assets, large across long courses, and conflict with the code-only rule recorded in PRD-013.
+- **Live cloud text-to-speech.** Needs a network and a key, breaks offline use, and sends course text to an outside service.
+
+The narrator is written against an interface so a second backend can be added later as an opt-in per course. The first delivery uses on-device speech only.
+
+### Course types
+
+`course_type` is a top-level `course.yml` field. The type decides which slide formats a course may use and which narration modes it offers.
+
+| Type | Narration modes available |
+|---|---|
+| `ADULT` | read-aloud (mode 4), audio-only (mode 3) |
+| `CHILD` | the child word mode (mode 1), audio-only (mode 3) |
+| `LANGUAGE` | the language mode (mode 2), audio-only (mode 3) |
+
+The type is validated at load time; an unknown value fails with an error naming the course.
+
+### The narrator
+
+A slide becomes a list of **segments**: a piece of text, a language tag, and a role (heading, sentence, option, label). Segments come from the slide's own text, with an optional `say` override where the written form is not speakable (math, code, tables, abbreviations). The narrator speaks one segment at a time, reports which is current so the display can highlight it, and can pause, resume, skip and cancel. Changing slide cancels speech at once.
+
+### Coordination
+
+- The info stage is `aria-hidden` and is unaffected; narration reads the text card, which is already a complete statement of the content.
+- Narration is not a screen reader. It must not announce through live regions in a way that doubles with a screen reader; mode 3 defines that boundary.
+
+### Code only
+
+Narration adds no audio, voice, or model files to the repository or the bundle.
+
+## Success Criteria
+
+- A course with no `course_type` loads and behaves exactly as before.
+- Every stub PRD names its audience, scope and open questions, and a mode can be developed without changing another mode's PRD.
+- The narrator can speak, pause, resume and cancel a slide's segments in a supported browser, and degrades to silence, with a visible indication, where no voice exists.
+- No new binary files are added.
+
+## Testing
+
+- Unit tests for course-type validation and the default.
+- Unit tests for segment extraction and for the narrator's state machine against a fake speech backend, including cancel on slide change and behaviour when the backend is absent.
+- A manual check of the speech backend in Chrome, the Electron build, and the Android WebView.
+
+## Open questions
+
+1. Does the Android WebView at the project's minimum SDK expose the Web Speech API, or is a Capacitor text-to-speech plugin needed? (TSK-014 T-005)
+2. Does the Electron build on Linux find any voices without extra system packages? (T-006)
+3. The field name `course_type` against alternatives, and whether the type belongs in the course schema or the template only.
+
+## References
+
+- PRD-013 (info stage): the code-only rule and the text-card-is-complete rule.

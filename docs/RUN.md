@@ -260,3 +260,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Resolve T-001, then implement TSK-013 on `feat/013-info-stage`, starting with the engine and the `history` timeline stage.
 
 ---
+
+## 2026-12-07 | SpoonFeeder | 014-narration (umbrella PRD, TSK, DEC; stub PRDs 015-018)
+
+**What changed:** Docs only. Added epic 014 (a spoken layer and a `course_type` enumeration `ADULT | CHILD | LANGUAGE`, default `ADULT`) with PRD, TSK and DEC, and four mode epics: 015 child words (mode 1), 016 language (mode 2), 017 audio-only (mode 3), 018 read-aloud (mode 4). Modes 1 and 2 are new course types, not adaptations of the adult courses; mode 3 must work with all three types; mode 4 narrates existing adult courses. Speech is on-device first behind a replaceable backend, because pre-generated audio would be binary files. No application code was changed.
+**Blocked:** The owner's note that language courses skip the listening and speaking modules and convert reading and writing is recorded as an open question in PRD-016 and PRD-017. Whether the Android WebView and the Linux Electron build expose any voices is unchecked (TSK-014 T-005, T-006).
+**Next session:** Develop PRD-018 (mode 4): resolve its open questions, write its design and TSK.
+
+---

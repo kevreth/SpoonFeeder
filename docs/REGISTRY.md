@@ -15,3 +15,8 @@
 | [011-label-exercise/PRD-011-label-exercise.md](011-label-exercise/PRD-011-label-exercise.md) | PRD-011: Diagram Label Exercise (`label`) | Complete |
 | [012-title-slide-trail/PRD-012-title-slide-trail.md](012-title-slide-trail/PRD-012-title-slide-trail.md) | PRD-012: Title Slide Trail — Course, Unit and Lesson Location on Division Title Slides | Complete |
 | [013-info-stage/PRD-013-info-stage.md](013-info-stage/PRD-013-info-stage.md) | PRD-013: Info Stage — A Persistent Animated Scene Behind Consecutive Info Slides | Active |
+| [014-narration/PRD-014-narration.md](014-narration/PRD-014-narration.md) | PRD-014: Narration — A Spoken Layer and a Course Type Enumeration | Active |
+| [015-narration-child-words/PRD-015-narration-child-words.md](015-narration-child-words/PRD-015-narration-child-words.md) | PRD-015: Narration Mode 1 — Pre-Literate Child Word Courses | Deferred |
+| [016-narration-language/PRD-016-narration-language.md](016-narration-language/PRD-016-narration-language.md) | PRD-016: Narration Mode 2 — Second-Language Learners | Deferred |
+| [017-narration-audio-only/PRD-017-narration-audio-only.md](017-narration-audio-only/PRD-017-narration-audio-only.md) | PRD-017: Narration Mode 3 — Audio-Only Instruction for Blind Learners | Deferred |
+| [018-narration-read-aloud/PRD-018-narration-read-aloud.md](018-narration-read-aloud/PRD-018-narration-read-aloud.md) | PRD-018: Narration Mode 4 — Read-Aloud for Adult Courses | Active |
