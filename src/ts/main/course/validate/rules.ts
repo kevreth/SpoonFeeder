@@ -1,5 +1,6 @@
 import { COURSE_TYPES } from '../../narration/types';
 import { parseCourseOverrides } from '../../narration/overrides';
+import { parseStageRef } from '../../stage/ref';
 import type { Context, PlacedSlide, RawSlide, Rule } from './types';
 
 export const isMap = (v: unknown): v is Record<string, unknown> =>
@@ -176,6 +177,26 @@ const courseType: Rule = {
   },
 };
 
+const stage: Rule = {
+  id: 'stage',
+  severity: 'error',
+  check(data, ctx, report) {
+    if (!isMap(data)) return;
+    const stages = isMap(data.stages) ? data.stages : {};
+    for (const [id, file] of Object.entries(stages))
+      if (!/^stage\.[\w.-]+\.ts$/.test(String(file)) || !ctx.fileExists(`src/courses/${ctx.course}/${String(file)}`))
+        report(`stage "${id}": missing module ${String(file)} (expected stage.<name>.ts)`);
+    eachSlide(ctx, ({ slide, path }, type) => {
+      if (!present(slide.stage)) return;
+      const at = { path, slide: slide.txt };
+      if (type !== 'info') return report('stage is only allowed on info slides', at);
+      const ref = parseStageRef(String(slide.stage));
+      if (!ref) return report(`stage "${String(slide.stage)}" must be <stage>/<state>`, at);
+      if (!(ref.id in stages)) report(`unknown stage id "${ref.id}"`, at);
+    });
+  },
+};
+
 /** Add a rule by writing one object above and listing it here, with one test. */
 export const RULES: readonly Rule[] = [
   parse,
@@ -186,4 +207,5 @@ export const RULES: readonly Rule[] = [
   answerInOptions,
   assetsExist,
   courseType,
+  stage,
 ];

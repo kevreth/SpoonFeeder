@@ -53,6 +53,13 @@
         v-if="currentSlide && currentSlide.groupId && !showSession && !showPrompt"
         :slide="currentSlide"
       />
+      <!-- Outside the keyed exercise component, so a stage persists across slides (PRD-013). -->
+      <StagePlayer
+        v-if="currentSlide && !showSession && !showPrompt"
+        :stage-ref="currentSlide.stage"
+        :slide-key="currentSlide.txt"
+        :restored="restored"
+      />
       <component
         :is="exerciseComponent"
         v-if="exerciseComponent && currentSlide && !showSession && !showPrompt"
@@ -115,6 +122,7 @@ import { useSlideStore } from '../stores/slideStore';
 import reloadPage from '../composables/startOver';
 import { EXERCISE_COMPONENTS } from '../components/exercise/exerciseComponents';
 import GroupContextBanner from '../components/exercise/GroupContextBanner.vue';
+import StagePlayer from '../components/stage/StagePlayer.vue';
 import NarrationControl from '../components/narration/NarrationControl.vue';
 import { useNarration } from '../composables/useNarration';
 import { markSentence } from '../../ts/main/narration';

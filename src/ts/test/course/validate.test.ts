@@ -54,6 +54,15 @@ describe('rules', () => {
     expect(assetRefs({ img: '<svg/>', map: 'https://x/y.svg' }, 'c')).toEqual([]);
     expect(assetRefs({ img: '/src/a.svg', list: { k: 'svg=z' } }, 'c')).toEqual(['src/a.svg', 'src/courses/c/z.svg']);
   });
+  it('stage', () => {
+    const info = { type: 'info', txt: 'i', stage: 'a/b' };
+    const data = course([info], { stages: { a: 'stage.a.ts' } });
+    expect(run(data, [], ['src/courses/c/stage.a.ts'])).toEqual([]);
+    expect(rules(data)).toEqual(['stage']);
+    expect(rules(course([info]))).toEqual(['stage']);
+    expect(rules(course([{ ...info, stage: 'x' }]))).toEqual(['stage']);
+    expect(rules(course([{ ...good, stage: 'a/b' }]))).toEqual(['stage']);
+  });
   it('course-type', () => {
     expect(rules(course([good], { course_type: 'KID' }))).toEqual(['course-type']);
     expect(rules(course([good], { narration: { access: 'AUDIO' } }))).toEqual(['course-type']);

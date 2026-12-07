@@ -47,6 +47,8 @@ export interface SlideInterface {
   // Extra labels for the label exercise: offered in the pool, never correct.
   distractors: string[];
   trail: TrailEntry[];
+  /** Info stage reference `<stage>/<state>` (PRD-013); display-only. */
+  stage?: string;
   numans: number;
   list: Map<string, string>;
   set: Array<SlideInterface>;

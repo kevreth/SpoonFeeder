@@ -1,5 +1,8 @@
 ---
 name: Big History
+stages:
+  timeline: stage.timeline.ts
+  cosmological: stage.cosmological.ts
 units:
   - name: Introduction to Big History
     lessons:
@@ -8,13 +11,16 @@ units:
           - name: What is Big History?
             inst:
               - type: info
+                stage: timeline/intro
                 txt: |
                   *Big History* is the study of _history_
                   * from the beginning of the universe
                   * to the present moment.
               - type: info
+                stage: timeline/nature
                 txt: Because most of history was caused by nature, such as the formation of the Earth, _studying science_ occurs while studying big history.
               - type: info
+                stage: timeline/detail
                 txt: |
                   Big history initially examines
                   * large scale eras,
@@ -43,12 +49,14 @@ units:
           - name: Units of Time
             inst:
               - type: info
+                stage: timeline/units
                 txt: |
                   Abbreviations indicate large units of time that has passed:
                   * _ka_: One *thousand* years ago (kilo years ago)
                   * _Ma_: One *million* years ago (mega years ago), and
                   * _Ga_: One *billion* years ago.
               - type: info
+                stage: timeline/trex
                 txt: |
                   So, we can say,
                   _Tyrannosaurus Rex roamed the Earth 65Ma_
@@ -92,6 +100,7 @@ units:
                   - A triceratops was injured defending itself from an attcking tyrannsaurus rex but got away.
                   - The asassination of Archduke Franz Ferdinand led to World War I
               - type: info
+                stage: timeline/eras
                 txt: |
                   The previous question describes events from the largest eras of history.
                   They are:
@@ -100,6 +109,7 @@ units:
                   * The *animal* era started about 600 Ma.
                   * Finally, the *human* era started about 120 ka.
               - type: info
+                stage: timeline/cosmological
                 txt: |
                   The *cosmological* era starts with the
                   _beginning of the Universe_ 13.8 Ga
@@ -142,6 +152,7 @@ units:
                   - get longer.
                   - stay about the same.
               - type: info
+                stage: timeline/pattern
                 txt: Time differences become shorter as we get closer to the present. You will see this pattern often regarding human history. Interesting events occur more frequently as time approaches the present. html=big.history.timeline
               - type: mc
                 txt: As we go *further back* in time, the eras
@@ -162,13 +173,16 @@ units:
           - name: Overview of the Cosmological Era
             inst:
               - type: info
+                stage: cosmological/recall
                 txt: 'Recall in the last unit we divided all of history into four eras: html=big.history.timeline'
               - type: info
+                stage: cosmological/cosmological
                 txt: |
                   This lesson is about the *cosmological* era.
                   html=big.history.timeline.highlight.cosmology
                   The cosmological era, starts from the beginning of the Universe 13.7 Ga and ends with the formation of the Solar System 4.6 Ga. The formation of the Solar System is a good ending point because we want to discuss the formation and evolution of the Solar System and because the large-scale Universe has not changed signficantly since formation of the Solar System.
               - type: info
+                stage: cosmological/sub-eras
                 txt: |
                   The cosmological era is divided into four eras:
                   * the *promordial* era, beginning with the Big Bang, when the Universe contained only radiation and atomic nuclei;
@@ -176,10 +190,12 @@ units:
                   * the *stellar era*, when stars began to form 200 Ma after the Big Bang; and
                   * the *galactic* era, when galaxies formed, 1 Ga after the Big Bang.
               - type: info
+                stage: cosmological/reverse
                 txt: Because of the vast times involved, we reverse the direction of time and count the beginning of the Universe as 0 and move forward. Previously when discussing _human history_ we counted now as zero and worked backwards.
           - name: Overview of the Cosmological Era
             inst:
               - type: info
+                stage: cosmological/faster
                 txt: |
                   The eras of the cosmological era
                   html=cosmological.era.timeline

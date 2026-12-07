@@ -356,3 +356,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Decide on the content fixes.
 
 ---
+
+## 2026-12-08 | SpoonFeeder | 013-info-stage (implemented for history)
+
+**What changed:** Stage engine, helpers and loader in `src/ts/main/stage/`, `StagePlayer.vue`, `timeline` and `cosmological` modules for `history` with 13 slides referencing them, a `stage` validation rule, unit, component and smoke tests, and `cypress/e2e/stage.cy.ts`. Branch `feat/013-info-stage` is stacked on 017, 022 and 018. Fixed: `cypress/e2e/narration.cy.ts` had been left out of git because `cypress/*` is ignored.
+**Blocked:** Owner review of both scenes (only the timeline prototype was approved, and the port changes its layout). Real phone, Android and Electron checks. Portrait and short-landscape layouts. The authoring guide (CTX-003) and template example are not written.
+**Next session:** Owner review, then CTX-003.
+
+---

@@ -429,3 +429,8 @@ td.sum-answer img {
     font-size: 12px;
   }
 }
+
+/* Info stage slides (PRD-013) use a wider surface; other slides keep the usual width. */
+.sf-slide-surface:has(.sf-stage--on) {
+  max-width: min(960px, 94vw);
+}
