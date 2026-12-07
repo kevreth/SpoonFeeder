@@ -48,7 +48,7 @@ This epic delivers the shared layer defined in `TSK-014-narration.md` (course ty
 - [x] **T-430** Unit tests for the narration state machine against a fake backend: start on appearance, cancel on Continue, stop during an explanation, wrong versus correct answers, `AUDIO` verdict, and no backend present
 - [x] **T-440** Unit tests for the settings layers: defaults, persistence, course overrides, and that `access` cannot be overridden
 - [ ] **T-450** Component tests for the narration control, the settings panel and the read-along mark
-- [ ] **T-460** Cypress e2e with a fake speech backend: Continue stays one click per slide, nothing auto-advances, the explanation reads only on a wrong answer, audio-off journeys are unchanged, and selectors are kept in lockstep (ADR-022)
+- [ ] **T-460** (started: audio-on first slide and audio-off journeys pass in `cypress/e2e/narration.cy.ts`; the wrong-answer explanation and selector lockstep remain) Cypress e2e with a fake speech backend: Continue stays one click per slide, nothing auto-advances, the explanation reads only on a wrong answer, audio-off journeys are unchanged, and selectors are kept in lockstep (ADR-022)
 - [x] **T-470** Guard: no audio files are committed to the repository or included in course files
 
 ## Docs
