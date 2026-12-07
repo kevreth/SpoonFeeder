@@ -7,12 +7,13 @@ status: "TODO"
 
 ## Setup
 
-- [ ] **T-001** Resolve the PRD's four open questions with the owner (module language, YAML shape, behaviour across a non-stage slide, first-view animation) and update the PRD; record each answer in `DEC-013.jsonl`
+- [ ] **T-001** Resolve the PRD's remaining open questions with the owner (YAML shape, behaviour across a non-stage slide, first-view animation); module language is resolved as TypeScript and update the PRD; record each answer in `DEC-013.jsonl`
 - [ ] **T-002** Pull the latest `main` and create branch `feat/013-info-stage`
 - [ ] **T-003** Re-read ADR-019 (Pinia slide-store bridge), ADR-022 (e2e selector lockstep), ADR-015 (differential replay), PRD-012 (the display-only `SlideInterface` field precedent) and `InfoExercise.vue` (script re-creation, `postRender`, the `answer` emit on mount)
 - [ ] **T-004** Record a baseline snapshot with `yarn test:e2e:snapshot` and confirm `yarn test:diff` shows no deviations before any code changes
 - [ ] **T-005** Confirm how the `quasar.config.cjs` course plugin bundles a course folder and how a per-course module can be imported by `COURSE`, including the Capacitor and Electron builds and offline use; record the finding in `DEC-013.jsonl`
 - [ ] **T-006** Copy the prototype source (the engine, the shared helpers and the two Big History stage modules) from the pages listed in the PRD's References into the working tree as a reference; the scratch copies may be cleared
+- [ ] **T-008** WebGL investigation (PRD open question 5): raw WebGL without a library, unit-testing approach, Capacitor and Electron performance, context loss, and a concrete subject that needs it; write the findings as an ADR or CTX document and a recommendation
 - [ ] **T-007** Confirm ADR-031's decision with the owner, then mark it Accepted
 
 ## Model and schema
@@ -30,6 +31,7 @@ status: "TODO"
 - [ ] **T-140** Implement idle detection: run only while a scalar is moving or a timer is pending, stop with a final draw, and restart on any change
 - [ ] **T-150** Implement reduced motion: scalars snap to targets and `later` callbacks run immediately
 - [ ] **T-160** Implement the drawing helpers (text, rounded rectangle with a path fallback where `roundRect` is missing, line, arrow, dot) as pure functions of a context
+- [ ] **T-165** (optional, only when a stage first needs it) Add a 3D projection helper to the drawing helpers: perspective and rotation as a pure function, with yaw, pitch and distance as ordinary scalars
 - [ ] **T-170** Keep the engine free of Vue and global state so it can run under Vitest and jsdom with a fake context
 
 ## Presentation

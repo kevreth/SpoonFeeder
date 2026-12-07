@@ -34,14 +34,14 @@ Learners study for long sessions, so the layer must add no effort. It must not r
 - Stage modules for any course other than `history`. The Docker, Bash and JavaScript prototypes are evidence the engine generalises; their courses are separate work.
 - Narration, audio, or text-to-speech.
 - Binary or opaque assets of any kind in a stage (raster or video media, sprite sheets, animation-runtime files, font files, WebAssembly). Everything a stage shows is drawn by its code.
-- A visual editor or authoring tool for stages. Authors write a module in TypeScript or JavaScript.
+- A visual editor or authoring tool for stages. Authors write a module in TypeScript.
 - Changing how `html=` embeds work. Existing embeds keep working and are not migrated.
 
 ## Design
 
 ### The stage module contract
 
-A stage module is an ES module in the course folder, imported at build time by the course-content plugin (see Course content delivery). It exports one default object:
+A stage module is a TypeScript module in the course folder, imported at build time by the course-content plugin (see Course content delivery). It exports one default object:
 
 ```ts
 interface StageModule {
@@ -98,6 +98,14 @@ On reload into an unanswered slide (the `restored` path), the stage draws the sl
 
 The learner clicks Continue once per slide, as today. The `ContinueButton` is never disabled or delayed by the stage. A slide's enter choreography (for example, era bands appearing one after another) runs on its own timers while the learner reads; clicking Continue during it simply moves on and cancels it. Nothing waits, and nothing advances without a click.
 
+### Three dimensions
+
+Few subjects benefit from 3D. The likely candidates are the cosmological and solar-system scales in Big History and, if a course covers them, vectors and solids in mathematics. Process and diagram courses (Docker, Bash, JavaScript, Kafka, Kubernetes) do not. 3D is not part of the first delivery, and the design leaves room for it:
+
+- The camera for a 3D scene is more scalars (yaw, pitch, distance), eased by the same engine, so no new animation concept is needed.
+- The first step is a projection helper (perspective and rotation) in the drawing helpers, drawing wireframes, points, orbits and simple solids on the existing canvas 2D context.
+- WebGL is under investigation (open question 5). It would give lit surfaces and large point counts, but it needs a different fake context for testing, costs more on mobile, and any library for it conflicts with the code-only rule above. Raw WebGL with shaders as text source does not.
+
 ### Code only, no binary assets
 
 A stage is text: the engine and every stage module are source files that diff and review like any other code in the repository. Everything on screen is drawn at runtime by canvas calls, so shapes, lines, labels and glyphs come from code, with fonts taken from the system or the app's existing stylesheet. A stage may not import an image, video, audio, font, `.wasm` or animation-runtime file, and the engine takes no animation or rendering dependency. The unit suite enforces the import half (see Testing).
@@ -149,7 +157,8 @@ Surfaces that need coverage, with no specific cases:
 
 These are resolved with the owner in TSK-013 T-001 before implementation, and each answer goes in `DEC-013.jsonl`.
 
-1. **Module language.** TypeScript or plain JavaScript for stage modules? TypeScript gets the contract checked by `yarn type-check`, at the cost of a build step that course authors may not expect. Recommended: TypeScript.
+1. **Module language.** ~~TypeScript or plain JavaScript~~ **Resolved: TypeScript.** The `StageModule` contract is checked by `yarn type-check`. Recorded in `DEC-013.jsonl`.
 2. **YAML shape.** A `<stage>/<state>` string, or an object `{ id, state }`? Recommended: the string, for brevity in long courses.
 3. **Behaviour across a non-stage slide.** When a question interrupts a run of stage slides (as the `history` course alternates info slides and `bool` questions), should the stage resume from its last state when the next stage slide arrives, or restart from its resting state? Recommended: resume, by keeping the last scalar values for that stage id for the rest of the lesson.
 4. **Intro animation on first view.** Should a stage's opening state be animated in from `def` the first time it is shown, or drawn already complete? Recommended: animate in on first view, draw complete on restore.
+5. **WebGL.** Should the engine support a WebGL renderer for 3D stages, or stay on canvas 2D with a projection helper? To investigate before any 3D stage is built: raw WebGL without a library (to keep the code-only rule), how to unit-test it, performance in the Capacitor and Electron builds, context-loss handling, and which actual subject needs it. Until then: canvas 2D.
