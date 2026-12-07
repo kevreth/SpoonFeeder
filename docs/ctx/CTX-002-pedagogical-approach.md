@@ -1,7 +1,7 @@
 ---
 title: "CTX-002: SpoonFeeder's Pedagogical Approach"
-updated: "2026-08-09"
-relevant_to: "PRD-004, PRD-005, PRD-006"
+updated: "2026-12-07"
+relevant_to: "PRD-004, PRD-005, PRD-006, PRD-013"
 ---
 
 ## Scope
@@ -88,6 +88,29 @@ These are concrete, empirically-observed techniques implementing Axis 1 (explici
 - **Format variety across a battery** — the same fact set is retested via multiple different item types (`sort`, `gap`, `mc`, `vocab`) rather than one repeated shape, for the same reason.
 - **Full-distractor explanation and source citation in high-stakes reference content.** `src/courses/aws-review/course.yml`'s `exp` fields explain why *every* option is right or wrong, not just the correct one, and every item carries a `ref` linking authoritative external documentation — the strongest existing implementation of "feedback must close the error-entrenchment gap," appropriate for certification-style content.
 
+## Animation: substantial versus superficial
+
+SpoonFeeder may animate, but only in service of the two axes. The thesis: **substantial animation is the explanation itself; superficial animation is decoration around an explanation that is already finished.** The distinction was reached by building prototypes (PRD-013): transitions and effects around a text card were rejected as superficial, and a Big History timeline whose slides moved a camera along a time axis was accepted as a much better presentation of the material.
+
+**Why the accepted one worked.** It is the existing technique "progressive elaboration of one recurring visual" made continuous: one scene persists across consecutive slides and each slide moves it to its next state, so the learner is never decoding new art (dual coding, Paivio). The subject was already a picture (time is an axis, eras are intervals), and the motion carried a relationship that the text could only state: scale, order, direction. It is the same move as "artifacts are built incrementally, in view" and "spotlight decomposition", with the scene held constant and the focus moving.
+
+**Four tests for any proposed animation:**
+
+1. **Removal.** If the animation were removed, would the learner understand less? If not, it is decoration.
+2. **Meaning.** Can each movement be said to mean something (scale, order, containment, direction, cause)? "It moves in nicely" is not a meaning.
+3. **Continuity.** Does one scene persist across slides, with each slide changing its state? A scene rebuilt on each slide is a transition.
+4. **Content dependence.** Would it look the same whatever the slide said? If so, it is an effect.
+
+**Constraints that follow from the axes and from long study sessions:**
+
+- **Axis 1: nothing is withheld.** The text card is always a complete statement of the content. The animation shows what the text says; it never carries a fact the text lacks, and the learner is never asked to infer a fact from motion.
+- **No added effort.** An info slide is one learner action. Nothing auto-advances, and content is not revealed in clicks within a slide, because over long sessions every extra interaction is labour.
+- **Cost of decoration.** Material that does not serve the learning goal is not neutral; multimedia-learning research (Mayer's coherence principle, cited here from memory and to be checked against the source) reports that it adds load and can hurt. This is why a weak stage is worse than none, and why a stage is optional.
+- **Subjects that are not pictures.** Definitions, comparisons and "which API when" have no spatial or temporal structure, and animating them is the superficial case. Roughly a quarter to a third of courses are expected to suit a stage.
+- **Retrieval is separate.** A stage is an explanation surface. Using it as an answer surface would touch Axis 2 and is deferred (ADR-031).
+
+Mechanics are in PRD-013 and the stage authoring guide, not here.
+
 ## What this document is not
 
 This is not the source of truth for exercise-type mechanics, YAML field syntax, or authoring workflow — that belongs to the forthcoming course-creator's guide. It is also not the place for NCLEX-RN-specific decisions (content sourcing, curriculum phasing) — those remain in `docs/adr/024-nclex-content-sourcing-policy.md`, `docs/adr/025-nclex-curriculum-phasing.md`, and `docs/adr/026-no-course-content-cross-referencing.md`. Where those ADRs make a project-wide-sounding claim, check first whether it's actually scoped to the NCLEX epic — `ADR-024`'s no-copyrighted-adaptation rule, for instance, exists because of an in-session refusal to adapt copyrighted test-prep material, not because it reflects a general SpoonFeeder content-sourcing policy; other existing courses (`aws-review`) predate it and are not in violation of anything.
@@ -98,6 +121,7 @@ This is not the source of truth for exercise-type mechanics, YAML field syntax, 
 - Bjork, R. A. Desirable difficulties (concept across multiple works).
 - Bruner, J. S. Concept attainment via positive and negative instances (concept across multiple works).
 - Carey, B. (2010). Forget What You Know About Good Study Habits. *The New York Times*.
+- Mayer, R. E. Multimedia learning, including the coherence principle (concept across multiple works; to be verified against the source).
 - Kang, S. H. K., McDermott, K. B., & Roediger, H. L. (2007). Test format and corrective feedback modify the effect of testing on long-term retention. *European Journal of Cognitive Psychology*.
 - Kirschner, P. A., Sweller, J., & Clark, R. E. (2006). Why Minimal Guidance During Instruction Does Not Work. *Educational Psychologist*.
 - Kornell, N., Hays, M. J., & Bjork, R. A. (2009). Unsuccessful retrieval attempts enhance subsequent learning. *Journal of Experimental Psychology: Learning, Memory, and Cognition*.

@@ -300,3 +300,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Resolve the narration epic's PRD-018 questions, or begin TSK-013 implementation when asked.
 
 ---
+
+## 2026-12-07 | SpoonFeeder | 013-info-stage (CTX-002 animation section)
+
+**What changed:** Docs only. CTX-002 gains an "Animation: substantial versus superficial" section: the thesis, why the Big History timeline worked (progressive elaboration of one recurring visual, made continuous), four review tests (removal, meaning, continuity, content dependence), and the constraints from Axis 1 and long study sessions. PRD-013's reference to CTX-002 and TSK-013 T-510 now point to it.
+**Blocked:** The Mayer coherence-principle claim is cited from memory and marked for verification.
+**Next session:** Resolve the narration epic's PRD-018 questions, or begin TSK-013 implementation when asked.
+
+---

@@ -68,7 +68,7 @@ status: "TODO"
 
 ## Docs
 
-- [ ] **T-510** Write `docs/ctx/CTX-003-stage-authoring.md`: the module contract, the content rule, state and scalar design, and a worked example
+- [ ] **T-510** Write `docs/ctx/CTX-003-stage-authoring.md`: the module contract, the content rule, state and scalar design, and a worked example; link to the Animation section of CTX-002 for the why and its four review tests
 - [ ] **T-520** Update the course-creator guide and template documentation that describe slide types and course schema
 - [ ] **T-530** Mark PRD-013 and this task list Complete, update `REGISTRY.md`, append a `RUN.md` entry, and log decisions in `DEC-013.jsonl`
 

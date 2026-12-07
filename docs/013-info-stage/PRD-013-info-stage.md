@@ -166,7 +166,7 @@ Surfaces that need coverage, with no specific cases:
 
 - Prototypes, built as standalone pages from the course's own slide text (private to the author; the source is in each page's HTML): Big History timeline https://claude.ai/artifact/2TRRX1D17Rqaub2YPnbYCF and cosmological era https://claude.ai/artifact/9gs7WTb2wwVhgfLgeKR87W; Docker https://claude.ai/artifact/DstgDPSMFarHvv7rYJJHTG; Bash https://claude.ai/artifact/BRi1X8UEaR1vkNYvMm9Ew4; JavaScript https://claude.ai/artifact/WDdXiBp2RB5jP2kKP2CWkA.
 - ADR-031 (stage engine in the app, stage module per course).
-- ADR-019 (Pinia slide-store bridge), ADR-022 (e2e selector lockstep), PRD-012 (display-only `SlideInterface` field precedent), CTX-002 (pedagogical approach).
+- ADR-019 (Pinia slide-store bridge), ADR-022 (e2e selector lockstep), PRD-012 (display-only `SlideInterface` field precedent), CTX-002 (pedagogical approach), including its Animation section: the substantial-versus-superficial thesis and the four tests (removal, meaning, continuity, content dependence) used to review a stage.
 
 ## Resolved questions
 
