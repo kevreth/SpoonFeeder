@@ -292,3 +292,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Develop PRD-018 (mode 4): resolve its open questions, write its design and TSK.
 
 ---
+
+## 2026-12-07 | SpoonFeeder | 013-info-stage (responsive layout)
+
+**What changed:** Docs only. PRD-013 and TSK-013 now specify responsive stages: no fixed virtual frame, the module receives the real canvas size, orientation and a minimum text size and frames the scene itself; text has a pixel floor; rotation is a re-layout that keeps scalars; a module declares a supported aspect range and outside it only the text card shows; portrait stacks stage over card with a height cap and short landscape sits side by side. The smoke test gains a viewport matrix with text-size and overlap checks, and Cypress gains phone-viewport checks. `DEC-013.jsonl` records the decision.
+**Blocked:** The minimum text size, portrait height cap and side-by-side breakpoint are unset until tried on a real device (T-275). None of the prototypes has been seen on a phone.
+**Next session:** Resolve the narration epic's PRD-018 questions, or begin TSK-013 implementation when asked.
+
+---

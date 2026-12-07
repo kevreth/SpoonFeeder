@@ -25,30 +25,33 @@ status: "TODO"
 
 ## Engine
 
-- [ ] **T-110** Define the `StageModule` and `StageState` types in `src/ts/main/stage/`, exported through the barrel
+- [ ] **T-110** Define the `StageModule`, `StageState` and `StageView` types in `src/ts/main/stage/`, exported through the barrel; the module declares `aspect`, `draw` receives `view`, and there is no fixed virtual size
 - [ ] **T-120** Implement scalar stepping: exponential per-scalar rate, linear per-scalar speed, convergence, and exact snap within a small epsilon
 - [ ] **T-130** Implement enter choreography: `later(ms, fn)` timers that are all cancelled when the slide changes or the stage unmounts
 - [ ] **T-140** Implement idle detection: run only while a scalar is moving or a timer is pending, stop with a final draw, and restart on any change
 - [ ] **T-150** Implement reduced motion: scalars snap to targets and `later` callbacks run immediately
-- [ ] **T-160** Implement the drawing helpers (text, rounded rectangle with a path fallback where `roundRect` is missing, line, arrow, dot) as pure functions of a context
+- [ ] **T-160** Implement the drawing helpers (text, rounded rectangle with a path fallback where `roundRect` is missing, line, arrow, dot) as pure functions of a context; the text helper clamps to `view.minText`
+- [ ] **T-180** Implement the view: real canvas size in CSS pixels, orientation, minimum text size; re-layout on resize and rotation without touching scalars, timers or the current state
 - [ ] **T-165** (optional, only when a stage first needs it) Add a 3D projection helper to the drawing helpers: perspective and rotation as a pure function, with yaw, pitch and distance as ordinary scalars
 - [ ] **T-170** Keep the engine free of Vue and global state so it can run under Vitest and jsdom with a fake context
 
 ## Presentation
 
-- [ ] **T-210** Write `StagePlayer.vue`: the canvas, device-pixel-ratio sizing, scaling the module's `vw` by `vh` to the container, redraw on resize, `aria-hidden`, and a `data-cy="stage"` selector
+- [ ] **T-210** Write `StagePlayer.vue`: the canvas, device-pixel-ratio sizing, passing the real view to the module, redraw on resize and rotation, `aria-hidden`, and a `data-cy="stage"` selector
+- [ ] **T-215** Do not mount the stage when the container's aspect is outside the module's `aspect` range; the slide then shows only its text card
 - [ ] **T-220** Render `StagePlayer` in `IndexPage.vue` above the exercise component and outside its `:key`, keeping it mounted across consecutive slides with the same stage id and unmounting it otherwise
 - [ ] **T-230** Keep scalar values across same-stage slides so the next state is reached by animation; after a non-stage slide the stage resumes from its kept scalar values for the rest of the lesson
 - [ ] **T-240** Animate the opening state in on first view, and draw the target state immediately on the `restored` path, with no tween and no enter choreography
 - [ ] **T-250** Confirm the Continue button is never disabled, delayed or moved by the stage, and that `handleAnswer` and `handleContinue` are untouched
 - [ ] **T-260** Confirm `ReviewSession.vue` and review prompts never render a stage
-- [ ] **T-270** Layout: the stage above the info card at every width, with no layout shift on mount
+- [ ] **T-270** Layout: portrait puts the stage above the info card with a height cap that keeps Continue on screen without scrolling; short landscape screens put the stage and card side by side; no layout shift on mount
+- [ ] **T-275** Settle the minimum text size, the portrait height cap and the side-by-side breakpoint on real devices or the emulator, and record them in `DEC-013.jsonl`
 
 ## Course delivery
 
 - [ ] **T-310** Import stage modules by `COURSE` through the course-content plugin, so a build bundles only the selected course's stages
-- [ ] **T-320** Port the Big History timeline prototype to `src/courses/history/stage.timeline.ts` (states for the opening lesson's info slides: the eras and the units of time)
-- [ ] **T-330** Port the cosmological-era prototype to `src/courses/history/stage.cosmological.ts` (states for the cosmological lesson's info slides, including the reversal of counting direction)
+- [ ] **T-320** Port the Big History timeline prototype to `src/courses/history/stage.timeline.ts` (states for the opening lesson's info slides: the eras and the units of time), with a landscape layout and a portrait layout (a vertical time axis), or declare an `aspect` range that excludes portrait until one exists
+- [ ] **T-330** Port the cosmological-era prototype to `src/courses/history/stage.cosmological.ts` (states for the cosmological lesson's info slides, including the reversal of counting direction), with the same portrait handling as T-320
 - [ ] **T-340** Declare `stages` in `src/courses/history/course.yml` and add `stage:` to the info slides that use them; leave every other slide and every existing `html=` embed unchanged
 - [ ] **T-350** Check that every fact the stages show also appears in the slide text (the content rule); fix any stage label that carries information the text does not
 - [ ] **T-360** Add the `stages` example to the course template with a minimal stage module
@@ -57,10 +60,11 @@ status: "TODO"
 
 - [ ] **T-410** Engine unit tests: exponential and linear stepping, convergence and snapping, idle stop and restart, timer cancellation, reduced motion, and behaviour after unmount
 - [ ] **T-420** Schema and loading unit tests: valid `stages` and `stage`, unknown id, unknown state, missing file, `stage` on a non-info slide, and slides without `stage` unchanged
-- [ ] **T-430** Stage-module smoke test: load every stage module in every course and draw every state against a fake context at its target values and at intermediate values; wire it into `yarn test:unit`
+- [ ] **T-430** Stage-module smoke test: load every stage module in every course and draw every state against a fake context at its target values and at intermediate values, across the viewport matrix 360×640, 640×360, 768×1024 and 1280×800 (those within the module's `aspect` range), failing on text below `minText` or overlapping labels measured with `measureText`; wire it into `yarn test:unit`
 - [ ] **T-435** Code-only guard: a unit test that scans the engine and every stage module for imports of non-code files (images, media, fonts, `.wasm`) and fails on any, wired into `yarn test:unit`
-- [ ] **T-440** `StagePlayer` component tests: mount and unmount, persistence across same-stage slides, unmount on a slide without a stage, the restored path, resize, and `aria-hidden`
+- [ ] **T-440** `StagePlayer` component tests: mount and unmount, persistence across same-stage slides, unmount on a slide without a stage, the restored path, resize and rotation keeping scalars and state, not mounting outside the `aspect` range, and `aria-hidden`
 - [ ] **T-450** Cypress e2e: the `history` journey completes with stages present, Continue is one click per slide, and selectors are kept in lockstep (ADR-022); the `test` course journey is unchanged
+- [ ] **T-455** Cypress responsive checks at phone portrait, phone landscape and desktop viewports: stage hidden outside the `aspect` range, Continue visible without scrolling in portrait, and screenshots kept for review
 
 ## Docs
 
@@ -74,7 +78,7 @@ status: "TODO"
 - [ ] **T-910** `make` passes (lint, type-check, unit tests, coverage), with no stderr output
 - [ ] **T-920** `make test` passes (full suite including Cypress e2e)
 - [ ] **T-930** Replay diff shows no deviations: `npx start-server-and-test 'quasar dev --port 9000' http://127.0.0.1:9000 'yarn test:diff'`
-- [ ] **T-940** Smoke test by hand: `COURSE=history quasar dev`, step through both stage lessons at desktop width and at 360 px, with and without reduced motion, and reload mid-run to confirm the restored path
-- [ ] **T-945** Build the Android APK and confirm a stage renders and animates in the emulator
+- [ ] **T-940** Smoke test by hand: `COURSE=history quasar dev`, step through both stage lessons on a laptop and on a real phone in portrait and landscape, rotating mid-slide, with and without reduced motion, and reload mid-run to confirm the restored path
+- [ ] **T-945** Build the Android APK and confirm a stage renders, animates, and re-lays out on rotation in the emulator and, where available, on a phone
 - [ ] **T-950** Confirm the session is on the host, then run `make pipeline` from `/workspace` and resolve every SpoonFeeder issue in `audit.json`
 - [ ] **T-960** Commit and push the branch

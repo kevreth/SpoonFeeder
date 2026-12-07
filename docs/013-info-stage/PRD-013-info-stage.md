@@ -45,12 +45,17 @@ A stage module is a TypeScript module in the course folder, imported at build ti
 
 ```ts
 interface StageModule {
-  vw: number; vh: number;                 // virtual drawing size; the canvas scales to the container
+  aspect: { min: number; max: number };   // supported width / height range; outside it the stage is hidden
   def: Record<string, number>;            // every animatable scalar and its resting value
   rate?: Record<string, number>;          // per-scalar easing rate (default 2.4 per second)
   lin?: Record<string, number>;           // scalars that move linearly, in units per second (e.g. typed characters)
   states: Record<string, StageState>;     // named states, referenced from slides
-  draw(c: CanvasRenderingContext2D, k: Record<string, number>, state: string, t: number): void;
+  draw(c: CanvasRenderingContext2D, k: Record<string, number>, state: string, t: number, view: StageView): void;
+}
+interface StageView {
+  w: number; h: number;                   // real canvas size in CSS pixels
+  orientation: 'portrait' | 'landscape';  // w < h is portrait
+  minText: number;                        // smallest legible text size in CSS pixels
 }
 interface StageState {
   targets: Record<string, number>;        // scalar targets; omitted scalars return to `def`
@@ -58,7 +63,7 @@ interface StageState {
 }
 ```
 
-`draw` is a pure function of the current scalar values; it reads no globals and owns no animation. Everything that moves is a scalar, so the engine can snap, pause, skip and test it. `enter` is the only place timers are scheduled, through `later`, which the engine cancels when the slide changes.
+`draw` is a pure function of the current scalar values and the view; it reads no globals and owns no animation. Everything that moves is a scalar, so the engine can snap, pause, skip and test it. `enter` is the only place timers are scheduled, through `later`, which the engine cancels when the slide changes.
 
 ### The engine
 
@@ -116,7 +121,14 @@ The canvas is `aria-hidden`. The slide's text card remains the complete statemen
 
 ### Responsive layout
 
-The canvas fills the card width and scales its virtual `vw` by `vh` size to fit, redrawing on resize. The stage sits above the info card at every width. Very narrow screens simply see a smaller scene; stage modules size their type for legibility at the 360 px width noted in the Testing section.
+A stage has no fixed frame. A single virtual size scaled to the container turns a wide scene into a thin strip on a phone in portrait, with labels a few pixels tall, so the module is given the real canvas size and frames the scene itself.
+
+- **The module lays out for the view.** `draw` receives `view` (size, orientation, minimum text size) and chooses a layout for it. A timeline can run vertically in portrait; a layer diagram can stack. Scalars describe the scene (camera, progress, positions in scene units), not pixels, so a layout change moves nothing in the animation.
+- **Text has a floor.** Text is sized in CSS pixels and the text helper clamps to `view.minText`. A label that cannot fit at that size is dropped or moved by the module, never shrunk below it.
+- **Resize and rotation are a re-layout only.** Scalars, timers and the current state are kept; nothing restarts or replays its enter choreography.
+- **A module declares the aspect ratios it supports** (`aspect`). Outside that range the engine does not mount the stage and the slide shows only its text card, which is always a complete statement of the content. A stage that has only a landscape layout can ship on that basis and be extended later.
+- **Page layout depends on orientation.** In portrait the stage sits above the info card, with its height capped so the Continue button stays on screen without scrolling. On a landscape screen of short height the stage and card sit side by side. Mounting the stage causes no layout shift.
+- **Values to settle in implementation:** the minimum text size, the portrait height cap, and the breakpoint for the side-by-side layout, each chosen by checking real devices.
 
 ### Course content delivery
 
@@ -129,6 +141,8 @@ The canvas fills the card width and scales its virtual `vw` by `vh` size to fit,
 - A course with no `stages` renders byte-for-byte as before, and `yarn test:diff` shows no deviations.
 - Info slides remain one click each, with no auto-advance, and the Continue button is never delayed or disabled by the stage.
 - With `prefers-reduced-motion: reduce`, stages show each slide's final state with no movement.
+- Every stage state is legible in each viewport its module supports: no text below the minimum size and no overlapping labels at 360×640, 640×360, 768×1024 and 1280×800 (where within the module's `aspect` range), and rotating the device never restarts the scene.
+- Outside a module's `aspect` range the stage is not shown and the text card alone is complete; the Continue button is visible without scrolling in portrait.
 - Reloading into a stage slide shows its state immediately.
 - Every stage module and the engine are text source with no binary asset imports and no new animation dependency, and a unit test fails the build if one appears.
 - Save data is unchanged: `txt` keys are untouched and no migration is needed.
@@ -140,12 +154,13 @@ Surfaces that need coverage, with no specific cases:
 
 - **Engine (unit):** exponential and linear stepping, convergence and snapping, idle stop and restart, timer cancellation on slide change, reduced-motion behaviour, and behaviour after unmount.
 - **Schema and loading (unit):** the `stages` map and `stage` field parse; unknown stage ids, unknown state names and missing files fail with clear, located errors; slides without `stage` are unchanged.
-- **Stage modules (smoke):** every state of every stage module draws against a fake context at its target values and at intermediate values.
+- **Stage modules (smoke):** every state of every stage module draws against a fake context at its target values and at intermediate values, across the viewport matrix (portrait and landscape phone, tablet, laptop), checking minimum text size and label overlap through `measureText`.
+- **Responsive layout (e2e):** Cypress at phone portrait, phone landscape and desktop viewports; the stage hidden outside a module's `aspect` range; Continue visible without scrolling in portrait.
 - **`StagePlayer` (component):** mount and unmount, persistence across same-stage slides, unmount on a slide without a stage, the restored path, canvas sizing on resize, and `aria-hidden`.
 - **Integration (e2e):** the `history` journey completes with stages present; Continue stays one click per slide; selectors are kept in lockstep per ADR-022; the `test` course journey is unchanged.
 - **Code-only rule (unit):** a test scans every stage module and the engine for imports of non-code files (images, media, fonts, `.wasm`) and fails on any; `package.json` gains no animation or rendering dependency.
 - **Regression:** replay diff shows no deviations (nothing saved is orphaned).
-- **Manual:** the `history` course on desktop width and at a 360 px width, with and without reduced motion, and in the Android build.
+- **Manual:** the `history` course on a laptop and on a real phone in portrait and landscape (or the emulator), rotating mid-slide, with and without reduced motion, and in the Android build.
 
 ## References
 
