@@ -14,7 +14,7 @@ Code, tables and math are not read. Each is replaced by an announcement: `<pre>`
 
 ## Inline spoken-form markers
 
-An author supplies a spoken form for a span by putting `data-say` on an element in the slide text, for example `<span data-say="x squared">x²</span>`. The span is spoken as its `data-say` value, and the words around it are unchanged, so word-level read-along stays possible for them. In AsciiDoc source, write the span as a passthrough: `+++<span data-say="x squared">x²</span>+++`. The marker syntax is my choice and is open to change before the audio-only epic relies on it (PRD-017).
+An author supplies a spoken form for a span by putting `data-say` on an element in the slide text, for example `<span data-say="x squared">x²</span>`. The span is spoken as its `data-say` value, and the words around it are unchanged, so word-level read-along stays possible for them. In AsciiDoc source, write the span as a passthrough: `+++<span data-say="x squared">x²</span>+++`. `data-say` is read only by the app narrator. A screen reader ignores it, and `aria-label` is not used to author it: `aria-label` is meant for naming interactive elements and landmarks and is unreliable on a plain span. For audio-only learners using a screen reader (PRD-017), the render step is planned to add `role="math"` or `role="img"` and an `aria-label` with the same words, so both modes speak identically. That render step is not built yet, so today a screen reader reads the visible text of a marked span, not its spoken form. The marker syntax is my choice and is open to change before the audio-only epic relies on it (PRD-017).
 
 ## Spoken form per exercise type (`spokenForm`)
 

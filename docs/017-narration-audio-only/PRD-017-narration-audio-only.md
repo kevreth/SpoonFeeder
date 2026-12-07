@@ -52,6 +52,10 @@ A blind learner needs to complete any course without seeing the screen. Screen r
 
 **Position and help.** A control speaks where the learner is (course, unit, lesson, module, slide) and what actions are available.
 
+### Spoken forms for both listening modes
+
+A screen reader ignores `data-say`, and the app narrator ignores `aria-label`, so a spoken form must reach both. The author writes it once, as `data-say` (CTX-004). At render time the page also exposes the same words to assistive technology, by giving the marked span `role="math"` (for formulas) or `role="img"` (for code and other marked spans) with `aria-label` set to the spoken form, so the visible text is not read twice. `aria-label` is not the authoring syntax: it is unreliable on generic elements and the narrator cannot tell it from an interface label. Both modes therefore speak identical words for the same content. The course check (below) fails a marked span that does not render with its accessible name.
+
 ## Success Criteria
 
 - One lesson of each course type can be completed with the display covered, in both screen-reader and app-narrator modes.
