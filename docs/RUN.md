@@ -332,3 +332,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Begin implementation when asked, starting with TSK-018 on `feat/018-narration-read-aloud`.
 
 ---
+
+## 2026-12-07 | SpoonFeeder | 022-course-validation
+
+**What changed:** Docs only. New epic 022: one validator with a rule registry and per-rule fail or report mode, starting with parse, structure, slide type, required fields, duplicate `txt`, answers in options, assets and course type. Other epics (013 to 017, 020) add their rules to it. Written after PRD-017 and CTX-004 were updated so that spoken forms reach both screen readers and the app narrator.
+**Blocked:** Four open questions in the PRD (baseline file, template schema, load-time use, unreferenced files).
+**Next session:** Resolve the open questions, then implement on `feat/022-course-validation`.
+
+---
