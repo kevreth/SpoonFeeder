@@ -54,7 +54,7 @@ status: "In Progress"
 - [x] **T-330** Port the cosmological-era prototype to `src/courses/history/stage.cosmological.ts` (states for the cosmological lesson's info slides, including the reversal of counting direction), with the same portrait handling as T-320
 - [x] **T-340** Declare `stages` in `src/courses/history/course.yml` and add `stage:` to the info slides that use them; leave every other slide and every existing `html=` embed unchanged
 - [x] **T-350** Check that every fact the stages show also appears in the slide text (the content rule); fix any stage label that carries information the text does not
-- [ ] **T-360** Add the `stages` example to the course template with a minimal stage module
+- [x] **T-360** Add the `stages` example to the course template with a minimal stage module
 
 ## Tests
 
@@ -72,8 +72,8 @@ status: "In Progress"
 
 ## Docs
 
-- [ ] **T-510** Write `docs/ctx/CTX-003-stage-authoring.md`: the module contract, the content rule, state and scalar design, and a worked example; link to the Animation section of CTX-002 for the why and its four review tests
-- [ ] **T-520** Update the course-creator guide and template documentation that describe slide types and course schema
+- [x] **T-510** Write `docs/ctx/CTX-003-stage-authoring.md`: the module contract, the content rule, state and scalar design, and a worked example; link to the Animation section of CTX-002 for the why and its four review tests
+- [x] **T-520** Update the course-creator guide and template documentation that describe slide types and course schema
 - [ ] **T-530** Mark PRD-013 and this task list Complete, update `REGISTRY.md`, append a `RUN.md` entry, and log decisions in `DEC-013.jsonl`
 
 ## Validation

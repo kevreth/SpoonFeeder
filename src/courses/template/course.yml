@@ -9,6 +9,9 @@
 name: ''
 # Optional: ADULT (default), CHILD, LANGUAGE or READING (PRD-014).
 # course_type: ADULT
+# Optional info stages (CTX-003): module files, referenced by slides as stage: <id>/<state>.
+# stages:
+#   timeline: stage.timeline.ts
 # Optional narration overrides (never access): audio_on, read_along, voice, speed.
 # narration:
 #   read_along: SENTENCE
