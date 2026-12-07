@@ -17,13 +17,14 @@ SpoonFeeder is read-only. Every slide is text on a screen, which excludes learne
 | 3 | Blind learners | Audio only; no displayed text; large mouse targets | PRD-017 |
 | 4 | Adult students who prefer not to read | The existing courses, read aloud | PRD-018 |
 | 5 | Deaf learners | No dependence on sound; audio-based content skipped or converted | PRD-019 |
+| 6 | Children learning to read | Text shown and spoken together, with read-along | PRD-020 |
 
-Modes 1 and 2 cannot be produced by adding narration to the adult courses. They need new course types with their own content. Mode 3 must work for every course type. Mode 4 is narration added to existing content.
+Modes 1, 2 and 6 cannot be produced by adding narration to the adult courses. They need new course types with their own content. Mode 3 must work for every course type. Mode 4 is narration added to existing content.
 
 ## Scope
 
 **In scope (this epic):**
-- A **course type** enumeration, `ADULT | CHILD | LANGUAGE`, declared in `course.yml` and defaulting to `ADULT` so every existing course is unchanged.
+- A **course type** enumeration, `ADULT | CHILD | LANGUAGE | READING`, declared in `course.yml` and defaulting to `ADULT` so every existing course is unchanged.
 - An **access** enumeration, `STANDARD | AUDIO | VISUAL | TACTILE`, a learner setting that is independent of course type (see Design).
 - A **narrator**: a framework-agnostic service in `src/ts/main/narration/` that turns a slide into speakable segments, speaks them, and cancels on slide change, behind an interface with a replaceable speech backend.
 - **Voice packs**: generated audio delivered separately from course files, one pack per course per voice, chosen by the rule in ADR-032.
@@ -57,11 +58,24 @@ The narrator is written against an interface so a second backend can be added la
 
 | Type | Narration modes available |
 |---|---|
-| `ADULT` | read-aloud (mode 4), audio-only (mode 3) |
-| `CHILD` | the child word mode (mode 1), audio-only (mode 3) |
-| `LANGUAGE` | the language mode (mode 2), audio-only (mode 3) |
+| `ADULT` | read-aloud (mode 4), read-along, audio-only (mode 3) |
+| `CHILD` | the child word mode (mode 1, no text), audio-only (mode 3) |
+| `LANGUAGE` | the language mode (mode 2), read-along, audio-only (mode 3) |
+| `READING` | the reading mode (mode 6), read-along on by default, audio-only (mode 3) |
 
 The type is validated at load time; an unknown value fails with an error naming the course.
+
+### Read-along
+
+**Read-along** is the user-facing name for marking the text being spoken while the audio plays. The technical description, used in code and docs, is **synchronized highlighting**.
+
+- **Levels** (a learner preference, default off except in `READING` courses where it defaults to word): `OFF`, `SENTENCE`, `WORD`, `SYLLABLE`.
+- **Who uses it:** adults at `STANDARD` with audio on, including adults with limited literacy (PRD-018); `LANGUAGE` learners (PRD-016); children in `READING` courses (PRD-020). It does not apply to `CHILD` courses, which show no text, to `AUDIO` learners, who see none, or to `VISUAL` learners, who have no audio.
+- **Timings:** word times are produced at build time, from the voice engine where it reports them or by forced alignment of the finished clip against its text, and stored as text in the voice pack manifest (ADR-032): start, end and character range per word. `SYLLABLE` additionally needs phoneme times and a syllable split per language, is approximate for English, and is scoped to `LANGUAGE` and `READING` courses.
+- **On-device speech** gives only `SENTENCE` level, because word boundary events are unreliable across engines and voices.
+- **Rendering:** the highlighter marks character ranges in the rendered card without restructuring it, so code, math and tables are not broken. The CSS Custom Highlight API is the candidate; support in the Android WebView and Electron is unchecked.
+- **Text must match speech:** a `say` override that changes the wording breaks the character mapping; the highlight then falls back to the sentence unless the author marks the correspondence.
+- **Accessibility:** the mark must not rely on colour alone and must respect reduced motion.
 
 ### Access
 
@@ -113,6 +127,8 @@ See ADR-032. In short: audio is never in the course files; `CHILD` and `LANGUAGE
 3. The field name `course_type` against alternatives, and whether the type belongs in the course schema or the template only.
 4. Where the `access` preference is set and whether it can be overridden per session.
 5. How a `TACTILE` learner is involved in testing before any claim is made.
+6. Whether the Custom Highlight API works in the Android WebView and Electron versions targeted, or a fallback is needed.
+7. Which voice engine reports word times, or whether forced alignment is used for all voices.
 
 ## References
 

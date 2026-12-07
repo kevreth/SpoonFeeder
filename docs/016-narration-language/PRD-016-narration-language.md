@@ -16,6 +16,7 @@ Students learning a second language need to hear words and sentences in the targ
 - The `LANGUAGE` course type (declared in PRD-014) and the slide formats it allows.
 - Slides that pair a spoken target-language word or phrase with a picture and some text, with the language tagged per segment so the right voice is chosen.
 - Reading and writing exercises built on the same material.
+- Read-along (PRD-014) at word level, and at syllable level where the first target language supports it.
 - Narration through the PRD-014 narrator.
 
 **Out of scope:**

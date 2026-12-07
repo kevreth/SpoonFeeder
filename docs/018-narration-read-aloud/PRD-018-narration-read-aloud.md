@@ -8,7 +8,7 @@ priority: "3 — first mode to ship; delivers the shared narrator from PRD-014"
 
 ## Problem
 
-Adult students in long study sessions often prefer to listen instead of read, or to listen while reading. The existing courses are text only, and rewriting them is not an option. The text that is already there should be read aloud, with no change to the courses.
+Adult students in long study sessions often prefer to listen instead of read, or to listen while reading. Adults with limited literacy still need to learn the content and benefit most from hearing and seeing the words together. The existing courses are text only, and rewriting them is not an option. The text that is already there should be read aloud, with no change to the courses.
 
 ## Scope
 
@@ -16,7 +16,7 @@ Adult students in long study sessions often prefer to listen instead of read, or
 - Read-aloud of `ADULT` courses: info slides, and the text of questions and options.
 - A play, pause and replay control, and an "audio on" preference that is remembered and off by default.
 - Using the generated voice pack (ADR-032) when the learner has audio on, downloaded on demand, with on-device speech as the fallback.
-- Highlighting the sentence being spoken in the text card.
+- Read-along (PRD-014): marking the text being spoken in the card at sentence level, and at word level where the voice pack has word timings. Adults with limited literacy are an intended audience.
 - The shared narrator and on-device speech backend from PRD-014, delivered as part of this epic.
 - An optional `say` override on any slide for text that does not read well aloud.
 

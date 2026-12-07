@@ -20,7 +20,7 @@ Children who cannot read yet cannot use a text-based course. They need to learn 
 - Narration through the PRD-014 narrator.
 
 **Out of scope:**
-- Any text on the display.
+- Any text on the display. Courses that teach children to read show text and are the `READING` type (PRD-020).
 - Speech recognition.
 - Parental controls, accounts, or progress reports.
 - Adapting any existing adult course.

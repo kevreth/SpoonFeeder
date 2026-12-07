@@ -284,3 +284,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Develop PRD-018 (mode 4): resolve its open questions, write its design and TSK.
 
 ---
+
+## 2026-12-07 | SpoonFeeder | 014-narration (READING type, read-along)
+
+**What changed:** Docs only. Added the `READING` course type (children learning to read) and stub PRD-020. Defined **read-along** (user-facing) or **synchronized highlighting** (technical): levels `OFF | SENTENCE | WORD | SYLLABLE`, word timings in the voice pack manifest (ADR-032 amended), with PRD-014, TSK-014, DEC-014, PRD-015, PRD-016 and PRD-018 updated. Adults with limited literacy are covered by the audio-on and read-along preferences, with no new mode.
+**Blocked:** Open: whether word times come from the voice engine or forced alignment, whether the CSS Custom Highlight API works in the Android WebView and Electron, and how deaf children are served by a reading course.
+**Next session:** Develop PRD-018 (mode 4): resolve its open questions, write its design and TSK.
+
+---
