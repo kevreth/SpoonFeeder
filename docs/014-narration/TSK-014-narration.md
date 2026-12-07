@@ -68,4 +68,4 @@ status: "TODO"
 - [ ] **T-950** Confirm the session is on the host, run `make pipeline` from `/workspace`, resolve every SpoonFeeder issue in `audit.json`
 - [ ] **T-960** Commit and push the branch
 
-Note: the shared layer is delivered with the first mode epic (PRD-018); the mode epics carry their own task lists.
+Note: the shared layer is delivered with the first mode epic (PRD-018, `TSK-018-narration-read-aloud.md`, whose Shared layer section lists the tasks above by ID); the other mode epics carry their own task lists.

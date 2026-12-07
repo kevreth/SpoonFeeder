@@ -316,3 +316,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Write TSK-018 for read-aloud and begin its implementation when asked.
 
 ---
+
+## 2026-12-07 | SpoonFeeder | 018-narration-read-aloud (TSK-018)
+
+**What changed:** Docs only. Wrote TSK-018 for read-aloud: setup and platform checks (Web, Android, Linux Electron), the shared layer from TSK-014 referenced by task ID, slide behaviour (start on appearance, stem and options read, wrong-answer explanation stoppable, `AUDIO` verdict and prompt), presentation, tests with a fake speech backend, docs and validation. Created an empty `DEC-018.jsonl`. TSK-014 and PRD-018 now point to it.
+**Blocked:** TSK-018 T-005 needs a decision on whether review prompts are narrated. The platform, format, highlight and voice-licence checks are unrun. No application code exists yet.
+**Next session:** Implement TSK-018 on `feat/018-narration-read-aloud` when asked.
+
+---

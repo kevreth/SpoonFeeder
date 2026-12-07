@@ -54,4 +54,4 @@ Unit tests for segment extraction from real slide text (including math, code, li
 4. The learner controls voice and speed.
 5. A wrong answer reads the explanation automatically, stoppable; a correct answer is silent.
 
-The task list for this epic is still to be written.
+The task list is `TSK-018-narration-read-aloud.md`.
