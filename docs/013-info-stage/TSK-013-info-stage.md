@@ -66,6 +66,10 @@ status: "TODO"
 - [ ] **T-450** Cypress e2e: the `history` journey completes with stages present, Continue is one click per slide, and selectors are kept in lockstep (ADR-022); the `test` course journey is unchanged
 - [ ] **T-455** Cypress responsive checks at phone portrait, phone landscape and desktop viewports: stage hidden outside the `aspect` range, Continue visible without scrolling in portrait, and screenshots kept for review
 
+## Course validation
+
+- [ ] **T-300** Add the rule to the PRD-022 validator (CTX-006) instead of writing a separate check: `stage`: unknown stage id or state, missing stage file, or `stage` on a non-info slide
+
 ## Docs
 
 - [ ] **T-510** Write `docs/ctx/CTX-003-stage-authoring.md`: the module contract, the content rule, state and scalar design, and a worked example; link to the Animation section of CTX-002 for the why and its four review tests

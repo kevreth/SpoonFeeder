@@ -36,9 +36,9 @@ Out of scope:
 | `parse` | The YAML parses and has a name and units | error |
 | `structure` | Units contain lessons, lessons contain modules, modules contain `inst` or `exercises` (empty divisions are allowed, as the loader allows them) | error |
 | `slide-type` | Every `type` is known to the slide factory | error |
-| `required-fields` | Each type has the fields it needs (`ans` for `mc`, `o` for choice types, and so on), taken from the slide type's own definition | error |
+| `required-fields` | Each type has the fields it needs (`o` for `mc`, `o` and `numans` for `ma`, `ans` for `bool`, and so on), taken from the slide type's own definition | error |
 | `duplicate-txt` | No two slides share `txt` after processing, since `txt` is the save key | error |
-| `answer-in-options` | For `mc`, `ma` and `bool`, every `ans` is one of `o` | error |
+| `answer-in-options` | An authored `mc` `ans` equals the first option (the loader takes the first option and ignores `ans`), and `numans` for `ma` and `ema` is within the option count | error |
 | `assets-exist` | Every `img`, `map` file and `html=` embed resolves to a file in the course folder | error |
 | `course-type` | `course_type` is a known value (PRD-014) | error |
 

@@ -11,6 +11,7 @@
     "lint": "eslint src --ext .vue,.js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix --ignore-pattern .gitignore",
     "format": "prettier --loglevel=warn --write --single-quote \"src/ts/**/*.{js,ts,vue,scss,html,md,json}\" --ignore-path .gitignore",
     "test:unit": "vitest --run",
+    "validate:courses": "VALIDATE_REPORT=1 vitest --run src/ts/test/course/allCourses.test.ts",
     "test:mutation": "stryker run",
     "test:e2e": "CHOKIDAR_USEPOLLING=true start-server-and-test 'quasar dev --port 9100' http://127.0.0.1:9100 'npx cypress run -q --config baseUrl=http://127.0.0.1:9100'",
     "test:e2e:open": "npx cypress open",

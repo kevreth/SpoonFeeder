@@ -42,6 +42,10 @@ Depends on the course type, settings, narrator and voice-pack tasks in `TSK-014`
 - [ ] **T-420** Component tests for the full-screen layouts, the repeat control and the press-and-hold exit
 - [ ] **T-430** Cypress e2e with a fake speech backend: a `CHILD` journey finishes with no text on screen, the `test` course journey is unchanged, selectors kept in lockstep (ADR-022)
 
+## Course validation
+
+- [ ] **T-300** Add the rule to the PRD-022 validator (CTX-006) instead of writing a separate check: `child-types`: a `CHILD` course uses only `info` and `mc`
+
 ## Docs
 
 - [ ] **T-510** Add a `CHILD` course example and the display rules to the course template and the course-creator guide

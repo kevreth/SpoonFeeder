@@ -40,6 +40,10 @@ Depends on the course type, settings, narrator, voice-pack and read-along tasks 
 - [ ] **T-420** Unit tests for per-segment language tags and voice selection with a fake backend
 - [ ] **T-430** Cypress e2e: a `LANGUAGE` journey in both instruction languages, with `VISUAL` access skipping listening, selectors kept in lockstep (ADR-022); other courses unchanged
 
+## Course validation
+
+- [ ] **T-300** Add the rule to the PRD-022 validator (CTX-006) instead of writing a separate check: `skill` and `native`: every module of a `LANGUAGE` course has a known `skill`
+
 ## Docs
 
 - [ ] **T-510** Add a `LANGUAGE` course example and the `native`, `skill` and language-tag rules to the template and the course-creator guide

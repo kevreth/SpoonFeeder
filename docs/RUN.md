@@ -338,10 +338,21 @@ simulation) — both were blocked on this epic's types.
 **What changed:** Added `src/ts/main/narration/` (types, settings with course overrides that never touch `access`, segment extraction with `data-say` markers, spoken form per exercise type, narrator state machine, Web Speech backend, the ADR-032 audio-needed rule, `course_type` validation), `useNarration`, `NarrationControl`, and wiring in `IndexPage` and `ReviewSession`. `course_type` is in the schema and template. CTX-004 written. 29 new unit and component tests; `make` passes with no stderr.
 **Blocked:** Platform voice checks (Web, Android, Electron), the highlight API check, audio format and voice licences are unrun; they need devices. Voice packs, word timings, the read-along highlighter and course-level overrides are not built. `make pipeline` needs the host.
 **Next session:** Finish TSK-018 T-040 and T-220, then the platform checks.
+
+---
+
 ## 2026-12-07 | SpoonFeeder | 022-course-validation
 
 **What changed:** Docs only. New epic 022: one validator with a rule registry and per-rule fail or report mode, starting with parse, structure, slide type, required fields, duplicate `txt`, answers in options, assets and course type. Other epics (013 to 017, 020) add their rules to it. Written after PRD-017 and CTX-004 were updated so that spoken forms reach both screen readers and the app narrator.
 **Blocked:** Four open questions in the PRD (baseline file, template schema, load-time use, unreferenced files).
 **Next session:** Resolve the open questions, then implement on `feat/022-course-validation`.
+
+---
+
+## 2026-12-08 | SpoonFeeder | 022-course-validation (implemented)
+
+**What changed:** Validator in `src/ts/main/course/validate/` with eight rules, `yarn validate:courses`, the all-courses test now validating, a template-schema agreement test (`numans` added to the schema), CTX-006, and a fix for a missing `history` embed. Branch `feat/022-course-validation` is stacked on `feat/018-narration-read-aloud`.
+**Blocked:** Remaining findings are in stub courses (no name, placeholder slides), `bash` (info slides without text), `algebra1` and duplicate texts in `algebra1`, `aws`, `aws-review`, `bash`, `word.problems`; they need content decisions. JSON report not written.
+**Next session:** Decide on the content fixes.
 
 ---

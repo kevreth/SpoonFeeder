@@ -45,6 +45,10 @@ Depends on `TSK-014` and `TSK-018` (settings, narrator, voice packs, inline mark
 - [ ] **T-430** Component tests with a fake narrator for the large-region interface and keyboard operation
 - [ ] **T-440** Cypress e2e: a lesson of each course type completes with the display covered in both modes; selectors kept in lockstep (ADR-022)
 
+## Course validation
+
+- [ ] **T-300** Add the rule to the PRD-022 validator (CTX-006) instead of writing a separate check: `spoken-forms` and `region-descriptions`
+
 ## Docs
 
 - [ ] **T-510** Document the audio-only forms, the required spoken forms and the region descriptions in the course-creator guide, with wording that does not overstate accessibility

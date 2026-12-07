@@ -37,6 +37,10 @@ Depends on the course type, settings, narrator, voice-pack and read-along tasks 
 - [ ] **T-420** Component tests for large text, word tap, and the read-along mark at word and syllable level against a fake backend
 - [ ] **T-430** Cypress e2e with a fake speech backend: a `READING` journey completes, word tap speaks, the `test` course journey is unchanged, selectors kept in lockstep (ADR-022)
 
+## Course validation
+
+- [ ] **T-300** Add the rule to the PRD-022 validator (CTX-006) instead of writing a separate check: `reading-types`: a `READING` course uses only `info`, `mc`, `bool` and `gap`
+
 ## Docs
 
 - [ ] **T-510** Add a `READING` course example and the display and syllable rules to the course template and the course-creator guide
