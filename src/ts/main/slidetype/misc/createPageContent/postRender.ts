@@ -1,4 +1,5 @@
 import hljs from 'highlight.js';
+import { applySpokenForms } from '../../../narration/applySpokenForms';
 import { browserAdaptor } from 'mathjax-full/js/adaptors/browserAdaptor';
 import { CHTML } from 'mathjax-full/js/output/chtml';
 import { mathjax } from 'mathjax-full/js/mathjax';
@@ -11,6 +12,8 @@ export function postRender(doc: Document) {
     return;
   }
   try {
+    // Before MathJax runs, while the formula source is still readable.
+    applySpokenForms(doc);
     hljs.highlightAll();
     const html = mathjax.document(doc, {
       InputJax: new TeX({

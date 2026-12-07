@@ -2,7 +2,7 @@
 title: "TSK-017: Narration Mode 3 — Audio-Only Instruction for Blind Learners"
 prd: "PRD-017-narration-audio-only.md"
 created: "2026-12-07"
-status: "TODO"
+status: "In Progress"
 ---
 
 Depends on `TSK-014` and `TSK-018` (settings, narrator, voice packs, inline markers). Implement those first.
@@ -18,7 +18,7 @@ Depends on `TSK-014` and `TSK-018` (settings, narrator, voice packs, inline mark
 
 - [ ] **T-010** Add the screen-reader / app-narrator mode learner setting, with the narrator off in screen-reader mode and the two never speaking at once
 - [ ] **T-020** Audit slide, exercise and control markup for semantic text, roles and focus order (shared with TSK-014 T-050) and fix the gaps
-- [ ] **T-025** At render time, expose each `data-say` span to assistive technology with `role` and `aria-label` set to its spoken form, so a screen reader and the app narrator speak the same words; check it in the course check (T-210)
+- [ ] **T-025** (render step done in `applySpokenForms`, called from `postRender`; the course-check part and components that skip `postRender` remain) At render time, expose each `data-say` span to assistive technology with `role` and `aria-label` set to its spoken form, so a screen reader and the app narrator speak the same words; check it in the course check (T-210)
 - [ ] **T-030** Build the large-region interface for app-narrator mode: large areas, keys, and a spoken position and help control
 
 ## Audio-only forms

@@ -8,3 +8,4 @@ export { audioNeeded } from './audioNeeded';
 export { parseCourseType } from './courseType';
 export { findSentenceRange, markSentence, HIGHLIGHT_NAME } from './highlight';
 export { parseCourseOverrides, courseOverrides } from './overrides';
+export { applySpokenForms } from './applySpokenForms';
