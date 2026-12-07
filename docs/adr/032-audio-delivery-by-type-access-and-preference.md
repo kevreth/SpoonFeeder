@@ -18,7 +18,7 @@ Forces:
 
 ## Amendment
 
-2026-12-07: added the `READING` course type (children learning to read) and the read-along timing data in the manifest.
+2026-12-07: added the `READING` course type (children learning to read) and the read-along timing data in the manifest. Later the same day: packs are hosted as static files next to the web app; the clip format is chosen by testing in the order Web, Android, Linux Electron; voices come from Kokoro and Piper with each licence checked; word times come from engine output where available and forced alignment otherwise.
 
 ## Alternatives Considered
 

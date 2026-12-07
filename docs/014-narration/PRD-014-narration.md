@@ -29,7 +29,7 @@ Modes 1, 2 and 6 cannot be produced by adding narration to the adult courses. Th
 - A **narrator**: a framework-agnostic service in `src/ts/main/narration/` that turns a slide into speakable segments, speaks them, and cancels on slide change, behind an interface with a replaceable speech backend.
 - **Voice packs**: generated audio delivered separately from course files, one pack per course per voice, chosen by the rule in ADR-032.
 - An **on-device speech backend** using the platform text-to-speech (the Web Speech API in the browser and Electron, the system engine under Capacitor), with feature detection and a silent fallback.
-- A user preference for narration, persisted locally, with the narrator off by default.
+- **Learner settings** with course overrides (see Design), persisted locally, with narration off by default.
 - Coordination rules between narration and the other presentation layers (the info stage of PRD-013, screen readers).
 - The four mode epics, each as a stub PRD to be developed in turn.
 
@@ -65,16 +65,29 @@ The narrator is written against an interface so a second backend can be added la
 
 The type is validated at load time; an unknown value fails with an error naming the course.
 
+### Settings
+
+Settings are two layers: **learner settings** (`access`, audio on, read-along level, voice, speed), set in one settings panel and stored locally on the device, and **course overrides**, declared by the course. Precedence: `access` is the learner's alone and no course can override it, so a course cannot send audio to a deaf learner or show text to a blind one. A course may override every other setting (for example, `READING` sets read-along to word level), and the learner can change those inside the course. Learners control the voice and the speed; pitch and volume are left to the device.
+
+### Spoken text
+
+- **Starting a slide.** With audio on, narration starts by itself when an info slide appears and stops when the learner continues. It never advances the slide and never delays or disables Continue.
+- **Exercises.** The question stem is read automatically, followed by the options for types that have them.
+- **After an answer.** A wrong answer reads the explanation (`exp`) automatically, and the learner can stop it. A correct answer is silent for learners who can see the screen. `AUDIO` learners also hear the verdict and a spoken prompt, since they cannot see that feedback appeared.
+- **Code, math and tables.** Without an override they are announced as "code" or "formula" and skipped. Authors mark a spoken form with **inline markers** inside the text, so the rest of the text keeps word-level read-along. Code, math and tables are exempt from read-along highlighting.
+- **The stage.** Narration and read-along are independent of the info stage of PRD-013: speech starts when the slide appears and does not wait for the scene.
+
 ### Read-along
 
 **Read-along** is the user-facing name for marking the text being spoken while the audio plays. The technical description, used in code and docs, is **synchronized highlighting**.
 
 - **Levels** (a learner preference, default off except in `READING` courses where it defaults to word): `OFF`, `SENTENCE`, `WORD`, `SYLLABLE`.
 - **Who uses it:** adults at `STANDARD` with audio on, including adults with limited literacy (PRD-018); `LANGUAGE` learners (PRD-016); children in `READING` courses (PRD-020). It does not apply to `CHILD` courses, which show no text, to `AUDIO` learners, who see none, or to `VISUAL` learners, who have no audio.
-- **Timings:** word times are produced at build time, from the voice engine where it reports them or by forced alignment of the finished clip against its text, and stored as text in the voice pack manifest (ADR-032): start, end and character range per word. `SYLLABLE` additionally needs phoneme times and a syllable split per language, is approximate for English, and is scoped to `LANGUAGE` and `READING` courses.
+- **Timings:** word times are produced at build time (see below) and stored as text in the voice pack manifest (ADR-032): start, end and character range per word. `SYLLABLE` additionally needs phoneme times and a syllable split per language, is approximate for English, and is scoped to `LANGUAGE` and `READING` courses.
 - **On-device speech** gives only `SENTENCE` level, because word boundary events are unreliable across engines and voices.
-- **Rendering:** the highlighter marks character ranges in the rendered card without restructuring it, so code, math and tables are not broken. The CSS Custom Highlight API is the candidate; support in the Android WebView and Electron is unchecked.
-- **Text must match speech:** a `say` override that changes the wording breaks the character mapping; the highlight then falls back to the sentence unless the author marks the correspondence.
+- **Rendering:** the highlighter prefers the CSS Custom Highlight API, which marks ranges without changing the markup. Support in the target WebViews is checked first. Where it is missing, each word of the prose is wrapped in its own element. Code, math and tables are exempt either way.
+- **Text must match speech:** inline markers (not a whole-slide replacement) carry the spoken form of a span, so words outside the markers keep word-level highlighting; the marked span is highlighted as a unit.
+- **Word times:** from the voice engine where it reports them, and by forced alignment of the finished clip otherwise.
 - **Accessibility:** the mark must not rely on colour alone and must respect reduced motion.
 
 ### Access
@@ -88,9 +101,9 @@ The type is validated at load time; an unknown value fails with an error naming 
 | `VISUAL` | Sight only; nothing depends on sound | PRD-019 |
 | `TACTILE` | Touch, through a refreshable braille display driven by a screen reader | conformance target, no mode of its own |
 
-`TACTILE` is delivered by semantic text, correct ARIA and complete keyboard operation, which any screen reader and braille display then use. It cannot be tested without a deafblind user or a braille display, so it is stated as a requirement and is not claimed to work until it has been tried.
+`TACTILE` is for braille-reading learners. It is delivered by semantic text, correct ARIA and complete keyboard operation, which any screen reader and braille display then use. It cannot be tested here without a braille display, so it is a conformance target and is not claimed to work until it has been tried with one.
 
-For language courses the four skills interact with `access`: for `VISUAL` the listening and speaking modules are skipped and reading and writing stay; for `AUDIO` listening and speaking stay and reading and writing are converted to audio-only forms.
+For language courses each module carries a required `skill` field (`listening | speaking | reading | writing`), checked at load time, and the four skills interact with `access`: for `VISUAL` the listening and speaking modules are skipped and reading and writing stay; for `AUDIO` listening and speaking stay and reading and writing are converted to audio-only forms. Modules skipped for a learner are excluded from lesson, unit and mastery totals, so 100% stays reachable.
 
 ### The narrator
 
@@ -101,9 +114,13 @@ A slide becomes a list of **segments**: a piece of text, a language tag, and a r
 - The info stage is `aria-hidden` and is unaffected; narration reads the text card, which is already a complete statement of the content.
 - Narration is not a screen reader. It must not announce through live regions in a way that doubles with a screen reader; mode 3 defines that boundary.
 
+### Known gaps
+
+Two groups are not served and no mode is planned: deafblind children who do not read braille, and pre-literate deaf children, whose `CHILD` courses depend on spoken words. A course for them would be a different course, built with specialists in deaf and deafblind education. The docs say so plainly and the app does not claim otherwise.
+
 ### Audio delivery
 
-See ADR-032. In short: audio is never in the course files; `CHILD` and `LANGUAGE` builds ship the default voice pack as separate files; `ADULT` builds ship none and download a pack when a learner is `AUDIO` or turns audio on; `VISUAL` and `TACTILE` learners never get audio. Packs are build outputs, not committed. Extra voices are optional downloads, at no cost where an open-source voice with a suitable licence is used.
+See ADR-032. In short: audio is never in the course files; `CHILD` and `LANGUAGE` builds ship the default voice pack as separate files; `ADULT` builds ship none and download a pack when a learner is `AUDIO` or turns audio on; `VISUAL` and `TACTILE` learners never get audio. Packs are build outputs, not committed, and are hosted as static files next to the web app, fetched on demand and cached for offline use. Voices are shortlisted from Kokoro and Piper and each voice's licence is checked before use. The clip format is chosen by testing in the order Web, Android, Linux Electron, defaulting to the smallest format that plays on Web and Android. Extra voices are optional downloads, at no cost where an open-source voice with a suitable licence is used.
 
 ## Success Criteria
 
@@ -120,16 +137,26 @@ See ADR-032. In short: audio is never in the course files; `CHILD` and `LANGUAGE
 - Unit tests for the audio-needed rule over every course type, access value and preference value, and for the pack manifest and clip lookup.
 - A manual check of the speech backend in Chrome, the Electron build, and the Android WebView.
 
+## Resolved questions
+
+1. **Field name:** `course_type`.
+2. **Settings:** learner settings plus course overrides; `access` is the learner's alone.
+3. **Inline markers** carry spoken forms inside the text.
+4. **Platform check order:** Web, Android, Linux Electron. Whether each exposes speech voices is still to be checked (TSK-014 T-005, T-006, T-009).
+5. **Highlighter fallback:** wrap prose words; code, math and tables exempt.
+6. **Word times:** engine timings where available, forced alignment otherwise.
+7. **`TACTILE`:** braille-reading learners only; a target, not a claim.
+
 ## Open questions
 
-1. Does the Android WebView at the project's minimum SDK expose the Web Speech API, or is a Capacitor text-to-speech plugin needed? (TSK-014 T-005)
+1. Does the Android WebView at the project's minimum SDK expose the Web Speech API, or is a Capacitor text-to-speech plugin needed? (T-005)
 2. Does the Electron build on Linux find any voices without extra system packages? (T-006)
-3. The field name `course_type` against alternatives, and whether the type belongs in the course schema or the template only.
-4. Where the `access` preference is set and whether it can be overridden per session.
-5. How a `TACTILE` learner is involved in testing before any claim is made.
-6. Whether the Custom Highlight API works in the Android WebView and Electron versions targeted, or a fallback is needed.
-7. Which voice engine reports word times, or whether forced alignment is used for all voices.
+3. Does the CSS Custom Highlight API work in the Android WebView and Electron versions targeted? (T-166)
+4. Which audio format plays on Web and Android? (T-490)
+5. Which Kokoro and Piper voices have licences that allow redistribution in the app? (T-007)
+6. How is a braille-display user found to test `TACTILE`?
 
 ## References
 
 - PRD-013 (info stage): the code-only rule and the text-card-is-complete rule.
+- ADR-032 (audio delivery).

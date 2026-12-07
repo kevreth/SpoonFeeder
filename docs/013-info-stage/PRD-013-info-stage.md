@@ -117,6 +117,8 @@ A stage is text: the engine and every stage module are source files that diff an
 
 ### Accessibility and content rule
 
+Narration and read-along (PRD-014) are independent of the stage: speech starts when the slide appears and never waits for the scene.
+
 The canvas is `aria-hidden`. The slide's text card remains the complete statement of the content. A stage may add labels, but a learner who never looks at it must lose no information. This rule is checked in review of each stage module; it is not machine-enforced.
 
 ### Responsive layout
@@ -128,7 +130,7 @@ A stage has no fixed frame. A single virtual size scaled to the container turns 
 - **Resize and rotation are a re-layout only.** Scalars, timers and the current state are kept; nothing restarts or replays its enter choreography.
 - **A module declares the aspect ratios it supports** (`aspect`). Outside that range the engine does not mount the stage and the slide shows only its text card, which is always a complete statement of the content. A stage that has only a landscape layout can ship on that basis and be extended later.
 - **Page layout depends on orientation.** In portrait the stage sits above the info card, with its height capped so the Continue button stays on screen without scrolling. On a landscape screen of short height the stage and card sit side by side. Mounting the stage causes no layout shift.
-- **Values to settle in implementation:** the minimum text size, the portrait height cap, and the breakpoint for the side-by-side layout, each chosen by checking real devices.
+- **Values to settle in implementation:** the minimum text size, the portrait height cap, and the breakpoint for the side-by-side layout. They start at 12 px, about 40% of the viewport height, and below about 500 px tall in landscape, and are tuned on a real device.
 
 ### Course content delivery
 
@@ -166,6 +168,7 @@ Surfaces that need coverage, with no specific cases:
 
 - Prototypes, built as standalone pages from the course's own slide text (private to the author; the source is in each page's HTML): Big History timeline https://claude.ai/artifact/2TRRX1D17Rqaub2YPnbYCF and cosmological era https://claude.ai/artifact/9gs7WTb2wwVhgfLgeKR87W; Docker https://claude.ai/artifact/DstgDPSMFarHvv7rYJJHTG; Bash https://claude.ai/artifact/BRi1X8UEaR1vkNYvMm9Ew4; JavaScript https://claude.ai/artifact/WDdXiBp2RB5jP2kKP2CWkA.
 - ADR-031 (stage engine in the app, stage module per course).
+- CTX-005 (stage suitability by course): a first-pass rating of every course against the four tests.
 - ADR-019 (Pinia slide-store bridge), ADR-022 (e2e selector lockstep), PRD-012 (display-only `SlideInterface` field precedent), CTX-002 (pedagogical approach), including its Animation section: the substantial-versus-superficial thesis and the four tests (removal, meaning, continuity, content dependence) used to review a stage.
 
 ## Resolved questions

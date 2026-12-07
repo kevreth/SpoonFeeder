@@ -39,5 +39,5 @@ Unit tests for the LANGUAGE slide formats and per-segment language selection aga
 ## Open questions
 
 1. Which source and target languages does the first course cover? On-device voices differ greatly by language.
-2. How are the four skills (listening, speaking, reading, writing) divided into modules so that `access` can skip or convert them?
+2. Resolved: each module has a required `skill` field (`listening | speaking | reading | writing`), checked at load time. LANGUAGE courses are new, so nothing is retrofitted.
 3. How are exercises evaluated when the answer is a spoken or written word in another script?

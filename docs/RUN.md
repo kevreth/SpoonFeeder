@@ -308,3 +308,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Resolve the narration epic's PRD-018 questions, or begin TSK-013 implementation when asked.
 
 ---
+
+## 2026-12-07 | SpoonFeeder | 013-info-stage, 014-narration (quiz decisions recorded)
+
+**What changed:** Docs only. Recorded the owner's answers to a 28-issue quiz. Narration: audio starts by itself on info slides when on, questions are read with options, a wrong answer reads its explanation (stoppable), code and math are announced and spoken forms use inline markers, learners control voice and speed, settings are learner-level with course overrides and `access` never overridable, field `course_type`, language modules get a required `skill`, skipped modules leave progress totals, packs are static files beside the web app, formats and voices are chosen by testing and licence check in the order Web, Android, Linux Electron, word times from the engine or alignment, prose words wrapped where the highlight API is missing, and audio-only mode ships only when every exercise type has an audio form. Known gaps recorded: non-braille deafblind children and pre-literate deaf children. Stage: ADR-031 confirmed, T-007 checked, responsive values start from defaults, narration is independent of the stage. CTX-002's Mayer sentence is verified and the flag removed. Added CTX-005, a stage suitability rating of every course (about one in five suit a stage; `nclex-rn` and `vue` do not).
+**Blocked:** Pending separate non-doc commits: adding `tsconfig.typecheck.tsbuildinfo` to `.gitignore` and copying the prototype sources into the repository, both outside the doc-only merge authorization. The owner has not yet reviewed the Docker, Bash and JavaScript prototypes. Platform voice, highlight API, audio format and voice licence checks are unrun.
+**Next session:** Write TSK-018 for read-aloud and begin its implementation when asked.
+
+---

@@ -37,7 +37,7 @@ Unit tests for skipping modules by skill and for the scoring rules; a check that
 
 ## Open questions
 
-1. How are language modules tagged by skill, and who tags the existing ones?
-2. How are lesson and unit completion and mastery computed when modules are skipped?
+1. Resolved: language modules carry a required `skill` field (PRD-016); nothing existing needs tagging.
+2. Resolved: modules skipped for a learner are excluded from lesson, unit and mastery totals, so 100% stays reachable.
 3. Should reading-level support for sign-language-first learners be in scope, and how would it be authored?
 4. Can a deaf learner be involved in testing before release?

@@ -40,5 +40,5 @@ Unit tests for the READING slide formats and read-along timing against a fake ba
 
 1. Which reading approach does the first course follow (phonics, sight words, or both), and for which language?
 2. Which exercise types are usable as they are, and which need a reading-specific form?
-3. How is a deaf or hard-of-hearing child served, given `VISUAL` access never receives audio? A reading course without sound is a different course.
+3. A deaf child who reads can take the text with audio off, and read-along then does not apply; deafblind children who do not read braille are a known gap (PRD-014).
 4. Is syllable level reliable enough in the first language to enable?

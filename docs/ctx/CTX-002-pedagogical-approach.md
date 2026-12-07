@@ -105,7 +105,7 @@ SpoonFeeder may animate, but only in service of the two axes. The thesis: **subs
 
 - **Axis 1: nothing is withheld.** The text card is always a complete statement of the content. The animation shows what the text says; it never carries a fact the text lacks, and the learner is never asked to infer a fact from motion.
 - **No added effort.** An info slide is one learner action. Nothing auto-advances, and content is not revealed in clicks within a slide, because over long sessions every extra interaction is labour.
-- **Cost of decoration.** Material that does not serve the learning goal is not neutral; multimedia-learning research (Mayer's coherence principle, cited here from memory and to be checked against the source) reports that it adds load and can hurt. This is why a weak stage is worse than none, and why a stage is optional.
+- **Cost of decoration.** Material that does not serve the learning goal is not neutral; multimedia-learning research (Mayer's coherence principle) reports that people learn better when extraneous material is left out, because it competes for working-memory resources, and that the effect may be strongest for learners with low prior knowledge. This is why a weak stage is worse than none, and why a stage is optional.
 - **Subjects that are not pictures.** Definitions, comparisons and "which API when" have no spatial or temporal structure, and animating them is the superficial case. Roughly a quarter to a third of courses are expected to suit a stage.
 - **Retrieval is separate.** A stage is an explanation surface. Using it as an answer surface would touch Axis 2 and is deferred (ADR-031).
 
@@ -121,7 +121,7 @@ This is not the source of truth for exercise-type mechanics, YAML field syntax, 
 - Bjork, R. A. Desirable difficulties (concept across multiple works).
 - Bruner, J. S. Concept attainment via positive and negative instances (concept across multiple works).
 - Carey, B. (2010). Forget What You Know About Good Study Habits. *The New York Times*.
-- Mayer, R. E. Multimedia learning, including the coherence principle (concept across multiple works; to be verified against the source).
+- Mayer, R. E. The coherence principle. In *Multimedia Learning* (Cambridge University Press); Harp, S. F., & Mayer, R. E. (1998) on seductive details; Moreno, R., & Mayer, R. E. (2000) on irrelevant sounds. Reported effect sizes vary between editions, so none is quoted here.
 - Kang, S. H. K., McDermott, K. B., & Roediger, H. L. (2007). Test format and corrective feedback modify the effect of testing on long-term retention. *European Journal of Cognitive Psychology*.
 - Kirschner, P. A., Sweller, J., & Clark, R. E. (2006). Why Minimal Guidance During Instruction Does Not Work. *Educational Psychologist*.
 - Kornell, N., Hays, M. J., & Bjork, R. A. (2009). Unsuccessful retrieval attempts enhance subsequent learning. *Journal of Experimental Psychology: Learning, Memory, and Cognition*.

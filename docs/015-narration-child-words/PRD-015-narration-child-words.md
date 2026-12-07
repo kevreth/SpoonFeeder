@@ -24,6 +24,7 @@ Children who cannot read yet cannot use a text-based course. They need to learn 
 - Speech recognition.
 - Parental controls, accounts, or progress reports.
 - Adapting any existing adult course.
+- Pre-literate deaf children. A `CHILD` course relies on spoken words, so it does not serve them (a known gap, PRD-014); a course for them would be a different course built with specialists.
 
 ## Design
 

@@ -40,7 +40,7 @@ Unit tests for the audio-only interaction mapping and the spoken-position logic;
 ## Open questions
 
 1. For language courses, listening and speaking stay and reading and writing are converted to audio-only forms; what does a converted writing exercise look like without a keyboard and screen?
-2. Which exercise types can have a sensible audio-only form, and which are excluded?
+2. Resolved in principle: the mode ships only when every exercise type a course uses has an audio-only form. Designing forms for gap fill, sort, imap and label is therefore part of this epic, and it delays the mode.
 3. Should this mode build on the browser's screen reader support, or replace it while active?
 4. How are math and code presented aloud, and who authors the spoken forms?
 5. Can a blind learner be involved in testing before release?

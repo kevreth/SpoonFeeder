@@ -27,20 +27,31 @@ Adult students in long study sessions often prefer to listen instead of read, or
 
 ## Design
 
-To be written. Starting points: segments taken from the rendered card, skipping code blocks and reading math through the `say` override or a short fallback phrase; narration starts when a slide appears if enabled, and cancels when it changes; exercise slides read the question and options on request.
+The behaviour is defined in PRD-014 (Spoken text, Settings and Read-along). In this mode:
+
+- **Info slides:** with audio on, narration starts by itself when the slide appears and stops when the learner continues.
+- **Exercises:** the stem is read, then the options for types that have them.
+- **After an answer:** a wrong answer reads `exp` automatically, and the learner can stop it; a correct answer is silent. `AUDIO` learners also hear the verdict and a prompt.
+- **Code, math and tables:** announced as "code" or "formula" and skipped, unless an inline marker supplies a spoken form.
+- **Settings:** the learner controls the voice and the speed, and `access` is never overridden by the course.
+- **Voice:** the generated voice pack (ADR-032), with on-device speech as the fallback.
+- **Read-along:** word level where timings exist, sentence level otherwise; code, math and tables exempt.
+- **Stage:** independent of the info stage; speech never waits for the scene.
 
 ## Success Criteria
 
-To be written once the design is agreed. At minimum: with narration on, each info slide is read once when it appears, stops when the learner continues, and no course file needs to change.
+With narration on, each info slide is read once when it appears and stops when the learner continues; exercise stems and options are read; a wrong answer reads its explanation and the learner can stop it; no course file needs to change.
 
 ## Testing
 
 Unit tests for segment extraction from real slide text (including math, code, lists and AsciiDoc markup) and for the narrator against a fake backend; component tests for the control and the highlight; a manual check on the three platforms.
 
-## Open questions
+## Resolved questions
 
-1. Should narration start by itself on each info slide when enabled, or only on pressing play?
-2. How are questions read: the stem only, the stem and options, or the stem and options on request?
-3. How are code blocks and math handled when no `say` is given: skipped, announced as 'code' or 'formula', or spelled out?
-4. Which voice, rate and language settings does the learner control?
-5. Does a feedback explanation after an answer get read?
+1. Narration starts by itself on each info slide when audio is on.
+2. Questions are read with their options automatically.
+3. Code and math are announced as "code" or "formula" without an override, with inline markers for spoken forms.
+4. The learner controls voice and speed.
+5. A wrong answer reads the explanation automatically, stoppable; a correct answer is silent.
+
+The task list for this epic is still to be written.

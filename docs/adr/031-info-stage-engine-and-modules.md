@@ -5,6 +5,10 @@ date: "2026-12-07"
 relates_to: "PRD-013-info-stage.md"
 ---
 
+## Confirmation
+
+Confirmed by the owner on 2026-12-07. Since it was written, the PRD adds TypeScript stage modules, the code-only rule and a responsive contract (the module receives the real canvas size instead of a fixed frame); the decision here stands unchanged.
+
 ## Context
 
 PRD-013 adds an animated scene that persists behind consecutive info slides. Prototypes for the `history`, `docker`, `bash` and `javascript` courses showed that the engine (eased scalars, timers, reduced motion, idle detection, drawing helpers) is identical across subjects, while the scene (what is drawn and which states exist) is entirely subject-specific. Three questions had real alternatives: where the code lives, how a slide refers to it, and how it is drawn.

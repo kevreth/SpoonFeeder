@@ -14,7 +14,7 @@ status: "TODO"
 - [ ] **T-005** Confirm how the `quasar.config.cjs` course plugin bundles a course folder and how a per-course module can be imported by `COURSE`, including the Capacitor and Electron builds and offline use; record the finding in `DEC-013.jsonl`
 - [ ] **T-006** Copy the prototype source (the engine, the shared helpers and the two Big History stage modules) from the pages listed in the PRD's References into the working tree as a reference; the scratch copies may be cleared
 - [x] **T-008** WebGL investigation: findings and recommendation written into the PRD (stay on canvas 2D; revisit only when a stage needs lighting or very large point counts)
-- [ ] **T-007** Confirm ADR-031's decision with the owner, then mark it Accepted
+- [x] **T-007** Confirm ADR-031's decision with the owner (confirmed 2026-12-07; recorded in `DEC-013.jsonl`)
 
 ## Model and schema
 
@@ -45,7 +45,7 @@ status: "TODO"
 - [ ] **T-250** Confirm the Continue button is never disabled, delayed or moved by the stage, and that `handleAnswer` and `handleContinue` are untouched
 - [ ] **T-260** Confirm `ReviewSession.vue` and review prompts never render a stage
 - [ ] **T-270** Layout: portrait puts the stage above the info card with a height cap that keeps Continue on screen without scrolling; short landscape screens put the stage and card side by side; no layout shift on mount
-- [ ] **T-275** Settle the minimum text size, the portrait height cap and the side-by-side breakpoint on real devices or the emulator, and record them in `DEC-013.jsonl`
+- [ ] **T-275** Start from 12 px minimum text, a portrait height cap near 40% of the viewport height and side-by-side below about 500 px tall in landscape; tune them on real devices or the emulator and record the final values in `DEC-013.jsonl`
 
 ## Course delivery
 
@@ -78,6 +78,8 @@ status: "TODO"
 - [ ] **T-910** `make` passes (lint, type-check, unit tests, coverage), with no stderr output
 - [ ] **T-920** `make test` passes (full suite including Cypress e2e)
 - [ ] **T-930** Replay diff shows no deviations: `npx start-server-and-test 'quasar dev --port 9000' http://127.0.0.1:9000 'yarn test:diff'`
+- [x] **T-934** First-pass stage suitability review of every course, in `docs/ctx/CTX-005-stage-suitability.md`
+- [ ] **T-935** The owner reviews the Docker, Bash and JavaScript prototypes and says which meet the bar before any stage beyond `history` is built
 - [ ] **T-940** Smoke test by hand: `COURSE=history quasar dev`, step through both stage lessons on a laptop and on a real phone in portrait and landscape, rotating mid-slide, with and without reduced motion, and reload mid-run to confirm the restored path
 - [ ] **T-945** Build the Android APK and confirm a stage renders, animates, and re-lays out on rotation in the emulator and, where available, on a phone
 - [ ] **T-950** Confirm the session is on the host, then run `make pipeline` from `/workspace` and resolve every SpoonFeeder issue in `audit.json`
