@@ -7,13 +7,13 @@ status: "TODO"
 
 ## Setup
 
-- [ ] **T-001** Resolve the PRD's remaining open questions with the owner (YAML shape, behaviour across a non-stage slide, first-view animation); module language is resolved as TypeScript and update the PRD; record each answer in `DEC-013.jsonl`
+- [x] **T-001** Resolve the PRD's open questions with the owner: TypeScript, a `<stage>/<state>` string, resume across non-stage slides, animate in on first view and draw complete on reload (recorded in `DEC-013.jsonl` and the PRD's Resolved questions)
 - [ ] **T-002** Pull the latest `main` and create branch `feat/013-info-stage`
 - [ ] **T-003** Re-read ADR-019 (Pinia slide-store bridge), ADR-022 (e2e selector lockstep), ADR-015 (differential replay), PRD-012 (the display-only `SlideInterface` field precedent) and `InfoExercise.vue` (script re-creation, `postRender`, the `answer` emit on mount)
 - [ ] **T-004** Record a baseline snapshot with `yarn test:e2e:snapshot` and confirm `yarn test:diff` shows no deviations before any code changes
 - [ ] **T-005** Confirm how the `quasar.config.cjs` course plugin bundles a course folder and how a per-course module can be imported by `COURSE`, including the Capacitor and Electron builds and offline use; record the finding in `DEC-013.jsonl`
 - [ ] **T-006** Copy the prototype source (the engine, the shared helpers and the two Big History stage modules) from the pages listed in the PRD's References into the working tree as a reference; the scratch copies may be cleared
-- [ ] **T-008** WebGL investigation (PRD open question 5): raw WebGL without a library, unit-testing approach, Capacitor and Electron performance, context loss, and a concrete subject that needs it; write the findings as an ADR or CTX document and a recommendation
+- [x] **T-008** WebGL investigation: findings and recommendation written into the PRD (stay on canvas 2D; revisit only when a stage needs lighting or very large point counts)
 - [ ] **T-007** Confirm ADR-031's decision with the owner, then mark it Accepted
 
 ## Model and schema
@@ -38,8 +38,8 @@ status: "TODO"
 
 - [ ] **T-210** Write `StagePlayer.vue`: the canvas, device-pixel-ratio sizing, scaling the module's `vw` by `vh` to the container, redraw on resize, `aria-hidden`, and a `data-cy="stage"` selector
 - [ ] **T-220** Render `StagePlayer` in `IndexPage.vue` above the exercise component and outside its `:key`, keeping it mounted across consecutive slides with the same stage id and unmounting it otherwise
-- [ ] **T-230** Keep scalar values across same-stage slides so the next state is reached by animation; apply the resolution of open question 3 (resume or restart after a non-stage slide)
-- [ ] **T-240** Apply the resolution of open question 4 (first-view intro) and draw the target state immediately on the `restored` path, with no tween and no enter choreography
+- [ ] **T-230** Keep scalar values across same-stage slides so the next state is reached by animation; after a non-stage slide the stage resumes from its kept scalar values for the rest of the lesson
+- [ ] **T-240** Animate the opening state in on first view, and draw the target state immediately on the `restored` path, with no tween and no enter choreography
 - [ ] **T-250** Confirm the Continue button is never disabled, delayed or moved by the stage, and that `handleAnswer` and `handleContinue` are untouched
 - [ ] **T-260** Confirm `ReviewSession.vue` and review prompts never render a stage
 - [ ] **T-270** Layout: the stage above the info card at every width, with no layout shift on mount

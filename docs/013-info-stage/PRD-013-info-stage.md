@@ -90,7 +90,7 @@ units:
 
 ### Where the stage sits and how long it lives
 
-`StagePlayer.vue` is rendered by `IndexPage.vue` outside the `:key="currentSlide.txt"` exercise component, directly above it. It stays mounted while consecutive slides name the same stage id, and the engine's scalar values carry over, so the next slide's state is reached by animation from where the previous one left the scene. It unmounts when a slide has no `stage` or names a different stage id, and nothing is kept.
+`StagePlayer.vue` is rendered by `IndexPage.vue` outside the `:key="currentSlide.txt"` exercise component, directly above it. It stays mounted while consecutive slides name the same stage id, and the engine's scalar values carry over, so the next slide's state is reached by animation from where the previous one left the scene. It unmounts when a slide has no `stage` or names a different stage id, but the last scalar values for that stage id are kept for the rest of the lesson, so when a later slide names it again (after a question, for example) the scene resumes from where it was left. The first time a stage is shown, its opening state animates in from the resting values.
 
 On reload into an unanswered slide (the `restored` path), the stage draws the slide's state immediately, with no tween and no enter choreography, so the learner is not made to watch an introduction they have already seen.
 
@@ -104,7 +104,7 @@ Few subjects benefit from 3D. The likely candidates are the cosmological and sol
 
 - The camera for a 3D scene is more scalars (yaw, pitch, distance), eased by the same engine, so no new animation concept is needed.
 - The first step is a projection helper (perspective and rotation) in the drawing helpers, drawing wireframes, points, orbits and simple solids on the existing canvas 2D context.
-- WebGL is under investigation (open question 5). It would give lit surfaces and large point counts, but it needs a different fake context for testing, costs more on mobile, and any library for it conflicts with the code-only rule above. Raw WebGL with shaders as text source does not.
+- WebGL is under investigation (see WebGL investigation). It would give lit surfaces and large point counts, but it needs a different fake context for testing, costs more on mobile, and any library for it conflicts with the code-only rule above. Raw WebGL with shaders as text source does not.
 
 ### Code only, no binary assets
 
@@ -153,12 +153,26 @@ Surfaces that need coverage, with no specific cases:
 - ADR-031 (stage engine in the app, stage module per course).
 - ADR-019 (Pinia slide-store bridge), ADR-022 (e2e selector lockstep), PRD-012 (display-only `SlideInterface` field precedent), CTX-002 (pedagogical approach).
 
-## Open questions
+## Resolved questions
 
-These are resolved with the owner in TSK-013 T-001 before implementation, and each answer goes in `DEC-013.jsonl`.
+Resolved with the owner on 2026-12-07; each answer is in `DEC-013.jsonl`.
 
-1. **Module language.** ~~TypeScript or plain JavaScript~~ **Resolved: TypeScript.** The `StageModule` contract is checked by `yarn type-check`. Recorded in `DEC-013.jsonl`.
-2. **YAML shape.** A `<stage>/<state>` string, or an object `{ id, state }`? Recommended: the string, for brevity in long courses.
-3. **Behaviour across a non-stage slide.** When a question interrupts a run of stage slides (as the `history` course alternates info slides and `bool` questions), should the stage resume from its last state when the next stage slide arrives, or restart from its resting state? Recommended: resume, by keeping the last scalar values for that stage id for the rest of the lesson.
-4. **Intro animation on first view.** Should a stage's opening state be animated in from `def` the first time it is shown, or drawn already complete? Recommended: animate in on first view, draw complete on restore.
-5. **WebGL.** Should the engine support a WebGL renderer for 3D stages, or stay on canvas 2D with a projection helper? To investigate before any 3D stage is built: raw WebGL without a library (to keep the code-only rule), how to unit-test it, performance in the Capacitor and Electron builds, context-loss handling, and which actual subject needs it. Until then: canvas 2D.
+1. **Module language: TypeScript.** The `StageModule` contract is checked by `yarn type-check`.
+2. **YAML shape: a `<stage>/<state>` string**, for example `stage: timeline/eras`, split on the first slash.
+3. **Behaviour across a non-stage slide: resume.** The stage keeps its last scalar values, so a question in the middle of a run of stage slides does not reset the scene.
+4. **First view: animate in; draw complete on reload.** The first slide builds the scene from its resting state. The restored path draws the slide's state immediately.
+
+## WebGL investigation
+
+Investigated 2026-12-07 (TSK T-008). Outcome: **stay on canvas 2D; no WebGL decision is made.** WebGL becomes a separate decision if a stage needs something canvas 2D cannot do.
+
+**What WebGL would add.** Lit surfaces, depth-correct solids and very large point counts (a star field of many thousands of points). Wireframes, orbits, points and simple solids are within reach of canvas 2D with a projection helper (T-165).
+
+**Findings:**
+- **Code-only rule.** Raw WebGL with shaders as text source keeps the rule. Any 3D library would break it, as it would be a rendering dependency.
+- **Context loss.** A WebGL context can be lost at any time and every buffer, texture, shader and program must be recreated on restore. The loss handler must call `preventDefault()` or the context cannot be restored, and the render loop must stop while it is lost ([Khronos: handling context lost](https://wikis.khronos.org/webgl/HandlingContextLost), [WEBGL_lose_context](https://developer.mozilla.org/en-US/docs/Web/API/WEBGL_lose_context)). The `WEBGL_lose_context` extension can simulate loss in tests. The stage engine's pure-function-of-scalars design helps here, since a restore is a redraw from the current scalars plus re-creating GPU resources.
+- **Testing.** The suite uses Vitest with jsdom (`vitest.config.ts`). A mock context such as [`vitest-webgl-canvas-mock`](https://npmjs.com/package/vitest-webgl-canvas-mock) tests call flow only, not shaders or pixels. Shader compilation and rendered output need a real browser (Vitest browser mode or Playwright), and `headless-gl` supports WebGL 1 only ([three.js forum thread](https://discourse.threejs.org/t/suggestions-for-unit-testing-with-headless-gl-and-webgl-2/66891)). Adding a mock package would be a dev dependency, not a runtime one, but it still needs approval under the repository's dependency rules.
+- **Android (Capacitor).** The app has `minSdkVersion = 23`. I found no source confirming WebGL 2 on API 23 WebViews, and no Capacitor-specific guidance. An aggregate survey puts WebGL 2 support at about 98.8% of reports but also shows a performance-caveat share ([web3dsurvey](https://web3dsurvey.com/webgl2)). The only reliable answer is to run a test scene in the Android build and on a low-end device. Electron uses Chromium and is not a concern.
+- **Subject need.** Only Big History's cosmological scales are a concrete candidate. Other courses' content has not been reviewed for 3D need beyond the prototyped ones.
+
+**Recommendation.** Build 2D stages first, add the projection helper when the first 3D scene is needed, and do not add WebGL until a scene demonstrably needs lighting or point counts that canvas 2D cannot draw. If that happens, write an ADR covering raw WebGL, the test approach (mock for logic, browser run for rendering), context-loss handling, and a one-off Android check on an API 23 device.
