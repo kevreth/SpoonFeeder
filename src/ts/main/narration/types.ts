@@ -1,0 +1,48 @@
+/** Narration types (PRD-014, PRD-018). Framework-agnostic: no Vue, no globals. */
+
+export type Access = 'STANDARD' | 'AUDIO' | 'VISUAL' | 'TACTILE';
+export const ACCESS_VALUES: readonly Access[] = ['STANDARD', 'AUDIO', 'VISUAL', 'TACTILE'];
+
+export type ReadAlong = 'OFF' | 'SENTENCE' | 'WORD' | 'SYLLABLE';
+export const READ_ALONG_VALUES: readonly ReadAlong[] = ['OFF', 'SENTENCE', 'WORD', 'SYLLABLE'];
+
+export type CourseType = 'ADULT' | 'CHILD' | 'LANGUAGE' | 'READING';
+export const COURSE_TYPES: readonly CourseType[] = ['ADULT', 'CHILD', 'LANGUAGE', 'READING'];
+
+export type SegmentRole = 'text' | 'announce' | 'option' | 'explanation' | 'verdict' | 'prompt';
+
+/** One utterance. `start`/`end` are character offsets into the displayed text, or -1 for none. */
+export interface Segment {
+  text: string;
+  role: SegmentRole;
+  lang?: string;
+  start: number;
+  end: number;
+}
+
+export interface LearnerSettings {
+  audioOn: boolean;
+  readAlong: ReadAlong;
+  voice: string;
+  speed: number;
+  access: Access;
+}
+
+/** Course-level overrides: every setting except `access`. */
+export type CourseOverrides = Partial<Omit<LearnerSettings, 'access'>>;
+
+export const DEFAULT_SETTINGS: LearnerSettings = {
+  audioOn: false,
+  readAlong: 'OFF',
+  voice: '',
+  speed: 1,
+  access: 'STANDARD',
+};
+
+/** A speech engine. `speak` resolves when the utterance ends or is cancelled. */
+export interface SpeechBackend {
+  speak(segment: Segment, opts: { voice: string; speed: number }): Promise<void>;
+  pause(): void;
+  resume(): void;
+  cancel(): void;
+}

@@ -332,3 +332,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Begin implementation when asked, starting with TSK-018 on `feat/018-narration-read-aloud`.
 
 ---
+
+## 2026-12-07 | SpoonFeeder | 018-narration-read-aloud (first slice)
+
+**What changed:** Added `src/ts/main/narration/` (types, settings with course overrides that never touch `access`, segment extraction with `data-say` markers, spoken form per exercise type, narrator state machine, Web Speech backend, the ADR-032 audio-needed rule, `course_type` validation), `useNarration`, `NarrationControl`, and wiring in `IndexPage` and `ReviewSession`. `course_type` is in the schema and template. CTX-004 written. 29 new unit and component tests; `make` passes with no stderr.
+**Blocked:** Platform voice checks (Web, Android, Electron), the highlight API check, audio format and voice licences are unrun; they need devices. Voice packs, word timings, the read-along highlighter and course-level overrides are not built. `make pipeline` needs the host.
+**Next session:** Finish TSK-018 T-040 and T-220, then the platform checks.
+
+---

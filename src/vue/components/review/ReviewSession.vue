@@ -14,6 +14,7 @@
           Quit review
         </button>
       </div>
+      <NarrationControl />
       <div class="review-slide" data-cy="review-slide">
         <component
           :is="exerciseComponent"
@@ -22,6 +23,7 @@
           :slide="currentSlide"
           :multiple="currentSlide.type === 'ma' || currentSlide.type === 'ema'"
           :restored="false"
+          @answer="handleAnswer"
           @continue="handleContinue"
         />
       </div>
@@ -30,7 +32,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, type Component } from 'vue';
+import { ref, computed, watch, onBeforeUnmount, type Component } from 'vue';
 import type { SlideInterface } from '../../../ts/main/slide/slideInterface';
 import type { ReviewBoundary, ReviewRecord, ReviewType, SlideResult } from '../../../ts/main/review/reviewTypes';
 import { computeSlideResults } from '../../../ts/main/review/reviewSelector';
@@ -40,6 +42,9 @@ import { buildDraft } from '../../../ts/main/review/reviewDraft';
 import { COURSE_NAME } from '../../../ts/main/dataaccess/webstorage/webStorage';
 import { appClock } from '../../../ts/main/infrastructure/storage/storageInit';
 import { EXERCISE_COMPONENTS } from '../exercise/exerciseComponents';
+import NarrationControl from '../narration/NarrationControl.vue';
+import { useNarration } from '../../composables/useNarration';
+import type { AnswerType } from '../../../ts/main/slide/slideInterface';
 
 const props = defineProps<{
   slides: SlideInterface[];
@@ -100,7 +105,20 @@ const exerciseComponent = computed<Component | null>(() => {
 
 // The exercise component has already called evaluateAnswer() (setting slide.res)
 // by the time Continue fires, so slide.evaluate() reflects the user's response.
+// Review prompts are narrated like lesson exercises (PRD-018 T-180).
+const { narrator } = useNarration();
+watch(currentSlide, (slide) => {
+  if (slide) void narrator.onSlide(slide);
+}, { immediate: true });
+onBeforeUnmount(() => narrator.cancel());
+
+function handleAnswer({ correct }: { selected: AnswerType; correct: boolean }): void {
+  const slide = currentSlide.value;
+  if (slide && !slide.immediateConclusion) void narrator.onAnswer(slide, correct);
+}
+
 function handleContinue(): void {
+  narrator.cancel();
   const slide = currentSlide.value;
   if (slide) {
     const evaluation = slide.evaluate();

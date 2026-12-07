@@ -7,6 +7,8 @@
       #   <li></li>
       # </ul>  
 name: ''
+# Optional: ADULT (default), CHILD, LANGUAGE or READING (PRD-014).
+# course_type: ADULT
 units:
 - name: ''
   lessons:

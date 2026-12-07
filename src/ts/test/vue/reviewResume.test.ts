@@ -36,7 +36,9 @@ const boundary = { ...DUE_BOUNDARY };
 
 // ReviewSession renders a Quasar q-icon; Quasar is not installed in these tests, so stub it
 // rather than let Vue warn about an unresolved component on every render.
-const global = { stubs: { 'q-icon': true } };
+const global = {
+  stubs: { 'q-icon': true, NarrationControl: true },
+};
 
 describe('ReviewSession draft persistence', () => {
   beforeEach(() => {

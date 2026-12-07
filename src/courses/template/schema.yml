@@ -1,4 +1,5 @@
 name: str()
+course_type: enum('ADULT','CHILD','LANGUAGE','READING', required=False)
 txt: any(required=False)
 units: list(include('unit'))
 ---

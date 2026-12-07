@@ -1,0 +1,101 @@
+import { explanationForm, spokenForm, type SpeakableSlide } from './spoken';
+import type { LearnerSettings, Segment, SpeechBackend } from './types';
+
+export type NarratorState = 'idle' | 'speaking' | 'paused';
+
+/**
+ * Narration state machine (PRD-018). It only ever speaks; it never advances a
+ * slide, delays Continue or blocks the learner. A missing backend is silent.
+ */
+export class Narrator {
+  private state: NarratorState = 'idle';
+  private token = 0;
+  private last: Segment[] = [];
+  private listeners = new Set<(s: NarratorState) => void>();
+  /** The segment currently being spoken, for read-along. */
+  current: Segment | null = null;
+
+  constructor(
+    private backend: SpeechBackend | null,
+    private getSettings: () => LearnerSettings,
+  ) {}
+
+  getState(): NarratorState {
+    return this.state;
+  }
+
+  subscribe(fn: (s: NarratorState) => void): () => void {
+    this.listeners.add(fn);
+    return () => this.listeners.delete(fn);
+  }
+
+  private set(s: NarratorState): void {
+    this.state = s;
+    this.listeners.forEach((fn) => fn(s));
+  }
+
+  /** Speak segments in order, cancelling whatever was speaking. No-op when audio is off. */
+  async speak(segments: Segment[]): Promise<void> {
+    this.cancel();
+    if (!this.backend || !this.getSettings().audioOn || segments.length === 0) return;
+    this.last = segments;
+    const my = ++this.token;
+    this.set('speaking');
+    for (const seg of segments) {
+      if (my !== this.token) return;
+      this.current = seg;
+      const { voice, speed } = this.getSettings();
+      try {
+        await this.backend.speak(seg, { voice, speed });
+      } catch {
+        break;
+      }
+    }
+    if (my === this.token) {
+      this.current = null;
+      this.set('idle');
+    }
+  }
+
+  /** A slide appeared: read its stem (and options for choice types). */
+  onSlide(slide: SpeakableSlide): Promise<void> {
+    return this.speak(spokenForm(slide));
+  }
+
+  /**
+   * An answer was given. Wrong: read the explanation (stoppable). Correct:
+   * silent for sighted learners; `AUDIO` learners hear the verdict and a prompt.
+   */
+  onAnswer(slide: SpeakableSlide, correct: boolean): Promise<void> {
+    const audio = this.getSettings().access === 'AUDIO';
+    const segs: Segment[] = [];
+    if (audio) segs.push({ text: correct ? 'Correct.' : 'Incorrect.', role: 'verdict', start: -1, end: -1 });
+    if (!correct) segs.push(...explanationForm(slide));
+    if (audio) segs.push({ text: 'Press Continue to go on.', role: 'prompt', start: -1, end: -1 });
+    return this.speak(segs);
+  }
+
+  pause(): void {
+    if (this.state !== 'speaking') return;
+    this.backend?.pause();
+    this.set('paused');
+  }
+
+  resume(): void {
+    if (this.state !== 'paused') return;
+    this.backend?.resume();
+    this.set('speaking');
+  }
+
+  replay(): Promise<void> {
+    return this.speak(this.last);
+  }
+
+  /** Stop speech now (Continue, slide change, or the learner pressing stop). */
+  cancel(): void {
+    this.token++;
+    this.current = null;
+    this.backend?.cancel();
+    if (this.state !== 'idle') this.set('idle');
+  }
+}

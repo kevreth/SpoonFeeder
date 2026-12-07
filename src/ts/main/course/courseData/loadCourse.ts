@@ -4,11 +4,13 @@ import { getYaml2 } from '../../dataaccess/persistence/filePersistence';
 import { showSlides } from '../../quiz/slideDispatcher';
 import { CourseFile } from './courseFile';
 import { ProcessJson } from './processJson';
+import { parseCourseType } from '../../narration/courseType';
 import { fireCourseLoaded } from '../../review/reviewBridge';
 export const PREFIX_COURSE_FILE = '/courses/';
 const LISTING_FILE_NAME = PREFIX_COURSE_FILE + 'listing.yml';
 export function loadCourse(yamlFilename: string, doc: Document) {
   const load = (course: Course) => {
+    parseCourseType(course.course_type, course.name);
     CourseFile.set(course);
     const { slides, sections } = ProcessJson.processWithSections(course);
     Json.set(slides, sections);

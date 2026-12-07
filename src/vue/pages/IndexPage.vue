@@ -48,6 +48,7 @@
       session/prompt is active so the two surfaces never overlap.
     -->
     <div v-show="!quizComplete" class="sf-slide-surface">
+      <NarrationControl v-if="!showSession && !showPrompt" />
       <GroupContextBanner
         v-if="currentSlide && currentSlide.groupId && !showSession && !showPrompt"
         :slide="currentSlide"
@@ -114,6 +115,8 @@ import { useSlideStore } from '../stores/slideStore';
 import reloadPage from '../composables/startOver';
 import { EXERCISE_COMPONENTS } from '../components/exercise/exerciseComponents';
 import GroupContextBanner from '../components/exercise/GroupContextBanner.vue';
+import NarrationControl from '../components/narration/NarrationControl.vue';
+import { useNarration } from '../composables/useNarration';
 
 /* ── Main quiz rendering (PRD-001, ADR-019) ─────────────────────────────────
  * The Pinia slide store is driven by SlideDispatcher. Every exercise type
@@ -127,6 +130,16 @@ const { currentSlide, currentSlideType, quizComplete, restored } = storeToRefs(s
 const exerciseComponent = computed<Component | null>(() => {
   const type = currentSlideType.value;
   return type ? (EXERCISE_COMPONENTS[type] ?? null) : null;
+});
+
+// Narration (PRD-018): speaks only; never advances, delays or disables Continue.
+const { narrator } = useNarration();
+watch(currentSlide, (slide) => {
+  if (slide && !quizComplete.value && !showSession.value && !showPrompt.value)
+    void narrator.onSlide(slide);
+});
+watch(quizComplete, (done) => {
+  if (done) narrator.cancel();
 });
 
 const audioEl = ref<HTMLAudioElement | null>(null);
@@ -149,6 +162,7 @@ function handleAnswer({ selected, correct }: { selected: AnswerType; correct: bo
   // mirrors the legacy conclude2 path.
   if (!slide.immediateConclusion) audioPlayer?.playAudio(correct);
   void slide.saveData();
+  if (!slide.immediateConclusion) void narrator.onAnswer(slide, correct);
   showExplain.value = !!slide.exp;
   explainText.value = slide.exp ?? '';
 }
@@ -157,6 +171,7 @@ async function handleContinue(): Promise<void> {
   const slide = currentSlide.value;
   if (!slide) return;
   const txt = slide.txt;
+  narrator.cancel();
   showExplain.value = false;
   explainText.value = '';
   await SaveData.setContinueTrue(txt);

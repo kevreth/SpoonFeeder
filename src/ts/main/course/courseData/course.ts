@@ -3,6 +3,8 @@ export abstract class Division {
   name = '';
 }
 export class Course extends Division {
+  /** ADULT (default), CHILD, LANGUAGE or READING; validated at load (PRD-014). */
+  course_type?: string;
   units: Array<Unit> = [];
 }
 export class Unit extends Division {

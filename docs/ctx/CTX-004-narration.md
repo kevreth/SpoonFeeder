@@ -1,0 +1,50 @@
+---
+title: "CTX-004: Narration — segments, inline markers, spoken forms and the backend interface"
+updated: "2026-12-07"
+relevant_to: "PRD-014, PRD-018"
+---
+
+How the narration code in `src/ts/main/narration/` works. It is framework-agnostic: no Vue and no global state, so it runs under Vitest with a fake backend. The Vue side is `src/vue/composables/useNarration.ts` (shared narrator and reactive settings) and `src/vue/components/narration/NarrationControl.vue`.
+
+## Segments
+
+Slide HTML is converted to plain spoken text (`htmlToSpoken`) and split into sentence segments (`toSegments`). A `Segment` has `text`, `role` (`text | announce | option | explanation | verdict | prompt`), an optional `lang`, and `start`/`end` character offsets into the spoken text (-1 when there is none, as for options and prompts).
+
+Code, tables and math are not read. Each is replaced by an announcement: `<pre>` and `<code>` say "code", `<table>` says "table", and math (`\( \)`, `\[ \]`, `$$ $$`, or an element with a `math`, `arithmatex` or `stem` class) says "formula". Scripts and styles are dropped. An image's `alt` text is spoken.
+
+## Inline spoken-form markers
+
+An author supplies a spoken form for a span by putting `data-say` on an element in the slide text, for example `<span data-say="x squared">x²</span>`. The span is spoken as its `data-say` value, and the words around it are unchanged, so word-level read-along stays possible for them. In AsciiDoc source, write the span as a passthrough: `+++<span data-say="x squared">x²</span>+++`. The marker syntax is my choice and is open to change before the audio-only epic relies on it (PRD-017).
+
+## Spoken form per exercise type (`spokenForm`)
+
+| Type | Spoken |
+|---|---|
+| `info` | the text |
+| `mc`, `ma`, `ema`, `bool`, `select` | the stem, then each option as "1. …", "2. …" |
+| `gap`, `cloze-text` | the stem with each blank spoken as "blank" |
+| every other type | the stem only |
+
+An image option is named from its file name ("school-bus.png" is "school bus").
+
+## Narrator behaviour (`Narrator`)
+
+- `onSlide` speaks the stem and options when a slide appears. It does nothing when audio is off or no backend exists.
+- `onAnswer(slide, correct)`: a wrong answer reads the explanation. A correct answer is silent. For `access = AUDIO`, the verdict ("Correct." or "Incorrect.") is spoken first and "Press Continue to go on." last.
+- `cancel` stops speech at once. Continue, a slide change and the stop button all call it.
+- `pause`, `resume` and `replay` are available from the control.
+- The narrator never advances a slide and never disables or delays Continue.
+
+## Settings
+
+`LearnerSettings`: `audioOn` (default off), `readAlong`, `voice`, `speed` (0.5 to 2), `access`. They are stored locally under `narrationSettings`; invalid stored values fall back to defaults. `effectiveSettings` applies course overrides on top, for every field except `access`.
+
+`parseCourseType` reads `course_type` from `course.yml` (default `ADULT`) and fails naming the course on an unknown value. `audioNeeded(type, access, audioOn)` implements the ADR-032 table.
+
+## Backend interface
+
+`SpeechBackend` has `speak(segment, {voice, speed})` returning a promise that resolves when the utterance ends or is cancelled, plus `pause`, `resume` and `cancel`. `createWebSpeechBackend` wraps `speechSynthesis` and returns `null` where the platform has none.
+
+## Not built yet
+
+Voice packs and the clip backend, word timings, the read-along highlighter, applying course-level overrides from `course.yml`, the `LANGUAGE` instruction-language setting, and the platform checks on Android and Electron. They are listed as open in `TSK-014` and `TSK-018`.
