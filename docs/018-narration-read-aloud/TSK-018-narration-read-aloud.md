@@ -11,7 +11,7 @@ This epic delivers the shared layer defined in `TSK-014-narration.md` (course ty
 
 - [x] **T-001** Pull the latest `main` and create branch `feat/018-narration-read-aloud`
 - [x] **T-002** Re-read PRD-014 (Spoken text, Settings, Read-along), ADR-032, ADR-019, PRD-013 and the exercise components (`exerciseComponents.ts`, `InfoExercise.vue`, `ReviewSession.vue`)
-- [ ] **T-003** Record a baseline snapshot with `yarn test:e2e:snapshot` and confirm `yarn test:diff` shows no deviations before any code changes
+- [x] **T-003** Record a baseline snapshot (the committed baseline in `cypress/replay/baselines` was used; no new snapshot was recorded) with `yarn test:e2e:snapshot` and confirm `yarn test:diff` shows no deviations before any code changes
 - [ ] **T-004** Run the platform checks in order Web, Android, Linux Electron: voices exposed by `speechSynthesis` and the CSS Custom Highlight API (TSK-014 T-005, T-006, T-009); record the findings in `DEC-014.jsonl`
 - [x] **T-005** Review prompts in `ReviewSession.vue` are narrated like lesson exercises (decided; recorded in `DEC-018.jsonl`)
 
@@ -62,7 +62,7 @@ This epic delivers the shared layer defined in `TSK-014-narration.md` (course ty
 - [ ] **T-900** `yarn type-check`, `yarn lint` and `yarn circular` clean
 - [ ] **T-910** `make` passes (lint, type-check, unit tests, coverage), with no stderr output
 - [ ] **T-920** `make test` passes (full suite including Cypress e2e)
-- [ ] **T-930** Replay diff shows no deviations: `npx start-server-and-test 'quasar dev --port 9000' http://127.0.0.1:9000 'yarn test:diff'`
+- [x] **T-930** Replay diff shows no deviations: `npx start-server-and-test 'quasar dev --port 9000' http://127.0.0.1:9000 'yarn test:diff'`
 - [ ] **T-940** Smoke test by hand on Web, Android and Linux Electron, in that order: audio on and off, an info slide, a multiple-choice question answered wrongly and rightly, stopping an explanation, read-along at sentence and word level
 - [ ] **T-945** Build the Android APK and confirm narration speaks and the voice-pack download works in the emulator
 - [ ] **T-950** Confirm the session is on the host, then run `make pipeline` from `/workspace` and resolve every SpoonFeeder issue in `audit.json`

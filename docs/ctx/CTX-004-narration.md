@@ -41,6 +41,10 @@ An image option is named from its file name ("school-bus.png" is "school bus").
 
 `parseCourseType` reads `course_type` from `course.yml` (default `ADULT`) and fails naming the course on an unknown value. `audioNeeded(type, access, audioOn)` implements the ADR-032 table.
 
+## Course overrides
+
+An optional `narration:` map in `course.yml` may set `audio_on`, `read_along`, `voice` and `speed`. `parseCourseOverrides` validates it at load and fails naming the course on `access`, an unknown key or a bad value. The overrides are held in `courseOverrides` and applied by `effectiveSettings`.
+
 ## Backend interface
 
 `SpeechBackend` has `speak(segment, {voice, speed})` returning a promise that resolves when the utterance ends or is cancelled, plus `pause`, `resume` and `cancel`. `createWebSpeechBackend` wraps `speechSynthesis` and returns `null` where the platform has none.
@@ -51,4 +55,4 @@ An image option is named from its file name ("school-bus.png" is "school bus").
 
 ## Not built yet
 
-Voice packs and the clip backend, word timings, word-level read-along and the wrapping fallback where the CSS Custom Highlight API is missing, applying course-level overrides from `course.yml`, the `LANGUAGE` instruction-language setting, and the platform checks on Android and Electron. They are listed as open in `TSK-014` and `TSK-018`.
+Voice packs and the clip backend, word timings, word-level read-along and the wrapping fallback where the CSS Custom Highlight API is missing, the `LANGUAGE` instruction-language setting, and the platform checks on Android and Electron. They are listed as open in `TSK-014` and `TSK-018`.

@@ -5,7 +5,7 @@ import {
   effectiveSettings,
   loadSettings,
   saveSettings,
-  type CourseOverrides,
+  courseOverrides,
   type LearnerSettings,
 } from '../../ts/main/narration';
 
@@ -15,20 +15,16 @@ import {
  * created, loaded or spoken.
  */
 const settings = reactive<LearnerSettings>(loadSettings(localStorage));
-let overrides: CourseOverrides = {};
 
 watch(settings, (s) => saveSettings(localStorage, { ...s }), { deep: true });
 
 const narrator = new Narrator(createWebSpeechBackend() ?? null, () =>
-  effectiveSettings({ ...settings }, overrides),
+  effectiveSettings({ ...settings }, courseOverrides.get()),
 );
 
 export function useNarration() {
   return {
     narrator,
     settings,
-    setOverrides(o: CourseOverrides) {
-      overrides = o;
-    },
   };
 }

@@ -229,3 +229,25 @@ describe('web speech backend', () => {
     expect(spoken[0]).toMatchObject({ text: 'Hi', rate: 1.25, lang: 'en' });
   });
 });
+
+import { courseOverrides, parseCourseOverrides } from '../../main/narration';
+describe('course overrides', () => {
+  it('reads valid keys and defaults to none', () => {
+    expect(parseCourseOverrides(undefined, 'c')).toEqual({});
+    expect(parseCourseOverrides({ audio_on: true, read_along: 'WORD', voice: 'V', speed: 1.5 }, 'c')).toEqual({
+      audioOn: true,
+      readAlong: 'WORD',
+      voice: 'V',
+      speed: 1.5,
+    });
+  });
+  it('rejects access, unknown keys and bad values, naming the course', () => {
+    for (const bad of [{ access: 'AUDIO' }, { loud: 1 }, { audio_on: 'yes' }, { read_along: 'X' }, { voice: 3 }, { speed: 9 }, 'x', []])
+      expect(() => parseCourseOverrides(bad, 'mycourse')).toThrow(/mycourse/);
+  });
+  it('holds the current overrides', () => {
+    courseOverrides.set({ speed: 2 });
+    expect(courseOverrides.get()).toEqual({ speed: 2 });
+    courseOverrides.set({});
+  });
+});

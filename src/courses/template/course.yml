@@ -9,6 +9,9 @@
 name: ''
 # Optional: ADULT (default), CHILD, LANGUAGE or READING (PRD-014).
 # course_type: ADULT
+# Optional narration overrides (never access): audio_on, read_along, voice, speed.
+# narration:
+#   read_along: SENTENCE
 units:
 - name: ''
   lessons:
