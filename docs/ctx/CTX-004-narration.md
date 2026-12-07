@@ -45,6 +45,10 @@ An image option is named from its file name ("school-bus.png" is "school bus").
 
 `SpeechBackend` has `speak(segment, {voice, speed})` returning a promise that resolves when the utterance ends or is cancelled, plus `pause`, `resume` and `cancel`. `createWebSpeechBackend` wraps `speechSynthesis` and returns `null` where the platform has none.
 
+## Read-along (sentence level)
+
+`findSentenceRange` locates a spoken sentence in the displayed text, ignoring code, tables, scripts, math and marked spans, and `markSentence` highlights it with `CSS.highlights` under the name `sf-read-along`. The style adds an underline as well as a background so colour is not the only cue. A sentence that is not displayed verbatim is not marked. It applies only when the read-along setting is not `OFF`, and only to `text` segments.
+
 ## Not built yet
 
-Voice packs and the clip backend, word timings, the read-along highlighter, applying course-level overrides from `course.yml`, the `LANGUAGE` instruction-language setting, and the platform checks on Android and Electron. They are listed as open in `TSK-014` and `TSK-018`.
+Voice packs and the clip backend, word timings, word-level read-along and the wrapping fallback where the CSS Custom Highlight API is missing, applying course-level overrides from `course.yml`, the `LANGUAGE` instruction-language setting, and the platform checks on Android and Electron. They are listed as open in `TSK-014` and `TSK-018`.

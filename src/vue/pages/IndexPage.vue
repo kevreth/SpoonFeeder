@@ -117,6 +117,7 @@ import { EXERCISE_COMPONENTS } from '../components/exercise/exerciseComponents';
 import GroupContextBanner from '../components/exercise/GroupContextBanner.vue';
 import NarrationControl from '../components/narration/NarrationControl.vue';
 import { useNarration } from '../composables/useNarration';
+import { markSentence } from '../../ts/main/narration';
 
 /* ── Main quiz rendering (PRD-001, ADR-019) ─────────────────────────────────
  * The Pinia slide store is driven by SlideDispatcher. Every exercise type
@@ -133,7 +134,14 @@ const exerciseComponent = computed<Component | null>(() => {
 });
 
 // Narration (PRD-018): speaks only; never advances, delays or disables Continue.
-const { narrator } = useNarration();
+const { narrator, settings } = useNarration();
+// Sentence-level read-along (PRD-014): mark the sentence being spoken.
+narrator.onSegment((seg) => {
+  const root = document.querySelector('.sf-slide-surface');
+  if (!root) return;
+  const show = settings.readAlong !== 'OFF' && seg !== null && seg.role === 'text';
+  markSentence(root, show ? seg.text : null);
+});
 watch(currentSlide, (slide) => {
   if (slide && !quizComplete.value && !showSession.value && !showPrompt.value)
     void narrator.onSlide(slide);
@@ -365,3 +373,11 @@ function initialize() {
   if (courseName) switchCourse(courseName);
 }
 </script>
+
+<style>
+/* Read-along: background plus underline, so colour is not the only cue. */
+::highlight(sf-read-along) {
+  background-color: rgba(255, 213, 0, 0.45);
+  text-decoration: underline;
+}
+</style>

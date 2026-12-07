@@ -12,6 +12,7 @@ export class Narrator {
   private token = 0;
   private last: Segment[] = [];
   private listeners = new Set<(s: NarratorState) => void>();
+  private segListeners = new Set<(seg: Segment | null) => void>();
   /** The segment currently being spoken, for read-along. */
   current: Segment | null = null;
 
@@ -29,6 +30,17 @@ export class Narrator {
     return () => this.listeners.delete(fn);
   }
 
+  /** Notified with the segment about to be spoken, and null when speech ends. */
+  onSegment(fn: (seg: Segment | null) => void): () => void {
+    this.segListeners.add(fn);
+    return () => this.segListeners.delete(fn);
+  }
+
+  private setCurrent(seg: Segment | null): void {
+    this.current = seg;
+    this.segListeners.forEach((fn) => fn(seg));
+  }
+
   private set(s: NarratorState): void {
     this.state = s;
     this.listeners.forEach((fn) => fn(s));
@@ -43,7 +55,7 @@ export class Narrator {
     this.set('speaking');
     for (const seg of segments) {
       if (my !== this.token) return;
-      this.current = seg;
+      this.setCurrent(seg);
       const { voice, speed } = this.getSettings();
       try {
         await this.backend.speak(seg, { voice, speed });
@@ -52,7 +64,7 @@ export class Narrator {
       }
     }
     if (my === this.token) {
-      this.current = null;
+      this.setCurrent(null);
       this.set('idle');
     }
   }
@@ -94,7 +106,7 @@ export class Narrator {
   /** Stop speech now (Continue, slide change, or the learner pressing stop). */
   cancel(): void {
     this.token++;
-    this.current = null;
+    if (this.current) this.setCurrent(null);
     this.backend?.cancel();
     if (this.state !== 'idle') this.set('idle');
   }

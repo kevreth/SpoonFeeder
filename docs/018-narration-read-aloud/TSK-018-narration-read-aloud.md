@@ -38,12 +38,12 @@ This epic delivers the shared layer defined in `TSK-014-narration.md` (course ty
 - [x] **T-210** Write the narration control: play, pause, replay and stop, with accessible names and keyboard operation; stop must silence a running explanation
 - [ ] **T-220** Write the settings panel for learner settings (audio on, read-along level, voice, speed, and `access`), and show the voice-pack download state with a spoken prompt for `AUDIO` learners
 - [x] **T-230** Wire the narrator into `IndexPage.vue` and the mediator through the existing Pinia bridge, with no change to `handleAnswer` and `handleContinue`
-- [ ] **T-240** Show the read-along mark in the text card: sentence level always, word level where timings exist; do not rely on colour alone; honour reduced motion
+- [x] **T-240** Show the read-along mark in the text card: sentence level always, word level where timings exist (sentence level done with the CSS Custom Highlight API and no marking where it is missing; word level waits for timings, TSK-014 T-165); do not rely on colour alone; honour reduced motion
 - [x] **T-250** Confirm that with audio off (the default) nothing is loaded, nothing is spoken and the screen is unchanged
 
 ## Tests
 
-- [ ] **T-410** Unit tests for segment extraction from real slide text taken from the `test`, `history` and `bash` courses, covering AsciiDoc markup, lists, code, math, tables and inline markers
+- [x] **T-410** Unit tests for segment extraction from real slide text taken from the `test`, `history` and `bash` courses, covering AsciiDoc markup, lists, code, math, tables and inline markers
 - [x] **T-420** Unit tests for the spoken form of every exercise type, including a `gap` blank
 - [x] **T-430** Unit tests for the narration state machine against a fake backend: start on appearance, cancel on Continue, stop during an explanation, wrong versus correct answers, `AUDIO` verdict, and no backend present
 - [x] **T-440** Unit tests for the settings layers: defaults, persistence, course overrides, and that `access` cannot be overridden
