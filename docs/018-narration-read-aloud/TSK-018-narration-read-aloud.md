@@ -13,7 +13,7 @@ This epic delivers the shared layer defined in `TSK-014-narration.md` (course ty
 - [ ] **T-002** Re-read PRD-014 (Spoken text, Settings, Read-along), ADR-032, ADR-019, PRD-013 and the exercise components (`exerciseComponents.ts`, `InfoExercise.vue`, `ReviewSession.vue`)
 - [ ] **T-003** Record a baseline snapshot with `yarn test:e2e:snapshot` and confirm `yarn test:diff` shows no deviations before any code changes
 - [ ] **T-004** Run the platform checks in order Web, Android, Linux Electron: voices exposed by `speechSynthesis` and the CSS Custom Highlight API (TSK-014 T-005, T-006, T-009); record the findings in `DEC-014.jsonl`
-- [ ] **T-005** Decide with the owner whether `ReviewSession.vue` review prompts are narrated like lesson exercises, and record it in `DEC-018.jsonl`
+- [x] **T-005** Review prompts in `ReviewSession.vue` are narrated like lesson exercises (decided; recorded in `DEC-018.jsonl`)
 
 ## Shared layer (from TSK-014, done here)
 
@@ -31,7 +31,7 @@ This epic delivers the shared layer defined in `TSK-014-narration.md` (course ty
 - [ ] **T-150** For `AUDIO` access also speak the verdict and a short prompt after an answer, since the learner cannot see that feedback appeared
 - [ ] **T-160** Skip code blocks, math and tables in read-along and in word-level highlighting, announcing them as "code" or "formula" unless an inline marker supplies a spoken form
 - [ ] **T-170** Keep narration independent of the info stage: speech starts when the slide appears and never waits for the scene
-- [ ] **T-180** Apply the review decision from T-005 to `ReviewSession.vue`
+- [ ] **T-180** Narrate `ReviewSession.vue` review prompts like lesson exercises: stem, options, and a stoppable explanation on a wrong answer, through the shared exercise mapping
 
 ## Presentation
 

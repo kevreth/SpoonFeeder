@@ -324,3 +324,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Implement TSK-018 on `feat/018-narration-read-aloud` when asked.
 
 ---
+
+## 2026-12-07 | SpoonFeeder | 014-narration (all outstanding requirements written)
+
+**What changed:** Docs only. Wrote full PRDs, task lists and decision logs for 015 (CHILD: existing `mc` with `svg=` options and a spoken, undisplayed `txt`, info slides as one full-screen picture, hold-to-exit), 016 (LANGUAGE: Spanish speakers learning English, instruction language as a learner setting with `txt` and `native`, required module `skill`, speaking deferred), 017 (audio-only for every course, screen reader and app narrator both offered, required spoken forms, build fails for non-conforming courses, ships only when every exercise type has an audio form), 019 (visual-only, sign-language support a known gap) and 020 (READING: `mc`, `bool`, `gap`, word-level read-along by default). Added stub PRD-021 for a speech critique service. Review prompts are narrated like lesson exercises (TSK-018 T-005). PRD-014 records the every-course audio requirement, best-effort user testing, and the third known gap.
+**Blocked:** The audio-only requirement makes the retrofit of every existing course part of PRD-017, and the audio-only form of each exercise type is a proposal awaiting confirmation. The owner has not reviewed the Docker, Bash and JavaScript prototypes. Platform, format, highlight and voice-licence checks are unrun.
+**Next session:** Begin implementation when asked, starting with TSK-018 on `feat/018-narration-read-aloud`.
+
+---

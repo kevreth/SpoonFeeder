@@ -22,3 +22,4 @@
 | [018-narration-read-aloud/PRD-018-narration-read-aloud.md](018-narration-read-aloud/PRD-018-narration-read-aloud.md) | PRD-018: Narration Mode 4 — Read-Aloud for Adult Courses | Active |
 | [019-access-visual/PRD-019-access-visual.md](019-access-visual/PRD-019-access-visual.md) | PRD-019: Access Mode 5 — Visual-Only Instruction for Deaf Learners | Deferred |
 | [020-narration-reading/PRD-020-narration-reading.md](020-narration-reading/PRD-020-narration-reading.md) | PRD-020: Narration Mode 6 — Reading Courses for Children | Deferred |
+| [021-speech-critique/PRD-021-speech-critique.md](021-speech-critique/PRD-021-speech-critique.md) | PRD-021: Speech Critique Service — Community and Expert Feedback on Recorded Speech | Deferred |

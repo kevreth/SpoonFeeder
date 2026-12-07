@@ -19,6 +19,8 @@ SpoonFeeder is read-only. Every slide is text on a screen, which excludes learne
 | 5 | Deaf learners | No dependence on sound; audio-based content skipped or converted | PRD-019 |
 | 6 | Children learning to read | Text shown and spoken together, with read-along | PRD-020 |
 
+A separate product, the speech critique service (PRD-021), is a possible later route for speaking practice and is not part of this epic.
+
 Modes 1, 2 and 6 cannot be produced by adding narration to the adult courses. They need new course types with their own content. Mode 3 must work for every course type. Mode 4 is narration added to existing content.
 
 ## Scope
@@ -67,7 +69,7 @@ The type is validated at load time; an unknown value fails with an error naming 
 
 ### Settings
 
-Settings are two layers: **learner settings** (`access`, audio on, read-along level, voice, speed), set in one settings panel and stored locally on the device, and **course overrides**, declared by the course. Precedence: `access` is the learner's alone and no course can override it, so a course cannot send audio to a deaf learner or show text to a blind one. A course may override every other setting (for example, `READING` sets read-along to word level), and the learner can change those inside the course. Learners control the voice and the speed; pitch and volume are left to the device.
+Settings are two layers: **learner settings** (`access`, audio on, read-along level, voice, speed), set in one settings panel and stored locally on the device, and **course overrides**, declared by the course. Precedence: `access` is the learner's alone and no course can override it, so a course cannot send audio to a deaf learner or show text to a blind one. A course may override every other setting (for example, `READING` sets read-along to word level), and the learner can change those inside the course. Learners control the voice and the speed; pitch and volume are left to the device. In `LANGUAGE` courses a learner setting chooses the instruction language (`IMMERSION | NATIVE`, PRD-016). A learner using `AUDIO` access also chooses between screen-reader mode and app-narrator mode (PRD-017).
 
 ### Spoken text
 
@@ -114,9 +116,13 @@ A slide becomes a list of **segments**: a piece of text, a language tag, and a r
 - The info stage is `aria-hidden` and is unaffected; narration reads the text card, which is already a complete statement of the content.
 - Narration is not a screen reader. It must not announce through live regions in a way that doubles with a screen reader; mode 3 defines that boundary.
 
+### Accessibility requirement and testing
+
+The owner requires that every course support audio-only access (PRD-017); this applies to existing courses too, so the retrofit is part of that epic. User testing with blind, deaf and braille-display users is best effort and not a release gate, so no document or interface claims more than has been checked: the wording is "built to the standard, not user-tested" until a user in the group has tried it. WCAG is the technical benchmark to be confirmed.
+
 ### Known gaps
 
-Two groups are not served and no mode is planned: deafblind children who do not read braille, and pre-literate deaf children, whose `CHILD` courses depend on spoken words. A course for them would be a different course, built with specialists in deaf and deafblind education. The docs say so plainly and the app does not claim otherwise.
+Three groups are not served and no mode is planned: deafblind children who do not read braille, pre-literate deaf children, whose `CHILD` courses depend on spoken words, and learners whose first language is a sign language and who need reading-level help (signing avatars and sign-language video were considered and are not planned: avatar acceptance among signers is mixed and the data needs fluent authors). A course for them would be a different course, built with specialists in deaf and deafblind education. The docs say so plainly and the app does not claim otherwise.
 
 ### Audio delivery
 
@@ -146,6 +152,11 @@ See ADR-032. In short: audio is never in the course files; `CHILD` and `LANGUAGE
 5. **Highlighter fallback:** wrap prose words; code, math and tables exempt.
 6. **Word times:** engine timings where available, forced alignment otherwise.
 7. **`TACTILE`:** braille-reading learners only; a target, not a claim.
+8. **Every course supports audio-only access;** both screen-reader and app-narrator modes are offered (PRD-017).
+9. **User testing** is best effort with no release gate.
+10. **Review prompts** are narrated like lesson exercises (TSK-018).
+11. **Child and reading courses** use existing `mc` with `svg=` options (PRD-015, PRD-020); there is no new exercise type.
+12. **Speaking modules** are deferred to a separate service (PRD-021).
 
 ## Open questions
 
@@ -154,7 +165,6 @@ See ADR-032. In short: audio is never in the course files; `CHILD` and `LANGUAGE
 3. Does the CSS Custom Highlight API work in the Android WebView and Electron versions targeted? (T-166)
 4. Which audio format plays on Web and Android? (T-490)
 5. Which Kokoro and Piper voices have licences that allow redistribution in the app? (T-007)
-6. How is a braille-display user found to test `TACTILE`?
 
 ## References
 
