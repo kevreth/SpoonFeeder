@@ -26,7 +26,7 @@ In scope:
 
 Out of scope:
 - Checking that course content is correct or well written.
-- Replacing the Yamale template schema for authors who use it; it stays, and is generated or checked against the same rules where practical (open question 2).
+- Replacing the Yamale template schema for authors who use it; it stays, and is generated or checked against the same rules where practical (resolved question 2).
 - The rules themselves that other epics define; they are added by those epics.
 
 ## Rules to start with
@@ -50,7 +50,7 @@ Rules from other epics are added later: `stage` (PRD-013), `child-types` (PRD-01
 - A finding is `{ rule, severity, course, path, slide?, message }`. `path` uses the same unit, lesson and module indexes as the summary (`SummaryLine.path`) so a finding can point at a place.
 - Each rule has a mode per course: `fail` or `report`. The default for a new rule is `report`. A rule moves to `fail` in the release where no course reports it. This is the same plan as the PRD-017 check, and PRD-017's check is one rule here.
 - Output: a text report for people and JSON for tools. `make` fails on any `error` finding in a rule whose mode is `fail`.
-- The validator is a pure function of its input. Running it at load time in the app is optional (open question 3); the command-line run is the required one.
+- The validator is a pure function of its input. Running it at load time in the app is not done (resolved question 3); the command-line run is the only one.
 
 ## Success Criteria
 
@@ -67,12 +67,16 @@ Rules from other epics are added later: `stage` (PRD-013), `child-types` (PRD-01
 - The path in a finding matches the summary path convention.
 - An end-to-end run over every shipped course, replacing the parse-only test in `allCourses.test.ts`.
 
+## Resolved questions
+
+1. Report-mode results go in the report only; there is no committed baseline file.
+2. The template's Yamale schema is kept by hand, and a test checks that its slide types and fields agree with the validator's.
+3. Validation runs from the command line and `make` only; the app does not run it at load time beyond the existing checks such as `course_type`.
+4. `assets-exist` flags missing files only; unreferenced files are not reported.
+
 ## Open questions
 
-1. Where do results of report-mode rules go: only the report, or also a committed baseline file that must not grow?
-2. Should the template's Yamale schema be generated from the rule definitions, or kept by hand and checked for agreement?
-3. Should the app run the validator when it loads a course, to warn authors in development, or is the command-line run enough?
-4. Should `assets-exist` also flag files in a course folder that no slide references?
+None.
 
 ## References
 

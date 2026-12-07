@@ -7,7 +7,7 @@ status: "TODO"
 
 ## Setup
 
-- [ ] **T-001** Resolve the PRD's open questions with the owner
+- [x] **T-001** Resolve the PRD's open questions with the owner (recorded in `DEC-022.jsonl` and the PRD's Resolved questions)
 - [ ] **T-002** Pull the latest `main` and create branch `feat/022-course-validation`
 - [ ] **T-003** Re-read `allCourses.test.ts`, `processJson.ts`, `jsonProcessor.ts`, the slide factory and the template schema
 - [ ] **T-004** Record a baseline snapshot with `yarn test:e2e:snapshot` and confirm `yarn test:diff` shows no deviations
@@ -25,6 +25,7 @@ status: "TODO"
 
 - [ ] **T-110** Add `yarn validate:courses` running the validator over every course in `src/courses`
 - [ ] **T-120** Run it from `make` and fail on `error` findings in `fail`-mode rules
+- [ ] **T-125** Add a test that the template's `schema.yml` slide types and fields agree with the validator's, so the two cannot drift
 - [ ] **T-130** Replace the parse-only `allCourses.test.ts` with a run of the validator
 
 ## Course results
