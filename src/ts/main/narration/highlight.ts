@@ -4,6 +4,8 @@
  * API. Code, tables, scripts and math are skipped: they are announced, not
  * highlighted. Where the API is missing nothing is marked.
  */
+import type { Segment } from './types';
+
 const EXEMPT = 'pre, code, table, script, style, .math, .arithmatex, [data-say]';
 
 interface Mapped {
@@ -55,6 +57,7 @@ interface HighlightRegistry {
 }
 
 export const HIGHLIGHT_NAME = 'sf-read-along';
+export const WORD_HIGHLIGHT_NAME = 'sf-read-word';
 
 /** Mark `sentence` under `root`; returns false when nothing was marked. */
 export function markSentence(
@@ -68,9 +71,48 @@ export function markSentence(
 ): boolean {
   if (!registry || !HighlightCtor) return false;
   registry.delete(HIGHLIGHT_NAME);
+  registry.delete(WORD_HIGHLIGHT_NAME);
   if (!sentence) return false;
   const range = findSentenceRange(root, sentence);
   if (!range) return false;
   registry.set(HIGHLIGHT_NAME, new HighlightCtor(range));
   return true;
+}
+
+/** Mark characters `from` to `to` of `sentence`, over the sentence mark. */
+export function markWord(
+  root: Element,
+  sentence: string,
+  from: number,
+  to: number,
+  registry: HighlightRegistry | undefined = (globalThis as unknown as { CSS?: { highlights?: HighlightRegistry } }).CSS
+    ?.highlights,
+  HighlightCtor: (new (...r: Range[]) => unknown) | undefined = (
+    globalThis as unknown as { Highlight?: new (...r: Range[]) => unknown }
+  ).Highlight,
+): boolean {
+  if (!registry || !HighlightCtor) return false;
+  registry.delete(WORD_HIGHLIGHT_NAME);
+  const { text, map } = collect(root);
+  const at = text.indexOf(norm(sentence).replace(/[.!?]+$/, ''));
+  const a = map[at + from];
+  // Punctuation the splitter added may not be on screen.
+  const b = map[at + Math.min(to, norm(sentence).replace(/[.!?]+$/, '').length) - 1];
+  if (at < 0 || !a || !b) return false;
+  const range = root.ownerDocument.createRange();
+  range.setStart(a.node, a.offset);
+  range.setEnd(b.node, b.offset + 1);
+  registry.set(WORD_HIGHLIGHT_NAME, new HighlightCtor(range));
+  return true;
+}
+
+/**
+ * Where a segment appears on the slide: its sentence in the card, or an
+ * answer's own button. Word offsets are relative to `text`.
+ */
+export function readAlongTarget(surface: Element, seg: Segment): { root: Element; text: string } | null {
+  if (seg.role === 'text') return { root: surface, text: seg.text };
+  const option = seg.role === 'option' ? /^(\d+)\. (.+)$/.exec(seg.text) : null;
+  const button = option ? surface.querySelectorAll('.sf-option')[Number(option[1]) - 1] : undefined;
+  return option && button ? { root: button, text: option[2] as string } : null;
 }

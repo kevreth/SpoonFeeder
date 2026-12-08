@@ -125,7 +125,7 @@ import GroupContextBanner from '../components/exercise/GroupContextBanner.vue';
 import StagePlayer from '../components/stage/StagePlayer.vue';
 import NarrationControl from '../components/narration/NarrationControl.vue';
 import { useNarration } from '../composables/useNarration';
-import { markSentence } from '../../ts/main/narration';
+import { markSentence, markWord, readAlongTarget } from '../../ts/main/narration';
 
 /* ── Main quiz rendering (PRD-001, ADR-019) ─────────────────────────────────
  * The Pinia slide store is driven by SlideDispatcher. Every exercise type
@@ -145,10 +145,20 @@ const exerciseComponent = computed<Component | null>(() => {
 const { narrator, settings } = useNarration();
 // Sentence-level read-along (PRD-014): mark the sentence being spoken.
 narrator.onSegment((seg) => {
-  const root = document.querySelector('.sf-slide-surface');
-  if (!root) return;
-  const show = settings.readAlong !== 'OFF' && seg !== null && seg.role === 'text';
-  markSentence(root, show ? seg.text : null);
+  const surface = document.querySelector('.sf-slide-surface');
+  if (!surface) return;
+  const target = settings.readAlong !== 'OFF' && seg ? readAlongTarget(surface, seg) : null;
+  // An answer is marked by its whole button; a sentence by its text.
+  const button = seg?.role === 'option' ? target?.root : undefined;
+  surface.querySelectorAll('.sf-reading').forEach((el) => el.classList.remove('sf-reading'));
+  button?.classList.add('sf-reading');
+  markSentence(target?.root ?? surface, button ? null : (target?.text ?? null));
+});
+narrator.onWord((seg, from, to) => {
+  const surface = document.querySelector('.sf-slide-surface');
+  const words = settings.readAlong === 'WORD' || settings.readAlong === 'SYLLABLE';
+  const target = surface && words ? readAlongTarget(surface, seg) : null;
+  if (target) markWord(target.root, target.text, from, to);
 });
 watch(currentSlide, (slide) => {
   if (slide && !quizComplete.value && !showSession.value && !showPrompt.value)
@@ -179,7 +189,7 @@ function handleAnswer({ selected, correct }: { selected: AnswerType; correct: bo
   // Visual and tactile learners hear no sound cues; the feedback is on screen.
   const silent = settings.access === 'VISUAL' || settings.access === 'TACTILE';
   if (!slide.immediateConclusion && !silent) audioPlayer?.playAudio(correct);
-  void slide.saveData();
+  void slide.saveData().then(() => slideStore.answerSaved());
   if (!slide.immediateConclusion) void narrator.onAnswer(slide, correct);
   showExplain.value = !!slide.exp;
   explainText.value = slide.exp ?? '';
@@ -389,5 +399,13 @@ function initialize() {
 ::highlight(sf-read-along) {
   background-color: rgba(255, 213, 0, 0.45);
   text-decoration: underline;
+}
+.sf-option.sf-reading {
+  background: #7a6400 !important;
+  border-color: #ffd500 !important;
+}
+::highlight(sf-read-word) {
+  background-color: #ffd500;
+  color: #000;
 }
 </style>

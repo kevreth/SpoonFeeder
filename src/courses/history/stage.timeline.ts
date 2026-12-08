@@ -109,20 +109,31 @@ function draw(c: CanvasRenderingContext2D, k: Scalars, _state: string, _t: numbe
       label(name, x + 19, 27, { size: 13, weight: 700, color: on ? '#1a1405' : '#aab2cc', alpha: k.units });
     });
   }
-  if (k.mini! > 0.02) {
-    const m = 16;
-    const mw = w - 2 * m;
-    const y = h - 22;
-    const mx = (age: number) => m + (mw * (14.6e9 - age)) / 15.2e9;
-    rect(c, m, y, mw, 10, '#1d2547', k.mini);
-    for (const e of ERAS) rect(c, mx(e.a), y, Math.max(mx(e.b) - mx(e.a), 1.5), 10, e.fill, k.mini);
-    // The white marks show which part of the whole timeline is on screen.
-    const a = Math.max(m, mx(left));
-    const b = Math.min(m + mw, Math.max(mx(right), a + 3));
-    line(c, a, y - 4, a, y + 14, '#ffffff', k.mini, 2);
-    line(c, b, y - 4, b, y + 14, '#ffffff', k.mini, 2);
-    label('Whole timeline', m, y - 8, { size: 12, color: '#aab2cc', alpha: k.mini, align: 'left' });
-  }
+  if (k.mini! > 0.02) overview(c, k.mini!, view, left, right);
+}
+
+/** The whole timeline, Big Bang to present, marking the part on screen. */
+function overview(c: CanvasRenderingContext2D, alpha: number, view: StageView, left: number, right: number): void {
+  const { w, h } = view;
+  const label = labeller(c, view);
+  const m = 16;
+  const mw = w - 2 * m;
+  const y = h - 38;
+  const bar = 18;
+  const start = ERAS[0]!.a;
+  const mx = (age: number) => m + mw * Math.min(1, Math.max(0, (start - age) / start));
+  for (const e of ERAS) rect(c, mx(e.a), y, Math.max(mx(e.b) - mx(e.a), 1.5), bar, e.fill, alpha);
+  // The first two eras are wide enough to name inside; the last two are slivers.
+  for (const e of ERAS.slice(0, 2))
+    label(e.name, (mx(e.a) + mx(e.b)) / 2, y + 13, { size: 12, weight: 600, color: e.ink, alpha });
+  label('animal and human eras', m + mw, y - 8, { size: 12, weight: 600, color: ERAS[3]!.fill, alpha, align: 'right' });
+  const a = Math.min(mx(left), m + mw - 3);
+  const b = Math.max(mx(right), a + 3);
+  line(c, a, y - 4, a, y + bar + 4, '#ffffff', alpha, 2);
+  line(c, b, y - 4, b, y + bar + 4, '#ffffff', alpha, 2);
+  label('Whole timeline', m, y - 8, { size: 12, color: '#aab2cc', alpha, align: 'left' });
+  label('Big Bang · 13.8 Ga', m, y + bar + 15, { size: 12, color: '#aab2cc', alpha, align: 'left' });
+  label('Present', m + mw, y + bar + 15, { size: 12, color: '#aab2cc', alpha, align: 'right' });
 }
 
 const stage: StageModule = {

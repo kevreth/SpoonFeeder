@@ -15,8 +15,11 @@ export class Narrator {
   private state: NarratorState = 'idle';
   private token = 0;
   private last: Segment[] = [];
+  /** Set while the silence before a slide is running or held by pause. */
+  private silence: { elapsed: boolean; go: () => void } | null = null;
   private listeners = new Set<(s: NarratorState) => void>();
   private segListeners = new Set<(seg: Segment | null) => void>();
+  private wordListeners = new Set<(seg: Segment, from: number, to: number) => void>();
   /** The segment currently being spoken, for read-along. */
   current: Segment | null = null;
 
@@ -41,6 +44,12 @@ export class Narrator {
     return () => this.segListeners.delete(fn);
   }
 
+  /** Notified as each word is spoken, where the voice has word timings. */
+  onWord(fn: (seg: Segment, from: number, to: number) => void): () => void {
+    this.wordListeners.add(fn);
+    return () => this.wordListeners.delete(fn);
+  }
+
   private setCurrent(seg: Segment | null): void {
     this.current = seg;
     this.segListeners.forEach((fn) => fn(seg));
@@ -58,18 +67,28 @@ export class Narrator {
   }
 
   /** Speak segments in order, cancelling whatever was speaking. No-op when no audio is due. */
-  async speak(segments: Segment[]): Promise<void> {
+  async speak(segments: Segment[], delay = 0): Promise<void> {
     this.cancel();
     if (!this.backend || !this.audible() || segments.length === 0) return;
     this.last = segments;
     const my = ++this.token;
     this.set('speaking');
+    if (delay > 0) {
+      await this.wait(delay);
+      if (my !== this.token) return;
+    }
     for (const seg of segments) {
       if (my !== this.token) return;
       this.setCurrent(seg);
       const { voice, speed } = this.getSettings();
       try {
-        await this.backend.speak(seg, { voice, speed });
+        await this.backend.speak(seg, {
+          voice,
+          speed,
+          onWord: (from, to) => {
+            if (my === this.token) this.wordListeners.forEach((fn) => fn(seg, from, to));
+          },
+        });
       } catch {
         break;
       }
@@ -80,9 +99,26 @@ export class Narrator {
     }
   }
 
-  /** A slide appeared: read its stem (and options for choice types). */
+  private wait(seconds: number): Promise<void> {
+    return new Promise((resolve) => {
+      const silence = {
+        elapsed: false,
+        go: () => {
+          this.silence = null;
+          resolve();
+        },
+      };
+      this.silence = silence;
+      setTimeout(() => {
+        silence.elapsed = true;
+        if (this.silence === silence && this.state !== 'paused') silence.go();
+      }, seconds * 1000);
+    });
+  }
+
+  /** A slide appeared: after a short silence, read its stem (and options). */
   onSlide(slide: SpeakableSlide): Promise<void> {
-    return this.speak(spokenForm(slide));
+    return this.speak(spokenForm(slide), this.getSettings().startDelay);
   }
 
   /**
@@ -108,6 +144,7 @@ export class Narrator {
     if (this.state !== 'paused') return;
     this.backend?.resume();
     this.set('speaking');
+    if (this.silence?.elapsed) this.silence.go();
   }
 
   replay(): Promise<void> {
@@ -117,6 +154,7 @@ export class Narrator {
   /** Stop speech now (Continue, slide change, or the learner pressing stop). */
   cancel(): void {
     this.token++;
+    this.silence?.go();
     if (this.current) this.setCurrent(null);
     this.backend?.cancel();
     if (this.state !== 'idle') this.set('idle');

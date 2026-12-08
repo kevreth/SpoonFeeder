@@ -104,7 +104,7 @@ Removing transitional slides changes the flat slide array, which shifts review b
 ### 3.2 SumNavigation Widget
 A persistent widget displayed continuously in the top-left corner of the screen.
 
-- **Updates on scope completion**, not on scope entry — it reflects what has been accomplished, not where the learner currently is
+- **Updates after every question** (owner, 2026-12-09), showing the module the learner is in and what contains it; the pulse still marks scope completion
 - **Displays dashes** until the first scope is completed
 - **Content:** ordinal position (e.g. "Unit 2 of 5"), score, and completion at course, unit, lesson, and module levels
 - **Score display is skin-defined** — game skin shows 1-3 stars; professional skin shows percentages; an intermediate teen skin may combine both

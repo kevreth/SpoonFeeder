@@ -22,6 +22,12 @@ export const useSlideStore = defineStore('slide', () => {
   // It must NOT be inferred from `slide.res` alone: the NEXT path taints the
   // next slide's res/cont via fillMatchingSlide (see slideDispatcher.getSlide).
   const restored = ref(false);
+  // Counts saved answers, so views of the score know to read it again.
+  const answers = ref(0);
+
+  function answerSaved(): void {
+    answers.value++;
+  }
 
   function setSlide(slide: SlideInterface, type: string, wasRestored = false): void {
     currentSlide.value = slide;
@@ -46,6 +52,8 @@ export const useSlideStore = defineStore('slide', () => {
     currentSlideType,
     quizComplete,
     restored,
+    answers,
+    answerSaved,
     setSlide,
     setQuizComplete,
     reset,

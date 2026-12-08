@@ -25,6 +25,8 @@ export interface LearnerSettings {
   readAlong: ReadAlong;
   voice: string;
   speed: number;
+  /** Seconds of silence before a new slide is read. */
+  startDelay: number;
   access: Access;
 }
 
@@ -32,16 +34,25 @@ export interface LearnerSettings {
 export type CourseOverrides = Partial<Omit<LearnerSettings, 'access'>>;
 
 export const DEFAULT_SETTINGS: LearnerSettings = {
-  audioOn: false,
-  readAlong: 'OFF',
+  audioOn: true,
+  readAlong: 'WORD',
   voice: '',
   speed: 1,
+  startDelay: 1,
   access: 'STANDARD',
 };
 
 /** A speech engine. `speak` resolves when the utterance ends or is cancelled. */
 export interface SpeechBackend {
-  speak(segment: Segment, opts: { voice: string; speed: number }): Promise<void>;
+  speak(
+    segment: Segment,
+    opts: {
+      voice: string;
+      speed: number;
+      /** Called with each word's character offsets in the segment, where timings exist. */
+      onWord?: (from: number, to: number) => void;
+    },
+  ): Promise<void>;
   pause(): void;
   resume(): void;
   cancel(): void;

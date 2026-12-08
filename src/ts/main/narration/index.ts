@@ -6,7 +6,7 @@ export { Narrator, type NarratorState } from './narrator';
 export { createWebSpeechBackend, listVoices } from './webSpeechBackend';
 export { audioNeeded } from './audioNeeded';
 export { parseCourseType, activeCourseType } from './courseType';
-export { findSentenceRange, markSentence, HIGHLIGHT_NAME } from './highlight';
+export { findSentenceRange, markSentence, markWord, readAlongTarget, HIGHLIGHT_NAME, WORD_HIGHLIGHT_NAME } from './highlight';
 export { parseCourseOverrides, courseOverrides } from './overrides';
 export { applySpokenForms } from './applySpokenForms';
 export { createClipBackend, splitOption, type VoiceManifest } from './clipBackend';

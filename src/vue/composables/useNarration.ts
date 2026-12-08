@@ -14,7 +14,7 @@ import { COURSE_NAME } from '../../ts/main/dataaccess/webstorage/webStorage';
 
 /**
  * The shared narrator and learner settings (PRD-014, PRD-018). Settings are
- * reactive and persisted locally; with audio off (the default) nothing is
+ * reactive and persisted locally; with audio off nothing is
  * created, loaded or spoken.
  */
 const settings = reactive<LearnerSettings>(loadSettings(localStorage));

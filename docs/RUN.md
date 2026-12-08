@@ -380,3 +380,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Owner listens (T-920); then decide on merging `feat/023-voice-packs`.
 
 ---
+
+## 2026-12-09 | SpoonFeeder | 023-voice-packs
+
+**What changed:** Start silence setting; read aloud on and word read-along by default, with word timings (`voice/align.py`) and answer highlighting; top-of-screen scoreboard; gap-fill layout; tables on choice slides; timeline overview labels; autoplay handling.
+**Blocked:** Nothing.
+**Next session:** Owner to decide whether instruction questions count towards the score.
+
+---

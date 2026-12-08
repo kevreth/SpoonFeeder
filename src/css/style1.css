@@ -434,3 +434,8 @@ td.sum-answer img {
 .sf-slide-surface:has(.sf-stage--on) {
   max-width: min(960px, 94vw);
 }
+
+/* Tables loaded by `html=<file>` sit centred, like the text around them. */
+.sf-slide-surface [id^='html'] table {
+  margin-inline: auto;
+}

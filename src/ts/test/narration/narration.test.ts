@@ -35,7 +35,7 @@ class FakeBackend implements SpeechBackend {
     this.pending.splice(0).forEach((r) => r());
   }
 }
-const on = (extra: Partial<LearnerSettings> = {}) => () => ({ ...DEFAULT_SETTINGS, audioOn: true, ...extra });
+const on = (extra: Partial<LearnerSettings> = {}) => () => ({ ...DEFAULT_SETTINGS, audioOn: true, startDelay: 0, ...extra });
 const tick = () => new Promise((r) => setTimeout(r, 0));
 
 describe('segments', () => {
@@ -80,7 +80,7 @@ describe('spoken form', () => {
 describe('settings', () => {
   it('defaults to audio off and STANDARD', () => {
     expect(parseSettings(null)).toEqual(DEFAULT_SETTINGS);
-    expect(DEFAULT_SETTINGS.audioOn).toBe(false);
+    expect(DEFAULT_SETTINGS).toMatchObject({ audioOn: true, readAlong: 'WORD' });
   });
   it('rejects invalid stored values', () => {
     const s = parseSettings(JSON.stringify({ access: 'X', speed: 9, readAlong: 'Q', audioOn: 'y' }));
@@ -140,7 +140,7 @@ describe('Narrator', () => {
   });
   it('is silent when audio is off or no backend', async () => {
     const b = new FakeBackend();
-    await new Narrator(b, () => DEFAULT_SETTINGS).onSlide({ type: 'info', txt: 'Hi.' });
+    await new Narrator(b, () => ({ ...DEFAULT_SETTINGS, audioOn: false })).onSlide({ type: 'info', txt: 'Hi.' });
     await new Narrator(null, on()).onSlide({ type: 'info', txt: 'Hi.' });
     expect(b.spoken).toEqual([]);
   });
@@ -256,7 +256,7 @@ describe('audio follows ADR-032', () => {
   const slide = { type: 'info', txt: 'Hi.' };
   const spoken = async (settings: Partial<LearnerSettings>, type: 'ADULT' | 'CHILD') => {
     const b = new FakeBackend();
-    const n = new Narrator(b, () => ({ ...DEFAULT_SETTINGS, ...settings }), () => type);
+    const n = new Narrator(b, () => ({ ...DEFAULT_SETTINGS, startDelay: 0, ...settings }), () => type);
     void n.onSlide(slide);
     await tick();
     return b.spoken.length;

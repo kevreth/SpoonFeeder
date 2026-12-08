@@ -52,7 +52,14 @@ export default {
     crs: '课程',
     unt: '单位',
     les: '课',
-    mod: '模块'
+    mod: '模块',
+    help: '数字说明',
+    helpLevels: '依次为课程、单位、课和模块，显示你当前所在的模块及其所属部分。',
+    helpPosition: '序号：例如 1/4 表示四个中的第一个。课程没有序号，只显示正确率和完成率。',
+    helpScore: '正确率（第一个百分比），即已回答问题中答对的比例。',
+    helpComplete: '完成率（第二个百分比），即已学过的比例。',
+    helpWhen: '记分栏在每道题后更新。短横线表示暂无数据。',
+    close: '关闭'
   },
   settingsContent: {
     title: '设置',

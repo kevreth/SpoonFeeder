@@ -1,6 +1,6 @@
 import { READ_ALONG_VALUES, type CourseOverrides } from './types';
 
-const ALLOWED = ['audio_on', 'read_along', 'voice', 'speed'];
+const ALLOWED = ['audio_on', 'read_along', 'voice', 'speed', 'start_delay'];
 
 /**
  * Read the optional `narration:` map from course.yml. Every learner setting
@@ -34,6 +34,11 @@ export function parseCourseOverrides(value: unknown, courseName: string): Course
   if (v.speed !== undefined) {
     if (typeof v.speed !== 'number' || v.speed < 0.5 || v.speed > 2) fail('speed must be a number from 0.5 to 2');
     out.speed = v.speed as number;
+  }
+  if (v.start_delay !== undefined) {
+    if (typeof v.start_delay !== 'number' || v.start_delay < 0 || v.start_delay > 10)
+      fail('start_delay must be a number of seconds from 0 to 10');
+    out.startDelay = v.start_delay as number;
   }
   return out;
 }

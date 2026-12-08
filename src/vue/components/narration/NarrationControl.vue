@@ -70,6 +70,19 @@
             aria-label="Speed"
             data-cy="setting-speed"
           />
+          <div v-if="!silentAccess">
+            <div class="text-caption">Silence before reading: {{ settings.startDelay }} s</div>
+            <q-slider
+              v-model="settings.startDelay"
+              :min="0"
+              :max="5"
+              :step="0.5"
+              label
+              :label-value="`${settings.startDelay} s`"
+              aria-label="Silence before reading, in seconds"
+              data-cy="setting-start-delay"
+            />
+          </div>
           <q-select
             v-model="settings.access"
             :options="ACCESS"

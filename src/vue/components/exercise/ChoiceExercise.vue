@@ -1,5 +1,5 @@
 <template>
-  <div class="sf-choice" data-cy="choice-exercise">
+  <div ref="rootEl" class="sf-choice" data-cy="choice-exercise">
     <div class="sf-question" v-html="slide.txt"></div>
 
     <div class="sf-options">
@@ -43,6 +43,7 @@
 import { ref, computed, onMounted } from 'vue';
 import { isEqual } from 'lodash';
 import ContinueButton from './ContinueButton.vue';
+import { activateScripts } from '../../../ts/main/dom/sfLoad';
 import { processOptions } from '../../../ts/utils/processOptions';
 import { evaluateAnswer, postRender } from '../../mediator';
 import type { SlideInterface, AnswerType } from '../../mediator';
@@ -66,6 +67,7 @@ const emit = defineEmits<{
 const options = computed<string[]>(() => (props.slide.o ?? []) as string[]);
 const displayOptions = computed(() => processOptions(options.value));
 
+const rootEl = ref<HTMLElement | null>(null);
 const answered = ref(false);
 const correct = ref(false);
 const selected = ref<Set<number>>(new Set());
@@ -136,6 +138,8 @@ function restore(): void {
 
 onMounted(() => {
   if (props.restored) restore();
+  // Tables and other `html=<file>` content load through an inline script.
+  if (rootEl.value) activateScripts(rootEl.value);
   postRender(document);
 });
 </script>

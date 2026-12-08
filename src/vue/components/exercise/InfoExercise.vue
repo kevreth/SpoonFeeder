@@ -29,6 +29,7 @@ import { ref, computed, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
 import ContinueButton from './ContinueButton.vue';
 import { postRender } from '../../mediator';
+import { activateScripts } from '../../../ts/main/dom/sfLoad';
 import type { SlideInterface, AnswerType } from '../../mediator';
 
 const props = withDefaults(
@@ -48,23 +49,10 @@ const { t } = useI18n();
 const trail = computed(() => props.slide.trail ?? []);
 const contentEl = ref<{ $el: HTMLElement } | null>(null);
 
-// `v-html` does not execute embedded script tags. Course-content directives
-// like `html=<file>` expand to a div plus an inline `sfLoad(...)` script
-// (course content — see adoc2html / PRD-002). Re-create each embedded script
-// element so it runs, matching the legacy jQuery-append behaviour.
-function runEmbeddedScripts(root: HTMLElement): void {
-  root.querySelectorAll('script').forEach((old) => {
-    const script = document.createElement('script');
-    for (const attr of Array.from(old.attributes))
-      script.setAttribute(attr.name, attr.value);
-    script.textContent = old.textContent;
-    old.replaceWith(script);
-  });
-}
-
 onMounted(() => {
   const root = contentEl.value?.$el;
-  if (root) runEmbeddedScripts(root);
+  // `html=<file>` content is a div plus an inline `sfLoad(...)` script.
+  if (root) activateScripts(root);
   postRender(document);
   // Info slides require no answer (immediateConclusion). Emit on mount so the
   // host records the save (cont=false) exactly as the legacy conclude path did.

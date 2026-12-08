@@ -43,3 +43,4 @@ VOICE_PYTHON ?= python3
 voice:
 	VOICE_EXPORT=$(VOICE_COURSE) npx vitest run src/ts/test/narration/voiceExport.test.ts
 	$(VOICE_PYTHON) voice/generate.py $(VOICE_COURSE)
+	$(VOICE_PYTHON) voice/align.py $(VOICE_COURSE)

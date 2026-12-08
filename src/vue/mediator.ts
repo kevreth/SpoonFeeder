@@ -10,6 +10,7 @@ export {
 } from '../ts/main/course/index';
 export type { Crumb, SectionRange } from '../ts/main/course/index';
 export { COURSE_NAME, SaveData, TRANSITION, getCourseListing, setCourseListing } from '../ts/main/dataaccess/index';
+export { navSummary } from '../ts/main/course/section/navSummary';
 export { Score, switchCourse, Json, MUTE, evaluate, showSlides } from '../ts/main/quiz/index';
 export { evaluateAnswer } from '../ts/main/quiz/evaluateAnswer';
 export { postRender, canonicalizeColumns, buildBowtieAnswer } from '../ts/main/slidetype/index';

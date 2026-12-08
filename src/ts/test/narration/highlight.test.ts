@@ -44,7 +44,8 @@ describe('markSentence', () => {
     const el = root('<p>Read this.</p>');
     expect(markSentence(el, 'Read this.', reg, H)).toBe(true);
     expect(markSentence(el, null, reg, H)).toBe(false);
-    expect(calls).toEqual([`delete:${HIGHLIGHT_NAME}`, `set:${HIGHLIGHT_NAME}`, `delete:${HIGHLIGHT_NAME}`]);
+    const clear = [`delete:${HIGHLIGHT_NAME}`, 'delete:sf-read-word'];
+    expect(calls).toEqual([...clear, `set:${HIGHLIGHT_NAME}`, ...clear]);
   });
   it('does nothing where the API is missing', () => {
     expect(markSentence(root('<p>x</p>'), 'x', undefined, undefined)).toBe(false);
@@ -58,7 +59,7 @@ describe('markSentence', () => {
 describe('Narrator.onSegment', () => {
   it('reports each segment and null at the end', async () => {
     const b: SpeechBackend = { speak: () => Promise.resolve(), pause() {}, resume() {}, cancel() {} };
-    const n = new Narrator(b, () => ({ ...DEFAULT_SETTINGS, audioOn: true }));
+    const n = new Narrator(b, () => ({ ...DEFAULT_SETTINGS, audioOn: true, startDelay: 0 }));
     const seen: Array<string | null> = [];
     n.onSegment((s: Segment | null) => seen.push(s?.text ?? null));
     await n.onSlide({ type: 'info', txt: 'One. Two.' });

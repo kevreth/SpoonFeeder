@@ -3,14 +3,34 @@ import type { Segment, SpeechBackend } from './types';
 /** The pack's text file: written segment text to clip file name (ADR-032). */
 export interface VoiceManifest {
   clips: Record<string, string>;
+  /** Per text: [from, to, start, end] of each word; offsets in the text, seconds in the clip. */
+  words?: Record<string, Array<[number, number, number, number]>>;
 }
 
 export interface ClipPlayer {
   playbackRate: number;
+  currentTime?: number;
   onended: unknown;
   onerror: unknown;
   play(): Promise<void>;
   pause(): void;
+}
+
+/** Report each word once as the clip reaches it. */
+function wordTicker(
+  words: Array<[number, number, number, number]> | undefined,
+  onWord: ((from: number, to: number) => void) | undefined,
+): ((seconds: number) => void) | undefined {
+  if (!words || !onWord) return undefined;
+  let last = -1;
+  return (seconds) => {
+    let i = last;
+    while (i + 1 < words.length && (words[i + 1] as number[])[2]! <= seconds) i++;
+    if (i === last) return;
+    last = i;
+    const [from, to] = words[i] as [number, number, number, number];
+    onWord(from, to);
+  };
 }
 
 /** Options are shown shuffled, so the number and the answer are separate clips. */
@@ -78,10 +98,13 @@ export function createClipBackend(
   }
 
   /** `ok` when the clip ended or was cancelled; `blocked` by autoplay rules; else `failed`. */
-  function play(src: string, speed: number): Promise<'ok' | 'blocked' | 'failed'> {
+  function play(src: string, speed: number, tick?: (seconds: number) => void): Promise<'ok' | 'blocked' | 'failed'> {
     return new Promise((resolve) => {
       const player = makePlayer(src);
+      // `timeupdate` fires only a few times a second, too coarse for words.
+      const timer = tick ? setInterval(() => tick(player.currentTime ?? 0), 40) : undefined;
       const finish = (result: 'ok' | 'blocked' | 'failed') => {
+        clearInterval(timer);
         if (current?.player === player) current = null;
         resolve(result);
       };
@@ -102,14 +125,18 @@ export function createClipBackend(
       const files = splitOption(seg).map((t) => manifest?.clips[t]);
       if (files.every((f) => f !== undefined)) {
         let ok = true;
-        for (const file of files) {
+        const parts = splitOption(seg);
+        for (const [i, file] of files.entries()) {
+          // Words are timed per clip; an option's number is not on screen.
+          const shown = i === parts.length - 1;
+          const tick = shown ? wordTicker(manifest?.words?.[parts[i] as string], opts.onWord) : undefined;
           const src = `voice-packs/${course}/${file}`;
-          let result = await play(src, opts.speed);
+          let result = await play(src, opts.speed, tick);
           // The clip exists: wait to be allowed rather than use the device voice.
           if (result === 'blocked' && mine === generation) {
             await interaction();
             if (mine !== generation) return;
-            result = await play(src, opts.speed);
+            result = await play(src, opts.speed, tick);
           }
           if (mine !== generation) return;
           ok = result === 'ok';

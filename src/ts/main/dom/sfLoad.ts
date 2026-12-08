@@ -11,7 +11,8 @@
  * `<script>` elements in the loaded fragment are executed.
  */
 
-function activateScripts(root: HTMLElement): void {
+/** `v-html` and `innerHTML` do not run scripts; re-create each so it runs. */
+export function activateScripts(root: HTMLElement): void {
   root.querySelectorAll('script').forEach((old) => {
     const script = document.createElement('script');
     for (const attr of Array.from(old.attributes))

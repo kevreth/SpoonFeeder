@@ -37,13 +37,13 @@ An image option is named from its file name ("school-bus.png" is "school bus").
 
 ## Settings
 
-`LearnerSettings`: `audioOn` (default off), `readAlong`, `voice`, `speed` (0.5 to 2), `access`. They are stored locally under `narrationSettings`; invalid stored values fall back to defaults. `effectiveSettings` applies course overrides on top, for every field except `access`.
+`LearnerSettings`: `audioOn` (default on), `readAlong` (default `WORD`), `voice`, `speed` (0.5 to 2), `startDelay` (seconds of silence before a new slide is read; default 1, 0 to 10; not applied to replay or answer explanations), `access`. They are stored locally under `narrationSettings`; invalid stored values fall back to defaults. `effectiveSettings` applies course overrides on top, for every field except `access`.
 
 `parseCourseType` reads `course_type` from `course.yml` (default `ADULT`) and fails naming the course on an unknown value. `audioNeeded(type, access, audioOn)` implements the ADR-032 table.
 
 ## Course overrides
 
-An optional `narration:` map in `course.yml` may set `audio_on`, `read_along`, `voice` and `speed`. `parseCourseOverrides` validates it at load and fails naming the course on `access`, an unknown key or a bad value. The overrides are held in `courseOverrides` and applied by `effectiveSettings`.
+An optional `narration:` map in `course.yml` may set `audio_on`, `read_along`, `voice`, `speed` and `start_delay`. `parseCourseOverrides` validates it at load and fails naming the course on `access`, an unknown key or a bad value. The overrides are held in `courseOverrides` and applied by `effectiveSettings`.
 
 ## Backend interface
 
