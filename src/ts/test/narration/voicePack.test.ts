@@ -116,3 +116,60 @@ describe('clip backend', () => {
     expect(played.length).toBe(2); // first play, then its resume
   });
 });
+
+describe('clip backend when the browser blocks autoplay', () => {
+  const blockedOnce = (played: string[]) => {
+    let blocked = true;
+    return (src: string) => ({
+      playbackRate: 1,
+      onended: null as null | (() => void),
+      onerror: null,
+      pause: () => undefined,
+      play() {
+        if (blocked) {
+          blocked = false;
+          return Promise.reject(Object.assign(new Error('blocked'), { name: 'NotAllowedError' }));
+        }
+        played.push(src);
+        queueMicrotask(() => this.onended?.());
+        return Promise.resolve();
+      },
+    });
+  };
+  const tick = () => new Promise((r) => setTimeout(r, 0));
+
+  it('waits for the learner to interact, never using the device voice', async () => {
+    const f = fallback();
+    const played: string[] = [];
+    let gesture = () => {};
+    const b = createClipBackend(f, () => 'x', () => Promise.resolve(manifest), blockedOnce(played), (go) => {
+      gesture = go;
+      return () => undefined;
+    });
+    const p = b.speak(seg('Hello.'), opts);
+    await tick();
+    expect(played).toEqual([]);
+    gesture();
+    await p;
+    expect(played).toEqual(['voice-packs/x/a.mp3']);
+    expect(f.speak).not.toHaveBeenCalled();
+  });
+
+  it('cancel ends the wait and stops listening; the default listens on the document', async () => {
+    const played: string[] = [];
+    const stop = vi.fn();
+    const b = createClipBackend(fallback(), () => 'x', () => Promise.resolve(manifest), blockedOnce(played), () => stop);
+    const p = b.speak(seg('Hello.'), opts);
+    await tick();
+    b.cancel();
+    await p;
+    expect(stop).toHaveBeenCalled();
+    expect(played).toEqual([]);
+    const c = createClipBackend(fallback(), () => 'x', () => Promise.resolve(manifest), blockedOnce(played));
+    const q = c.speak(seg('Hello.'), opts);
+    await tick();
+    document.dispatchEvent(new Event('pointerdown'));
+    await q;
+    expect(played.length).toBe(1);
+  });
+});
