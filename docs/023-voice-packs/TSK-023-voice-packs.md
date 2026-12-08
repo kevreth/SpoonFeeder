@@ -17,7 +17,7 @@ status: "In Progress"
 - [x] **T-030** Clip list through the course loader; `make voice`; generator
 - [x] **T-040** Clip backend with on-device fallback; wire into the app
 - [x] **T-050** Serve packs in dev and copy them into web builds
-- [ ] **T-060** Generate the `history` pack
+- [x] **T-060** Generate the `history` pack (97 clips, 342 s of audio, 2.5 MB)
 
 ## Validation
 

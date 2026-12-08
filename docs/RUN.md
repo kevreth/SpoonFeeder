@@ -372,3 +372,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Author a first course of one of the new types, or build voice packs.
 
 ---
+
+## 2026-12-08 | SpoonFeeder aaaadc7 | 023-voice-packs
+
+**What changed:** Narration plays Qwen3-TTS voice packs; the `history` pack was generated (97 clips, 342 s, 2.5 MB).
+**Blocked:** Nothing.
+**Next session:** Owner listens (T-920); then decide on merging `feat/023-voice-packs`.
+
+---
