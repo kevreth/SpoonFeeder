@@ -63,7 +63,7 @@ export default {
     help: 'What the numbers mean',
     helpLevels: 'CRS is the course, UNT the unit, LSN the lesson and MOD the module. They describe the module you are in and what contains it.',
     helpPosition: 'Position: which one it is, so 1/4 is the first of four. CRS has no position, so it shows only score and completion.',
-    helpScore: 'Score (the first percentage): the share of answered questions you got right.',
+    helpScore: 'Score (the first percentage): the share of answered exercise questions you got right. Questions asked during instruction do not count.',
     helpComplete: 'Completion (the second percentage): how much of it you have been through.',
     helpWhen: 'The scoreboard updates after every question. A dash means there is nothing to show yet.',
     close: 'Close',

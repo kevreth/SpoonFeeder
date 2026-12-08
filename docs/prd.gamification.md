@@ -104,6 +104,7 @@ Removing transitional slides changes the flat slide array, which shifts review b
 ### 3.2 SumNavigation Widget
 A persistent widget displayed continuously in the top-left corner of the screen.
 
+- **Score counts exercise questions only**; instruction questions are unscored (owner, 2026-12-09)
 - **Updates after every question** (owner, 2026-12-09), showing the module the learner is in and what contains it; the pulse still marks scope completion
 - **Displays dashes** until the first scope is completed
 - **Content:** ordinal position (e.g. "Unit 2 of 5"), score, and completion at course, unit, lesson, and module levels
