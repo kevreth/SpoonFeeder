@@ -39,6 +39,6 @@ describe('no audio files in the repository (PRD-018 T-470)', () => {
   // The two answer-feedback chimes under public/resources/audio are not narration.
   it('tracks no narration clips or course audio', () => {
     const files = execSync('git ls-files', { encoding: 'utf8' }).split('\n');
-    expect(files.filter((f) => !f.startsWith('public/resources/audio/') && /\.(mp3|ogg|opus|wav|m4a|aac|flac)$/i.test(f))).toEqual([]);
+    expect(files.filter((f) => !f.startsWith('public/resources/audio/') && !/^voice\/narrators\/[^/]+\/reference\.wav$/.test(f) && /\.(mp3|ogg|opus|wav|m4a|aac|flac)$/i.test(f))).toEqual([]);
   });
 });

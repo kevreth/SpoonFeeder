@@ -1,6 +1,7 @@
 import { reactive, watch } from 'vue';
 import {
   Narrator,
+  createClipBackend,
   createWebSpeechBackend,
   effectiveSettings,
   loadSettings,
@@ -9,6 +10,7 @@ import {
   courseOverrides,
   type LearnerSettings,
 } from '../../ts/main/narration';
+import { COURSE_NAME } from '../../ts/main/dataaccess/webstorage/webStorage';
 
 /**
  * The shared narrator and learner settings (PRD-014, PRD-018). Settings are
@@ -20,7 +22,7 @@ const settings = reactive<LearnerSettings>(loadSettings(localStorage));
 watch(settings, (s) => saveSettings(localStorage, { ...s }), { deep: true });
 
 const narrator = new Narrator(
-  createWebSpeechBackend(),
+  createClipBackend(createWebSpeechBackend(), () => COURSE_NAME.get() ?? ''),
   () => effectiveSettings({ ...settings }, courseOverrides.get()),
   () => activeCourseType.get(),
 );

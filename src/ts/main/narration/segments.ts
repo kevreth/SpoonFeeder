@@ -49,7 +49,8 @@ export function toSegments(
   const text = htmlToSpoken(html);
   if (!text) return [];
   const out: Segment[] = [];
-  const re = /[^.!?]+(?:[.!?]+|$)/g;
+  // A stop followed by a non-space (13.8) does not end a sentence.
+  const re = /(?:[^.!?]|[.!?](?=[^\s.!?]))+(?:[.!?]+|$)/g;
   let m: RegExpExecArray | null;
   while ((m = re.exec(text)) !== null) {
     const t = m[0].trim();

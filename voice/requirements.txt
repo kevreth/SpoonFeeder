@@ -1,0 +1,6 @@
+# Build machine only; the app ships clips, not the model (ADR-033).
+# Install torch from https://download.pytorch.org/whl/cpu when there is no GPU.
+qwen-tts==0.1.1
+soundfile
+torch
+torchaudio

@@ -1,0 +1,35 @@
+---
+title: "PRD-023: Generated Voice Packs — Qwen3-TTS Narration for Big History"
+repo: "spoonfeeder/SpoonFeeder"
+created: "2026-12-08"
+status: "Active"
+priority: "1 (on-device voice judged unacceptable)"
+---
+
+## Problem
+
+Narration (PRD-018) used the device's speech engine, which on the owner's machine is eSpeak: robotic and too fast.
+
+## Scope
+
+**In:** a generator for voice packs (ADR-032, ADR-033); a narrator voice for adult courses; playing clips in the app with on-device speech as fallback; written-to-spoken rules for units of time and gap numbers; the pack for the `history` course; web delivery.
+
+**Out:** a children's variant of the voice; other courses' packs; offline pre-download and download progress; packs for Android and Electron builds (they need a hosted URL); word-level read-along timings; hosting or deploying.
+
+## Design
+
+- `make voice VOICE_COURSE=<name> VOICE_PYTHON=<python>` lists the course's segments through the app's own loader, then generates missing clips into `voice-packs/<name>/` (git-ignored).
+- `manifest.json` maps each written segment text to a clip. Options are shuffled on screen, so "1." and the answer are separate clips.
+- The app fetches the manifest on first speech only, so audio off loads nothing. A missing pack or clip falls back to on-device speech.
+- The learner's speed sets the playback rate. The voice setting applies to the fallback only.
+- Web builds (SPA, PWA) copy `voice-packs/`; installed apps carry none (ADR-032).
+
+## Success Criteria
+
+- Every segment of `history` has a clip, and the app plays it when audio is on.
+- Editing one sentence regenerates only that clip.
+- The owner accepts the narration by ear.
+
+## Testing
+
+Unit tests for the spoken-form rules, the clip list, and the clip player (playback, fallback, cancel). An end-to-end check that a clip is requested with audio on. Listening is manual.

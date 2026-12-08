@@ -75,3 +75,4 @@ dashboard.html
 .qwen/*
 *.codex
 tsconfig.typecheck.tsbuildinfo
+voice-packs/

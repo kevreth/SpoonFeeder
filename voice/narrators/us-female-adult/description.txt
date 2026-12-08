@@ -1,0 +1,2 @@
+Model: Qwen3-TTS-12Hz-1.7B-VoiceDesign, float32, torch.manual_seed(1), language English
+Instruct: A 20-year-old American woman speaking General American English. Narrating a course for adult learners: clear, calm, confident and conversational, with understated interest, at a moderate pace.

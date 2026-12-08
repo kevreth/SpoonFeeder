@@ -2,6 +2,9 @@ import { audioNeeded } from './audioNeeded';
 import { explanationForm, spokenForm, type SpeakableSlide } from './spoken';
 import type { CourseType, LearnerSettings, Segment, SpeechBackend } from './types';
 
+export const VERDICT_TEXT = { right: 'Correct.', wrong: 'Incorrect.' };
+export const PROMPT_TEXT = 'Press Continue to go on.';
+
 export type NarratorState = 'idle' | 'speaking' | 'paused';
 
 /**
@@ -89,9 +92,9 @@ export class Narrator {
   onAnswer(slide: SpeakableSlide, correct: boolean): Promise<void> {
     const audio = this.getSettings().access === 'AUDIO';
     const segs: Segment[] = [];
-    if (audio) segs.push({ text: correct ? 'Correct.' : 'Incorrect.', role: 'verdict', start: -1, end: -1 });
+    if (audio) segs.push({ text: correct ? VERDICT_TEXT.right : VERDICT_TEXT.wrong, role: 'verdict', start: -1, end: -1 });
     if (!correct) segs.push(...explanationForm(slide));
-    if (audio) segs.push({ text: 'Press Continue to go on.', role: 'prompt', start: -1, end: -1 });
+    if (audio) segs.push({ text: PROMPT_TEXT, role: 'prompt', start: -1, end: -1 });
     return this.speak(segs);
   }
 

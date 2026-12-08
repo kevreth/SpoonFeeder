@@ -56,3 +56,11 @@ An optional `narration:` map in `course.yml` may set `audio_on`, `read_along`, `
 ## Not built yet
 
 Voice packs and the clip backend, word timings, word-level read-along and the wrapping fallback where the CSS Custom Highlight API is missing, the `LANGUAGE` instruction-language setting, and the platform checks on Android and Electron. They are listed as open in `TSK-014` and `TSK-018`.
+
+## Voice packs (PRD-023, ADR-033)
+
+- Generate: `make voice VOICE_COURSE=history VOICE_PYTHON=/path/to/venv/bin/python` (packages in `voice/requirements.txt`; set `HF_HOME` to choose where models are stored). A CPU needs about ten times the audio length.
+- Output: `voice-packs/<course>/` with `manifest.json` (written segment text to MP3), not committed.
+- Written-to-spoken rules: `src/ts/main/narration/pronounce.ts`. Changing a rule or a sentence regenerates only the affected clips.
+- Playback: `clipBackend.ts`; missing pack or clip falls back to on-device speech.
+- Narrator: `voice/narrators/us-female-adult/` (reference recording, its exact words, design description).

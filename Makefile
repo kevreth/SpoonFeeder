@@ -35,3 +35,11 @@ test:
 
 serve:
 	quasar dev
+
+# Narration clips for one course (PRD-023). Needs voice/requirements.txt in
+# the environment of VOICE_PYTHON.
+VOICE_COURSE ?= history
+VOICE_PYTHON ?= python3
+voice:
+	VOICE_EXPORT=$(VOICE_COURSE) npx vitest run src/ts/test/narration/voiceExport.test.ts
+	$(VOICE_PYTHON) voice/generate.py $(VOICE_COURSE)

@@ -14,6 +14,9 @@ const fs = require('fs');
 
 const coursesDir = path.resolve(__dirname, 'src/courses');
 const libDir = path.resolve(__dirname, 'lib');
+// Generated narration clips (PRD-023): not committed, hosted next to the web app.
+const voiceDir = path.resolve(__dirname, 'voice-packs');
+let bundleVoice = false;
 
 function copyDirSync(src, dest) {
   fs.mkdirSync(dest, { recursive: true });
@@ -33,6 +36,16 @@ const coursesPlugin = {
     outDir = config.build.outDir;
   },
   configureServer(server) {
+    server.middlewares.use('/voice-packs', (req, res) => {
+      const filePath = path.join(voiceDir, path.normalize(decodeURIComponent((req.url || '/').split('?')[0])));
+      if (!filePath.startsWith(voiceDir) || !fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
+        res.statusCode = 404;
+        res.end();
+        return;
+      }
+      res.setHeader('Content-Type', filePath.endsWith('.mp3') ? 'audio/mpeg' : 'application/json');
+      fs.createReadStream(filePath).pipe(res);
+    });
     server.middlewares.use('/courses', (req, res, next) => {
       const filePath = path.join(
         coursesDir,
@@ -49,6 +62,8 @@ const coursesPlugin = {
     });
   },
   closeBundle() {
+    if (outDir && bundleVoice && fs.existsSync(voiceDir))
+      copyDirSync(voiceDir, path.join(outDir, 'voice-packs'));
     if (outDir) {
       copyDirSync(coursesDir, path.join(outDir, 'courses'));
       copyDirSync(coursesDir, path.join(outDir, 'src', 'courses'));
@@ -57,7 +72,9 @@ const coursesPlugin = {
   },
 };
 
-module.exports = configure(function (/* ctx */) {
+module.exports = configure(function (ctx) {
+  // Installed apps of ADULT courses carry no audio (ADR-032).
+  bundleVoice = ctx.modeName === 'spa' || ctx.modeName === 'pwa';
   return {
     supportTS: true,
     eslint: {
