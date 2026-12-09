@@ -29,8 +29,11 @@ export function parseSettings(raw: string | null): LearnerSettings {
   const speed = typeof obj.speed === 'number' && obj.speed >= 0.5 && obj.speed <= 2 ? obj.speed : d.speed;
   const startDelay =
     typeof obj.startDelay === 'number' && obj.startDelay >= 0 && obj.startDelay <= 10 ? obj.startDelay : d.startDelay;
+  const highlightLead =
+    typeof obj.highlightLead === 'number' && Math.abs(obj.highlightLead) <= 0.5 ? obj.highlightLead : d.highlightLead;
   return {
     startDelay,
+    highlightLead,
     audioOn: typeof obj.audioOn === 'boolean' ? obj.audioOn : d.audioOn,
     readAlong: READ_ALONG_VALUES.includes(obj.readAlong as never) ? (obj.readAlong as LearnerSettings['readAlong']) : d.readAlong,
     voice: typeof obj.voice === 'string' ? obj.voice : d.voice,

@@ -33,13 +33,20 @@ function wordTicker(
   };
 }
 
+/** A pack phrase long enough to judge highlight timing by, or null without timings. */
+export function syncPhrase(manifest: VoiceManifest): string | null {
+  const timed = Object.entries(manifest.words ?? {});
+  const fits = timed.find(([, words]) => words.length >= 5 && words.length <= 10);
+  return (fits ?? timed[0])?.[0] ?? null;
+}
+
 /** Options are shown shuffled, so the number and the answer are separate clips. */
 export function splitOption(seg: Segment): string[] {
   const m = seg.role === 'option' ? /^(\d+\.) (.+)$/.exec(seg.text) : null;
   return m ? [m[1] as string, m[2] as string] : [seg.text];
 }
 
-async function fetchManifest(url: string): Promise<VoiceManifest> {
+export async function fetchManifest(url: string): Promise<VoiceManifest> {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`${res.status} ${url}`);
   return (await res.json()) as VoiceManifest;
@@ -101,10 +108,16 @@ export function createClipBackend(
   function play(src: string, speed: number, tick?: (seconds: number) => void): Promise<'ok' | 'blocked' | 'failed'> {
     return new Promise((resolve) => {
       const player = makePlayer(src);
-      // `timeupdate` fires only a few times a second, too coarse for words.
-      const timer = tick ? setInterval(() => tick(player.currentTime ?? 0), 40) : undefined;
+      // `timeupdate` fires only a few times a second, too coarse for words, so
+      // the clock is read before each screen refresh.
+      let frame: number | undefined;
+      const watch = () => {
+        tick?.(player.currentTime ?? 0);
+        frame = requestAnimationFrame(watch);
+      };
+      if (tick) frame = requestAnimationFrame(watch);
       const finish = (result: 'ok' | 'blocked' | 'failed') => {
-        clearInterval(timer);
+        if (frame !== undefined) cancelAnimationFrame(frame);
         if (current?.player === player) current = null;
         resolve(result);
       };
@@ -129,7 +142,9 @@ export function createClipBackend(
         for (const [i, file] of files.entries()) {
           // Words are timed per clip; an option's number is not on screen.
           const shown = i === parts.length - 1;
-          const tick = shown ? wordTicker(manifest?.words?.[parts[i] as string], opts.onWord) : undefined;
+          const ticker = shown ? wordTicker(manifest?.words?.[parts[i] as string], opts.onWord) : undefined;
+          // The lead is in real seconds; the clip's clock runs at `speed`.
+          const tick = ticker && ((seconds: number) => ticker(seconds + (opts.lead ?? 0) * opts.speed));
           const src = `voice-packs/${course}/${file}`;
           let result = await play(src, opts.speed, tick);
           // The clip exists: wait to be allowed rather than use the device voice.

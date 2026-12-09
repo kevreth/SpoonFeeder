@@ -388,3 +388,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Owner to decide whether instruction questions count towards the score.
 
 ---
+
+## 2026-12-09 | SpoonFeeder | 023-voice-packs
+
+**What changed:** Read-along on unit, lesson and module titles; adjustable highlight timing (default 0.15 s ahead) with a Sync test in narration settings; word clock read every screen refresh; readable narration and review dialogs.
+**Blocked:** Nothing.
+**Next session:** Check the Sync panel and the end-of-lesson and resume review prompts on screen.
+
+---

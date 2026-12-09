@@ -327,4 +327,38 @@ function close(): void {
   background: rgba(0, 191, 255, 0.1);
   border-color: rgba(0, 191, 255, 0.6);
 }
+
+/* Match the narration panel: readable text and visible boundaries. */
+.review-menu-box {
+  background: var(--sf-color-surface);
+  border-color: var(--sf-color-primary);
+}
+.review-menu-title,
+.review-scope-label {
+  color: var(--sf-color-on-surface);
+}
+.review-menu-close,
+.review-menu-loading,
+.review-menu-empty,
+.review-scope-score {
+  color: #b8bccb;
+}
+.review-scope-row,
+.review-scope-row:last-child {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  padding: 0.75rem;
+  text-align: left;
+}
+.review-scope-row.review-scope-locked {
+  border-style: dashed;
+}
+.review-scope-locked .review-scope-label,
+.review-lock-badge {
+  color: #8f94a8;
+}
+.review-scope-btn {
+  border-color: var(--sf-color-primary);
+  color: var(--sf-color-primary);
+}
 </style>

@@ -80,11 +80,12 @@ export class Narrator {
     for (const seg of segments) {
       if (my !== this.token) return;
       this.setCurrent(seg);
-      const { voice, speed } = this.getSettings();
+      const { voice, speed, highlightLead } = this.getSettings();
       try {
         await this.backend.speak(seg, {
           voice,
           speed,
+          lead: highlightLead,
           onWord: (from, to) => {
             if (my === this.token) this.wordListeners.forEach((fn) => fn(seg, from, to));
           },

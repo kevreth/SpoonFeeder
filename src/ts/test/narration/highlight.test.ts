@@ -19,6 +19,11 @@ describe('findSentenceRange', () => {
     const r = findSentenceRange(root('<p>First one. Second <b>bold</b> part.</p>'), 'Second bold part.');
     expect(r?.toString()).toBe('Second bold part');
   });
+  it('treats a line break as a space, as on unit, lesson and module titles', () => {
+    const el = root('<div>Unit 1:<br>Deep Time</div>');
+    const seg = toSegments('Unit 1:<br>Deep Time')[0] as Segment;
+    expect(findSentenceRange(el, seg.text)?.toString()).toBe('Unit 1:Deep Time');
+  });
   it('skips code, tables and marked spans', () => {
     const el = root('<p>Before</p><pre>secret code</pre><p>After</p>');
     expect(findSentenceRange(el, 'secret code')).toBeNull();

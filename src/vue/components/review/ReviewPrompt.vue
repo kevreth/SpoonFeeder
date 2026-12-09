@@ -170,4 +170,24 @@ const cumulativeQuestionLabel = computed(() => {
   font-style: italic;
   justify-content: flex-start;
 }
+
+/* Match the narration panel: readable text and visible boundaries. */
+.review-prompt-box {
+  background: var(--sf-color-surface);
+  border: 1px solid var(--sf-color-primary);
+}
+.review-prompt-eyebrow,
+.review-prompt-btn-count {
+  color: #b8bccb;
+}
+.review-prompt-btn--primary {
+  border: 1px solid var(--sf-color-primary);
+}
+.review-prompt-btn--secondary,
+.review-skip {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+.review-skip {
+  color: #b8bccb;
+}
 </style>

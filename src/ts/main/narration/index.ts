@@ -9,6 +9,6 @@ export { parseCourseType, activeCourseType } from './courseType';
 export { findSentenceRange, markSentence, markWord, readAlongTarget, HIGHLIGHT_NAME, WORD_HIGHLIGHT_NAME } from './highlight';
 export { parseCourseOverrides, courseOverrides } from './overrides';
 export { applySpokenForms } from './applySpokenForms';
-export { createClipBackend, splitOption, type VoiceManifest } from './clipBackend';
+export { createClipBackend, fetchManifest, splitOption, syncPhrase, type VoiceManifest } from './clipBackend';
 export { pronounce } from './pronounce';
 export { collectUtterances } from './utterances';

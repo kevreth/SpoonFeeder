@@ -15,12 +15,24 @@ interface Mapped {
 }
 
 function collect(root: Element): Mapped {
-  const walker = root.ownerDocument.createTreeWalker(root, 4 /* SHOW_TEXT */);
+  const walker = root.ownerDocument.createTreeWalker(root, 5 /* SHOW_ELEMENT | SHOW_TEXT */);
   let text = '';
   const map: Mapped['map'] = [];
   let prevSpace = true;
-  for (let n = walker.nextNode() as Text | null; n; n = walker.nextNode() as Text | null) {
-    if (n.parentElement?.closest(EXEMPT)) continue;
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (node.nodeName === 'BR') {
+      // A line break separates words. The space is never the first or last
+      // character of a match, so it can borrow the previous position.
+      const last = map[map.length - 1];
+      if (!prevSpace && last) {
+        text += ' ';
+        map.push(last);
+        prevSpace = true;
+      }
+      continue;
+    }
+    if (node.nodeType !== 3 /* TEXT_NODE */ || node.parentElement?.closest(EXEMPT)) continue;
+    const n = node as Text;
     const v = n.nodeValue ?? '';
     for (let i = 0; i < v.length; i++) {
       const space = /\s/.test(v[i] as string);
