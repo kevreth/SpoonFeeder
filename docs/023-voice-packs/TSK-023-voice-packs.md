@@ -2,7 +2,7 @@
 title: "TSK-023: Generated Voice Packs"
 prd: "PRD-023-voice-packs.md"
 created: "2026-12-08"
-status: "In Progress"
+status: "Done"
 ---
 
 ## Setup
@@ -23,4 +23,4 @@ status: "In Progress"
 
 - [x] **T-900** `make` and `yarn test:e2e` pass
 - [x] **T-910** `make pipeline` from `/workspace`; no open SpoonFeeder issues
-- [ ] **T-920** Owner listens to the course (`COURSE=history quasar dev`, Read aloud on)
+- [x] **T-920** Owner listens to the course (`COURSE=history quasar dev`, Read aloud on)

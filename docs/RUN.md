@@ -404,3 +404,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Owner listens (T-920).
 
 ---
+
+## 2026-12-09 | SpoonFeeder | 023-voice-packs
+
+**What changed:** The owner listened to the history course and accepted the narration (T-920). The voice-pack epic is complete.
+**Blocked:** Nothing.
+**Next session:** None for this epic.
+
+---

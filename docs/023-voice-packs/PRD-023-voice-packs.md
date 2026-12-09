@@ -2,7 +2,7 @@
 title: "PRD-023: Generated Voice Packs — Qwen3-TTS Narration for Big History"
 repo: "spoonfeeder/SpoonFeeder"
 created: "2026-12-08"
-status: "Active"
+status: "Complete"
 priority: "1 (on-device voice judged unacceptable)"
 ---
 
