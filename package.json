@@ -49,13 +49,13 @@
     "normalize.css": "8.0.1",
     "pinia": "4.1.0",
     "polyfill-library": "4.8.0",
-    "quasar": "2.19.3",
+    "quasar": "2.36.0",
     "typescript-eslint": "8.75.0",
     "vue": "3.5.47",
     "vue-draggable-plus": "^0.6.1",
     "vue-i18n": "11.4.27",
     "vue-router": "5.6.1",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@electron/packager": "^20.3.1",
@@ -81,14 +81,14 @@
     "autoprefixer": "10.7.1",
     "cypress": "16.5.1",
     "dependency-cruiser": "^18.9.1",
-    "electron": "^45.6.1",
+    "electron": "^45.6.2",
     "eslint": "10.16.0",
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-cypress": "7.2.1",
     "eslint-plugin-vue": "10.13.0",
     "jsdom": "29.1.1",
-    "knip": "^6.14.2",
-    "microdiff": "^1.5.0",
+    "knip": "^6.54.0",
+    "microdiff": "^1.6.0",
     "npm-check-updates": "22.2.9",
     "npm-run-all": "4.1.5",
     "postcss": "8.5.34",
@@ -99,7 +99,7 @@
     "typescript": "6.0.3",
     "vitest": "5.1.2",
     "vitest-mock-extended": "6.0.1",
-    "vue-eslint-parser": "^10.4.0",
+    "vue-eslint-parser": "^10.5.1",
     "vue-tsc": "3.4.1"
   },
   "engines": {
