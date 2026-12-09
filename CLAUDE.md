@@ -66,7 +66,7 @@ The codebase has a strict two-layer separation:
 - `course.yml` — metadata and structure
 - `slides/` — YAML slide definitions
 
-The `COURSE` env var (default: `"test"`) determines which course is loaded at build/dev time. The Quasar config (`quasar.config.cjs`) has a custom plugin that injects course content.
+The `COURSE` env var (default: `"test"`) determines which course is loaded at build/dev time. The Quasar config (`quasar.config.js`) has a custom plugin that injects course content.
 
 ## Key Data Flow
 

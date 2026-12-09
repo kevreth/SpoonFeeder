@@ -13,7 +13,8 @@
     "moduleResolution": "Node",
     "noImplicitThis": true,
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "#q-app": ["./node_modules/@quasar/app-vite/types/index.d.ts"]
     },
     "verbatimModuleSyntax": true,
     "resolveJsonModule": true,

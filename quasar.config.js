@@ -8,14 +8,14 @@
 // Configuration for your app
 // https://v2.quasar.dev/quasar-cli-vite/quasar-config-js
 
-const { configure } = require('quasar/wrappers');
-const path = require('path');
-const fs = require('fs');
+import { defineConfig } from '#q-app';
+import fs from 'node:fs';
+import path from 'node:path';
 
-const coursesDir = path.resolve(__dirname, 'src/courses');
-const libDir = path.resolve(__dirname, 'lib');
+const coursesDir = path.resolve(import.meta.dirname, 'src/courses');
+const libDir = path.resolve(import.meta.dirname, 'lib');
 // Generated narration clips (PRD-023): not committed, hosted next to the web app.
-const voiceDir = path.resolve(__dirname, 'voice-packs');
+const voiceDir = path.resolve(import.meta.dirname, 'voice-packs');
 let bundleVoice = false;
 
 function copyDirSync(src, dest) {
@@ -72,7 +72,7 @@ const coursesPlugin = {
   },
 };
 
-module.exports = configure(function (ctx) {
+export default defineConfig(function (ctx) {
   // Installed apps of ADULT courses carry no audio (ADR-032).
   bundleVoice = ctx.modeName === 'spa' || ctx.modeName === 'pwa';
   return {
@@ -113,6 +113,11 @@ module.exports = configure(function (ctx) {
 
     // Full list of options: https://v2.quasar.dev/quasar-cli-vite/quasar-config-js#build
     build: {
+      // app-vite 3 no longer provides the `src` alias that app-vite 2 did;
+      // components import assets as 'src/img/...'.
+      alias: {
+        src: path.resolve(import.meta.dirname, 'src'),
+      },
       rawDefine: {
         'import.meta.env.DEFAULT_COURSE': JSON.stringify(
           process.env.COURSE || 'test',

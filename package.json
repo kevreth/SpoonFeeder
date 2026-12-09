@@ -61,7 +61,7 @@
     "@electron/packager": "^20.3.1",
     "@eslint/js": "10.0.1",
     "@intlify/vite-plugin-vue-i18n": "7.0.0",
-    "@quasar/app-vite": "2.6.1",
+    "@quasar/app-vite": "3.10.4",
     "@rushstack/eslint-patch": "1.16.1",
     "@stryker-mutator/core": "^10.1.1",
     "@stryker-mutator/vitest-runner": "^10.1.1",
