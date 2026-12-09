@@ -103,11 +103,11 @@
     "vue-tsc": "3.4.1"
   },
   "engines": {
-    "node": "24",
+    "node": "26",
     "npm": ">= 6.13.4",
     "yarn": ">= 1.21.1"
   },
-  "packageManager": "yarn@4.15.0",
+  "packageManager": "yarn@4.19.0",
   "quality": {
     "coverage": {
       "threshold": 60,
