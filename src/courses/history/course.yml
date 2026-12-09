@@ -6,7 +6,7 @@ stages:
 units:
   - name: Introduction to Big History
     lessons:
-      - name: lesson 1
+      - name: Foundations
         modules:
           - name: What is Big History?
             inst:

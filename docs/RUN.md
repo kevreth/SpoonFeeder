@@ -396,3 +396,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Check the Sync panel and the end-of-lesson and resume review prompts on screen.
 
 ---
+
+## 2026-12-09 | SpoonFeeder | 023-voice-packs
+
+**What changed:** The first history lesson, which was named "lesson 1", is now "Foundations"; its title clip is generated and the word timings refreshed. The Sync panel, resume prompt and end-of-lesson prompt were checked on screen.
+**Blocked:** Nothing.
+**Next session:** Owner listens (T-920).
+
+---
