@@ -21,7 +21,7 @@
     "src/**/index.ts",
     "lib/**",
     "gulpfile.js",
-    "quasar.config.cjs",
+    "quasar.config.js",
     "src/ts/main/infrastructure/random/RealRng.ts",
     "src/ts/main/infrastructure/storage/factory.ts",
     "src/ts/main/infrastructure/storage/storageInit.ts",

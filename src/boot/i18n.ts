@@ -1,4 +1,4 @@
-import { boot } from 'quasar/wrappers';
+import { defineBoot } from '#q-app';
 import { createI18n } from 'vue-i18n';
 
 import messages from '../i18n';
@@ -24,7 +24,7 @@ declare module 'vue-i18n' {
 let lang = localStorage.getItem('locale')
 lang = lang || 'en-US'
 
-export default boot(({ app }) => {
+export default defineBoot(({ app }) => {
   const i18n = createI18n({
     locale: lang,
     legacy: false,
