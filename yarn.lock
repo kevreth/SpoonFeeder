@@ -8282,13 +8282,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"npm-check-updates@npm:22.2.9":
-  version: 22.2.9
-  resolution: "npm-check-updates@npm:22.2.9"
+"npm-check-updates@npm:23.1.1":
+  version: 23.1.1
+  resolution: "npm-check-updates@npm:23.1.1"
   bin:
     ncu: build/cli.js
     npm-check-updates: build/cli.js
-  checksum: 10c0/eab83aa114680c512b981bb70251d0d751d9cd49155438a060644d3361b7f64cecac585a033aa1844fef8c20a8a182d4f777adc9d081da30b2c6affd2a2c8670
+  checksum: 10c0/1abc9eedf13c9ffe60c3fe92965534f8a56b320086776e6c4f84b96e5daf4061bb193fad108ecf440a3ba8eb505eb7ae68cb2e3b91238d85f01155cfd24dbc3e
   languageName: node
   linkType: hard
 
@@ -10345,7 +10345,7 @@ __metadata:
     mathjax-full: "npm:3.2.2"
     microdiff: "npm:^1.6.0"
     normalize.css: "npm:8.0.1"
-    npm-check-updates: "npm:22.2.9"
+    npm-check-updates: "npm:23.1.1"
     npm-run-all: "npm:4.1.5"
     pinia: "npm:4.1.0"
     polyfill-library: "npm:4.8.0"
