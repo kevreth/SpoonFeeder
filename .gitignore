@@ -76,3 +76,6 @@ dashboard.html
 *.codex
 tsconfig.typecheck.tsbuildinfo
 voice-packs/
+
+# npm lockfile (this project uses Yarn; yarn.lock is authoritative)
+package-lock.json
