@@ -37,6 +37,7 @@
   },
   "dependencies": {
     "@quasar/extras": "2.1.0",
+    "@vue/devtools-api": "8.2.1",
     "axios": "1.22.0",
     "downdoc": "1.1.0-stable",
     "dpdm": "4.3.0",
@@ -60,7 +61,6 @@
   "devDependencies": {
     "@electron/packager": "^20.3.1",
     "@eslint/js": "10.0.1",
-    "@intlify/vite-plugin-vue-i18n": "7.0.0",
     "@quasar/app-vite": "3.10.4",
     "@rushstack/eslint-patch": "1.16.1",
     "@stryker-mutator/core": "^10.1.1",
@@ -97,6 +97,7 @@
     "quasar-app-extension-qhierarchy": "2.0.1",
     "start-server-and-test": "3.0.13",
     "typescript": "6.0.3",
+    "vite": "8.3.8",
     "vitest": "5.1.2",
     "vitest-mock-extended": "6.0.1",
     "vue-eslint-parser": "^10.5.1",
