@@ -412,3 +412,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** None for this epic.
 
 ---
+
+## 2026-12-14 | SpoonFeeder ff31eec | cypress-16-cleanup
+
+**What changed:** Removed the `allowCypressEnv` option that Cypress 16 rejects. `test:baseline` and `test:diff` now run the snapshot spec themselves instead of reading an earlier run's file; baseline re-recorded for the `vue-router:scroll` session key. `make`, `yarn test:e2e` and `yarn test:diff` passed.
+**Blocked:** Nothing.
+**Next session:** Merge `fix/cypress-16-cleanup`.
+
+---
