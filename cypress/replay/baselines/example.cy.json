@@ -1,11 +1,12 @@
 {
   "local": {
-    "test": "{\"version\":1,\"data\":[{\"txt\":\"course 1\",\"result\":\"\",\"ts\":\"20261101013154\",\"cont\":false}]}",
+    "test": "{\"version\":1,\"data\":[{\"txt\":\"course 1\",\"result\":\"\",\"ts\":\"20261113165346\",\"cont\":false}]}",
     "courseName": "{\"version\":1,\"data\":\"test\"}"
   },
   "session": {
     "random": "{\"version\":1,\"data\":\"false\"}",
     "transition": "{\"version\":1,\"data\":\"false\"}",
-    "mute": "true"
+    "mute": "true",
+    "vue-router:scroll": "{}"
   }
 }

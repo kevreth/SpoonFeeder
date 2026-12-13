@@ -30,13 +30,13 @@ A `beforeEach` hook wraps `window.console.error` before each test to accumulate 
 
 ### Baseline file (`cypress/replay/baselines/example.cy.json`)
 
-The spec writes its final storage state when `Cypress.env('recordSnapshot')` is truthy. `yarn test:baseline` passes this env flag. The baseline file is committed to version control; a patch that changes storage behaviour produces a diff.
+`cypress/e2e/snapshot.cy.ts` writes its final storage state to `cypress/replay/current-snapshot.json`. It is excluded from ordinary E2E runs; `scripts/replayRun.ts` runs it explicitly, after deleting any snapshot left by an earlier run. The baseline file is committed to version control; a patch that changes storage behaviour produces a diff.
 
 ### `scripts/differential-replay.ts`
 
 Two modes:
-- `--record`: runs Cypress with `recordSnapshot=true`, writes the resulting snapshot to the baseline path
-- `--diff`: runs Cypress, reads `current-snapshot.json`, diffs against the committed baseline using `microdiff`, emits a `ReplayReport` JSON, exits 1 on any deviation
+- `--record`: runs the snapshot spec, writes the resulting snapshot to the baseline path
+- `--diff`: runs the snapshot spec, reads `current-snapshot.json`, diffs against the committed baseline using `microdiff`, emits a `ReplayReport` JSON, exits 1 on any deviation
 
 `microdiff` was chosen over deep-equal for its structured diff output (path + type + old/new values) which gives the Risk Agent actionable detail.
 

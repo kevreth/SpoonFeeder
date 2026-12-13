@@ -2,22 +2,24 @@
 /**
  * Phase 5: Differential replay pipeline.
  *
- * Compares storage snapshots produced by the E2E suite against a committed baseline.
+ * Compares the storage snapshot produced by snapshot.cy.ts against a committed baseline.
  * Used to detect storage-layer regressions introduced by AI patches.
  *
  * Modes:
  *   --record   Run Cypress, write snapshots to cypress/replay/baselines/
  *   --diff     Run Cypress, diff snapshots against baselines, report deviations
  *
+ * Both modes need the dev server running on the Cypress baseUrl.
+ *
  * Exit codes:
  *   0  No deviations (diff mode) or baseline recorded successfully (record mode)
  *   1  Deviations detected or Cypress failed
  */
-import { execSync } from 'child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
 import { join } from 'path';
 import diff from 'microdiff';
 import { normalizeSnapshot, type StorageSnapshot } from './replayNormalize.ts';
+import { runSnapshotSpec } from './replayRun.ts';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const BASELINES_DIR = join(ROOT, 'cypress', 'replay', 'baselines');
@@ -33,10 +35,8 @@ interface ReplayReport {
 
 function runCypress(): void {
   try {
-    execSync('npx cypress run -q --env recordSnapshot=true', {
-      stdio: 'inherit',
-      cwd: ROOT,
-    });
+    process.chdir(ROOT);
+    runSnapshotSpec(SNAPSHOT_FILE);
   } catch {
     console.error('Cypress run failed — see output above');
     process.exit(1);
