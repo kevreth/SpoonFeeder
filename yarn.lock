@@ -731,7 +731,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@electron/packager@npm:^20.3.1":
+"@electron/packager@npm:20.3.1":
   version: 20.3.1
   resolution: "@electron/packager@npm:20.3.1"
   dependencies:
@@ -2407,7 +2407,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@stryker-mutator/core@npm:^10.1.1":
+"@stryker-mutator/core@npm:10.1.1":
   version: 10.1.1
   resolution: "@stryker-mutator/core@npm:10.1.1"
   dependencies:
@@ -2472,7 +2472,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@stryker-mutator/vitest-runner@npm:^10.1.1":
+"@stryker-mutator/vitest-runner@npm:10.1.1":
   version: 10.1.1
   resolution: "@stryker-mutator/vitest-runner@npm:10.1.1"
   dependencies:
@@ -4576,7 +4576,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"dependency-cruiser@npm:^18.9.1":
+"dependency-cruiser@npm:18.9.1":
   version: 18.9.1
   resolution: "dependency-cruiser@npm:18.9.1"
   dependencies:
@@ -4757,7 +4757,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"electron@npm:^45.7.0":
+"electron@npm:45.7.0":
   version: 45.7.0
   resolution: "electron@npm:45.7.0"
   dependencies:
@@ -7185,7 +7185,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"knip@npm:^6.55.0":
+"knip@npm:6.55.0":
   version: 6.55.0
   resolution: "knip@npm:6.55.0"
   dependencies:
@@ -7614,7 +7614,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"microdiff@npm:^1.6.0":
+"microdiff@npm:1.6.0":
   version: 1.6.0
   resolution: "microdiff@npm:1.6.0"
   checksum: 10c0/352831a804fc9d1ea07a0137beda9c030882937860253833e3d79166c3e6833a13decb0ae4be055e2948ee8e54c44098f6fc70a7eacfc2d68daabbc6cdf0855a
@@ -10097,13 +10097,13 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "spoonfeeder@workspace:."
   dependencies:
-    "@electron/packager": "npm:^20.3.1"
+    "@electron/packager": "npm:20.3.1"
     "@eslint/js": "npm:10.0.1"
     "@quasar/app-vite": "npm:3.10.4"
     "@quasar/extras": "npm:2.1.0"
     "@rushstack/eslint-patch": "npm:1.16.1"
-    "@stryker-mutator/core": "npm:^10.1.1"
-    "@stryker-mutator/vitest-runner": "npm:^10.1.1"
+    "@stryker-mutator/core": "npm:10.1.1"
+    "@stryker-mutator/vitest-runner": "npm:10.1.1"
     "@types/js-yaml": "npm:4.0.9"
     "@types/jsdom": "npm:30.0.0"
     "@types/lodash": "npm:4.17.28"
@@ -10121,10 +10121,10 @@ __metadata:
     autoprefixer: "npm:10.7.1"
     axios: "npm:1.22.0"
     cypress: "npm:16.5.1"
-    dependency-cruiser: "npm:^18.9.1"
+    dependency-cruiser: "npm:18.9.1"
     downdoc: "npm:1.1.0-stable"
     dpdm: "npm:4.3.0"
-    electron: "npm:^45.7.0"
+    electron: "npm:45.7.0"
     eslint: "npm:10.16.0"
     eslint-config-prettier: "npm:10.2.0"
     eslint-plugin-cypress: "npm:7.2.1"
@@ -10133,11 +10133,11 @@ __metadata:
     highlight.js: "npm:11.12.0"
     js-yaml: "npm:5.6.0"
     jsdom: "npm:31.1.0"
-    knip: "npm:^6.55.0"
+    knip: "npm:6.55.0"
     lodash: "npm:4.18.1"
     marked: "npm:18.4.1"
     mathjax-full: "npm:3.2.2"
-    microdiff: "npm:^1.6.0"
+    microdiff: "npm:1.6.0"
     normalize.css: "npm:8.0.1"
     npm-check-updates: "npm:23.1.1"
     npm-run-all: "npm:4.1.5"
@@ -10155,12 +10155,12 @@ __metadata:
     vitest: "npm:5.1.2"
     vitest-mock-extended: "npm:6.0.1"
     vue: "npm:3.5.47"
-    vue-draggable-plus: "npm:^0.6.1"
-    vue-eslint-parser: "npm:^10.5.1"
+    vue-draggable-plus: "npm:0.6.1"
+    vue-eslint-parser: "npm:10.5.1"
     vue-i18n: "npm:11.4.28"
     vue-router: "npm:5.6.1"
     vue-tsc: "npm:3.4.1"
-    zod: "npm:^4.6.7"
+    zod: "npm:4.6.7"
   languageName: unknown
   linkType: soft
 
@@ -11405,7 +11405,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vue-draggable-plus@npm:^0.6.1":
+"vue-draggable-plus@npm:0.6.1":
   version: 0.6.1
   resolution: "vue-draggable-plus@npm:0.6.1"
   dependencies:
@@ -11416,6 +11416,22 @@ __metadata:
     "@vue/composition-api":
       optional: true
   checksum: 10c0/33d065aa6ea7890ff979391604100895269f71ebd035570a9b554148dbab067ede08ec6306de8d746f63fc281db4b754e09bcda21dd8aefa4a7da2e69af13ebf
+  languageName: node
+  linkType: hard
+
+"vue-eslint-parser@npm:10.5.1":
+  version: 10.5.1
+  resolution: "vue-eslint-parser@npm:10.5.1"
+  dependencies:
+    debug: "npm:^4.4.0"
+    eslint-scope: "npm:^8.2.0 || ^9.0.0"
+    eslint-visitor-keys: "npm:^4.2.0 || ^5.0.0"
+    espree: "npm:^10.3.0 || ^11.0.0"
+    esquery: "npm:^1.6.0"
+    semver: "npm:^7.6.3"
+  peerDependencies:
+    eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
+  checksum: 10c0/14d4e007a1f36a873706c3fac961dacca7d2bc99cfa208e7b2b630fa229630bc6ae8554a4b619c18a38d8306620f00798f9ad9b9f56c28559179f11e9c0b58c3
   languageName: node
   linkType: hard
 
@@ -11432,22 +11448,6 @@ __metadata:
   peerDependencies:
     eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
   checksum: 10c0/ded1c52dfa6e08c384da43b8369814bd105e2dc3bbb04e95faa8365af0fcba70293ff8b3749824ae3cc98988aeaaa261d5a205febff23e15667176392dcfee4a
-  languageName: node
-  linkType: hard
-
-"vue-eslint-parser@npm:^10.5.1":
-  version: 10.5.1
-  resolution: "vue-eslint-parser@npm:10.5.1"
-  dependencies:
-    debug: "npm:^4.4.0"
-    eslint-scope: "npm:^8.2.0 || ^9.0.0"
-    eslint-visitor-keys: "npm:^4.2.0 || ^5.0.0"
-    espree: "npm:^10.3.0 || ^11.0.0"
-    esquery: "npm:^1.6.0"
-    semver: "npm:^7.6.3"
-  peerDependencies:
-    eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
-  checksum: 10c0/14d4e007a1f36a873706c3fac961dacca7d2bc99cfa208e7b2b630fa229630bc6ae8554a4b619c18a38d8306620f00798f9ad9b9f56c28559179f11e9c0b58c3
   languageName: node
   linkType: hard
 
@@ -11917,16 +11917,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"zod@npm:4.6.7, zod@npm:^4.2.0":
+  version: 4.6.7
+  resolution: "zod@npm:4.6.7"
+  checksum: 10c0/4ce2eb14034317b7254e347ca37b5ad591cf8333147030cf05b9b5d31692d45073f7f2747aa50cf8c6b29012194d2b22978cecc89969cf34a0d18e89d0ee7d7b
+  languageName: node
+  linkType: hard
+
 "zod@npm:^4.1.12":
   version: 4.4.3
   resolution: "zod@npm:4.4.3"
   checksum: 10c0/7ea31b558e88f9faf44f31dd185e2e1cbf51fed3081787fb96cc2534749b50c0acfc6da7f0922a7353ed092dd358c7d50c28ea96c94d04af64191bd33152eca3
-  languageName: node
-  linkType: hard
-
-"zod@npm:^4.2.0, zod@npm:^4.6.7":
-  version: 4.6.7
-  resolution: "zod@npm:4.6.7"
-  checksum: 10c0/4ce2eb14034317b7254e347ca37b5ad591cf8333147030cf05b9b5d31692d45073f7f2747aa50cf8c6b29012194d2b22978cecc89969cf34a0d18e89d0ee7d7b
   languageName: node
   linkType: hard
