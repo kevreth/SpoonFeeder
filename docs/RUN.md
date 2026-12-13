@@ -420,3 +420,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Merge `fix/cypress-16-cleanup`.
 
 ---
+
+## 2026-12-14 | SpoonFeeder 5a0d847 | 024-test-coverage
+
+**What changed:** Wrote the PRD and task list for test coverage: measure all source files, test the ten untested exercise components and course resume, and enforce coverage floors.
+**Blocked:** Nothing.
+**Next session:** Implement TSK-024.
+
+---
