@@ -25,3 +25,4 @@
 | [021-speech-critique/PRD-021-speech-critique.md](021-speech-critique/PRD-021-speech-critique.md) | PRD-021: Speech Critique Service — Community and Expert Feedback on Recorded Speech | Deferred |
 | [022-course-validation/PRD-022-course-validation.md](022-course-validation/PRD-022-course-validation.md) | PRD-022: Course File Validation — One Check That Every Course Must Pass | Active |
 | [023-voice-packs/PRD-023-voice-packs.md](023-voice-packs/PRD-023-voice-packs.md) | PRD-023: Generated Voice Packs — Qwen3-TTS Narration for Big History | Complete |
+| [024-test-coverage/PRD-024-test-coverage.md](024-test-coverage/PRD-024-test-coverage.md) | PRD-024: Test Coverage — Honest Measurement, Exercise Components and Course Resume | Active |
