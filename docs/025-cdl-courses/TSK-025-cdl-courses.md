@@ -21,7 +21,7 @@ status: "TODO"
 - [ ] **T-010** Write a script that composes `course.yml` from shared material, state facts and `overlay.yml`
 - [ ] **T-011** Fill fact values into questions; leave out questions on `not_applicable` facts
 - [ ] **T-012** Fail on a missing or `unverified` fact, or a wrong option equal to the correct value
-- [ ] **T-013** Overlay add, replace and remove; fail on a target that does not exist or is ambiguous
+- [ ] **T-013** Overlay add, replace and remove, targeting shared slides by source-only key; fail on a target that does not exist, and on a duplicate key
 - [ ] **T-014** Mark the generated file as generated in its first line
 - [ ] **T-015** Add a `make` target that composes all CDL courses
 - [ ] **T-016** Add a test that each committed `course.yml` matches a fresh composition

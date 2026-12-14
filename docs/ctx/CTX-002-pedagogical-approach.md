@@ -45,7 +45,7 @@ Once a fact, procedure, or heuristic has been explicitly given, it is retained t
 
 The concrete mechanism implementing both axes is the `module` (`course.yml`: a `name`, an `inst` list, and an `exercises` list). A module is SpoonFeeder's atomic unit of instruction: one small piece of content, immediately and repeatedly retrieval-tested, bound together by nothing more than YAML nesting.
 
-That last point is load-bearing. Course YAML has a hard, deliberately-chosen constraint: **no ID field, and no reference field of any kind** (see `docs/adr/026-no-course-content-cross-referencing.md`). Manually-maintained YAML with manually-synced IDs was a recurring source of real bugs before this constraint existed. A module satisfies "bind this content to its questions" entirely through structural proximity — nesting inside the same module — never through a lookup key. This is why the module shape looks the way it does, and it's a constraint every course, and every future exercise type, has to keep satisfying.
+That last point is load-bearing. Course YAML has a hard, deliberately-chosen constraint: **no slide references another slide's content, and slides carry no ID field** (see `docs/adr/026-no-course-content-cross-referencing.md`). Manually-maintained YAML with manually-synced IDs was a recurring source of real bugs before this constraint existed. A module satisfies "bind this content to its questions" entirely through structural proximity — nesting inside the same module — never through a lookup key. This is why the module shape looks the way it does, and it's a constraint every course, and every future exercise type, has to keep satisfying.
 
 Evidence this mechanism is real and consistently used, not aspirational:
 

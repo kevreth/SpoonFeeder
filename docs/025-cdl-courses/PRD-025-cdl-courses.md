@@ -89,15 +89,15 @@ src/courses/
     course.yml           # generated; committed; never edited by hand
 ```
 
-Shared questions take values from facts, in the question, options, answer and explanation:
+Shared questions take values from facts through placeholders such as `{{brake.max_loss}}`, in the question, options, answer and explanation:
 
 - A question that depends on a `not_applicable` fact is left out.
 - Wrong options are written by the author. Composition fails if one equals the state's correct value.
 - A yes/no question states a value: the true one, or a wrong one the author supplies. Composition fails if the wrong one equals the true one.
 
-Differences in value need no overlay. An overlay is for differences in substance. It names divisions by their `name` path and slides by their `txt` as composed, and can add, replace or remove them. Composition fails, naming the target, if it refers to something that does not exist.
+Differences in value need no overlay. An overlay is for differences in substance. It names divisions by their `name` path and shared slides by a short key, and can add, replace or remove them. Only a shared slide that some state replaces or removes needs a key. Editing wording or values therefore does not break an overlay. Composition fails, naming the target, if it refers to something that does not exist.
 
-The generated `course.yml` contains no fact IDs or references.
+Placeholders and keys exist only in the source files. The generated `course.yml` has plain text and neither.
 
 ## Success Criteria
 
