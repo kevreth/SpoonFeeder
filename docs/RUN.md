@@ -500,3 +500,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Owner confirms `history` and `cdl.wa` as the first courses, their names and app IDs.
 
 ---
+
+## 2026-12-14 | SpoonFeeder 36ebc77 | 029-cdl-pedagogy
+
+**What changed:** The CDL course teaches each fact before asking it and explains every answer. Yes/no, fill-in and ordering slides keep explanations; the last two shuffle when shuffling is on. `make`, e2e specs and the pipeline passed.
+**Blocked:** Nothing.
+**Next session:** Someone who knows trucks reads the reasons given in the explanations; merge `feat/029-cdl-pedagogy`; then epic 027.
+
+---

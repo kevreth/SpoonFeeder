@@ -2,7 +2,7 @@
 title: "PRD-029: CDL Course Pedagogy — Teach Before Asking, Explain After"
 repo: "spoonfeeder/SpoonFeeder"
 created: "2026-12-14"
-status: "Active"
+status: "Complete"
 priority: "1 (before PRD-027)"
 ---
 

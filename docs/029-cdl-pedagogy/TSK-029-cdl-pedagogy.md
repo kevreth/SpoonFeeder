@@ -2,7 +2,7 @@
 title: "TSK-029: CDL Course Pedagogy"
 prd: "PRD-029-cdl-pedagogy.md"
 created: "2026-12-14"
-status: "In Progress"
+status: "Done"
 ---
 
 ## App
@@ -24,4 +24,4 @@ status: "In Progress"
 - [x] **T-090** `make` passes
 - [x] **T-091** `make cdl-copycheck` reports nothing
 - [x] **T-092** E2E passes
-- [ ] **T-093** `make pipeline` — no open issues
+- [x] **T-093** `make pipeline` — no open issues
