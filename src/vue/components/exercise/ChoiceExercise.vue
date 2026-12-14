@@ -122,9 +122,8 @@ function onDone(): void {
 // Restore the answered state after a reload mid-slide (DECORATE path).
 function restore(): void {
   const res = props.slide.res;
-  const isEmpty =
-    res == null || res === '' || (Array.isArray(res) && res.length === 0);
-  if (!isEmpty) {
+  // An empty array is a submitted answer: Done with nothing selected.
+  if (res != null && res !== '') {
     const chosen = Array.isArray(res) ? (res as string[]) : [res as string];
     const indices = new Set<number>();
     options.value.forEach((opt, i) => {

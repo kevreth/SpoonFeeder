@@ -88,7 +88,8 @@ function onDone(): void {
 
 function restore(): void {
   const res = props.slide.res;
-  if (Array.isArray(res) && res.length > 0) {
+  // An empty array is a submitted answer: Done with nothing selected.
+  if (Array.isArray(res)) {
     selected.value = new Set(res as number[]);
     correct.value = evaluateAnswer(props.slide, res as AnswerType);
     answered.value = true;

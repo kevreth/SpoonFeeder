@@ -111,8 +111,8 @@
   "packageManager": "yarn@4.19.0",
   "quality": {
     "coverage": {
-      "threshold": 60,
-      "_comment": "baseline 60% 2026-05-20; ratchet up as tests are added"
+      "threshold": 76,
+      "_comment": "all-source lines, 78.5% measured 2026-12-14; keep equal to coverage.thresholds.lines in vitest.config.ts"
     }
   }
 }

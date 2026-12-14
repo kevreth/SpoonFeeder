@@ -15,7 +15,7 @@
         v-for="(item, i) in items"
         :key="item.id"
         class="sf-sort-item"
-        :class="answered ? (item.id === i ? 'sf-sort-item--correct' : 'sf-sort-item--incorrect') : ''"
+        :class="answered ? (item.text === answersArr[i] ? 'sf-sort-item--correct' : 'sf-sort-item--incorrect') : ''"
         :style="itemWidth ? { width: itemWidth } : undefined"
         :data-cy="`sort-item-${item.id}`"
       >
@@ -79,7 +79,13 @@ function onDone(): void {
 onMounted(async () => {
   if (props.restored && Array.isArray(props.slide.res) && (props.slide.res as string[]).length > 0) {
     const res = props.slide.res as string[];
-    items.value = res.map((text) => ({ id: answersArr.value.indexOf(text), text }));
+    // Each id is claimed once, so identical items keep distinct keys.
+    const unused: (string | null)[] = [...answersArr.value];
+    items.value = res.map((text) => {
+      const id = unused.indexOf(text);
+      unused[id] = null;
+      return { id, text };
+    });
     correct.value = evaluateAnswer(props.slide, props.slide.res as AnswerType);
     answered.value = true;
   }

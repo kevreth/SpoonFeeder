@@ -47,7 +47,8 @@ The e2e course journey clicks through them, but plain `make` does not run e2e, t
 In `vitest.config.ts`:
 
 - `coverage.include`: `src/**/*.{ts,vue,js}`
-- `coverage.exclude`: `src/ts/test/**`, `src/courses/**`
+- `coverage.exclude`: `src/ts/test/**`, `src/courses/**`, `src/**/*.d.ts`
+- An alias for `#q-app`, without which the files that import it fail to parse and drop out of the report.
 
 Do this first, so every later task is measured against the true number.
 
@@ -90,7 +91,7 @@ For `showSlides` (`quiz/slideDispatcher.ts`), check which slide reaches the slid
 | Last save not answered | the same slide, marked restored, with `cont` and `res` copied from the save |
 | Course finished | quiz marked complete |
 
-`current()` cannot be reached from `showSlides`; test that it throws.
+`current()` cannot be reached from `showSlides` and is not tested.
 
 ## E2E reload test
 
