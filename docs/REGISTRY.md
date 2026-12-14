@@ -27,3 +27,5 @@
 | [023-voice-packs/PRD-023-voice-packs.md](023-voice-packs/PRD-023-voice-packs.md) | PRD-023: Generated Voice Packs — Qwen3-TTS Narration for Big History | Complete |
 | [024-test-coverage/PRD-024-test-coverage.md](024-test-coverage/PRD-024-test-coverage.md) | PRD-024: Test Coverage — Honest Measurement, Exercise Components and Course Resume | Complete |
 | [025-cdl-courses/PRD-025-cdl-courses.md](025-cdl-courses/PRD-025-cdl-courses.md) | PRD-025: CDL Courses — One per State, Composed from Shared Material | Complete |
+| [026-unit-selection/PRD-026-unit-selection.md](026-unit-selection/PRD-026-unit-selection.md) | PRD-026: Unit Selection — Study Units in Any Order Without Risking Saved Progress | Active |
+| [027-cdl-washington/PRD-027-cdl-washington.md](027-cdl-washington/PRD-027-cdl-washington.md) | PRD-027: The Rest of the Washington CDL Course | Active |
