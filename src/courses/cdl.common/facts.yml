@@ -1,0 +1,104 @@
+# Facts every state answers (PRD-025, ADR-035). Statements are in our own words.
+# Federal citations are to 49 CFR as current on 2026-12-10. A value with no
+# `federal` entry has none that we found, so each state gives its own.
+brake.warning.psi:
+  statement: Tank pressure by which the low-air warning must be on
+  type: number
+  unit: psi
+  federal: { value: 55, source: "49 CFR 393.51(c)(2): 55 psi, or half the governor cut-out if that is less" }
+brake.governor.cut_out:
+  statement: Tank pressure at which the governor typically stops the compressor
+  type: number
+  unit: psi
+brake.governor.cut_in:
+  statement: Tank pressure at which the governor typically restarts the compressor
+  type: number
+  unit: psi
+brake.safety_valve.psi:
+  statement: Pressure at which the safety relief valve is usually set to open
+  type: number
+  unit: psi
+brake.spring.range:
+  statement: Pressure range in which spring brakes come fully on in a tractor or straight truck
+  type: range
+  unit: psi
+brake.buildup.seconds:
+  statement: Longest a dual system should take to build from 85 to 100 psi at operating engine speed
+  type: number
+  unit: seconds
+brake.slack.travel:
+  statement: Push rod movement, pulled by hand, above which a slack adjuster probably needs adjusting
+  type: number
+  unit: inch
+brake.leak.static.single:
+  statement: One-minute pressure drop limit, engine off and brakes released, single vehicle
+  type: number
+  unit: psi
+brake.leak.static.combo2:
+  statement: One-minute pressure drop limit, engine off and brakes released, two vehicles
+  type: number
+  unit: psi
+brake.leak.static.combo3:
+  statement: One-minute pressure drop limit, engine off and brakes released, three or more vehicles
+  type: number
+  unit: psi
+brake.leak.applied.single:
+  statement: One-minute pressure drop limit, engine off and brake pedal held, single vehicle
+  type: number
+  unit: psi
+brake.leak.applied.combo2:
+  statement: One-minute pressure drop limit, engine off and brake pedal held, two vehicles
+  type: number
+  unit: psi
+brake.leak.applied.combo3:
+  statement: One-minute pressure drop limit, engine off and brake pedal held, three or more vehicles
+  type: number
+  unit: psi
+brake.lag.feet:
+  statement: Distance air brake lag adds at 55 mph on dry pavement
+  type: number
+  unit: feet
+brake.parking.air_only:
+  statement: A parking brake may be held on by air pressure
+  type: yesno
+  federal: { value: false, source: "49 CFR 393.41" }
+brake.tank.manual_drain:
+  statement: Every air tank must be able to be drained by hand
+  type: yesno
+  federal: { value: true, source: "49 CFR 393.50(d)" }
+brake.abs.tractor_year:
+  statement: Year from whose March 1 new air-braked truck tractors need antilock brakes
+  type: number
+  federal: { value: 1997, source: "49 CFR 393.55(c)(1)" }
+brake.abs.other_year:
+  statement: Year from whose March 1 other new air-braked vehicles need antilock brakes
+  type: number
+  federal: { value: 1998, source: "49 CFR 393.55(c)(2)" }
+brake.restriction.air:
+  statement: Restriction code for no air brake equipped vehicles
+  type: choice
+  federal: { value: L, source: "49 CFR 383.95(a), 383.153" }
+brake.restriction.full_air:
+  statement: Restriction code for no full air brake equipped vehicles
+  type: choice
+  federal: { value: Z, source: "49 CFR 383.95(b), 383.153" }
+cdl.age.permit:
+  statement: Youngest age for a commercial learner's permit
+  type: number
+  unit: years
+  federal: { value: 18, source: "49 CFR 383.25(a)(4)" }
+cdl.clp.wait_days:
+  statement: Days a learner's permit must be held before the skills test
+  type: number
+  unit: days
+  federal: { value: 14, source: "49 CFR 383.25(e)" }
+cdl.clp.valid_days:
+  statement: Longest a learner's permit is valid as first issued
+  type: number
+  unit: days
+  federal: { value: 365, source: "49 CFR 383.25(c): no more than one year" }
+cdl.bac.limit:
+  statement: Alcohol concentration at which operating a commercial vehicle disqualifies
+  type: number
+  unit: percent
+  federal: { value: 0.04, source: "49 CFR 383.51(b)" }

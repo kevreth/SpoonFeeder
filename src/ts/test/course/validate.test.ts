@@ -54,6 +54,18 @@ describe('rules', () => {
     expect(assetRefs({ img: '<svg/>', map: 'https://x/y.svg' }, 'c')).toEqual([]);
     expect(assetRefs({ img: '/src/a.svg', list: { k: 'svg=z' } }, 'c')).toEqual(['src/a.svg', 'src/courses/c/z.svg']);
   });
+  it('finds AsciiDoc image files, relative to the course folder', () => {
+    const slide = {
+      txt: 'See image::a.svg[A] and image:../shared/b.png[B,100].',
+      exp: 'image::https://example.com/x.png[] image::data:x[]',
+      o: ['image::c.svg[]'],
+    };
+    expect(assetRefs(slide, 'c')).toEqual(['src/courses/c/a.svg', 'src/courses/shared/b.png', 'src/courses/c/c.svg']);
+  });
+  it('reports a missing AsciiDoc image', () => {
+    const data = course([{ type: 'info', txt: 'image::gone.svg[Gone]' }]);
+    expect(run(data).map((f) => f.message)).toEqual(['missing file src/courses/c/gone.svg']);
+  });
   it('stage', () => {
     const info = { type: 'info', txt: 'i', stage: 'a/b' };
     const data = course([info], { stages: { a: 'stage.a.ts' } });

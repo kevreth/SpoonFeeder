@@ -460,3 +460,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Implement TSK-025.
 
 ---
+
+## 2026-12-14 | SpoonFeeder ab0f221 | 025-cdl-courses
+
+**What changed:** Built CDL course composition from shared questions and state facts, the Washington course (air brakes and licensing), California's facts, two drawings, a validator rule for image macros and a browser test. `make cdl`, `make cdl-facts` and `make cdl-copycheck` are new. Pipeline passed.
+**Blocked:** T-037: a person has to read the content for close paraphrase of a manual.
+**Next session:** Do T-037, then merge `feat/025-cdl-courses`.
+
+---
