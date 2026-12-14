@@ -24,60 +24,100 @@ The manuals overlap heavily. In the median manual, 83% of the paragraphs over 20
 
 In:
 
-- A way to compose a state's course from shared material plus that state's additions, replacements and removals.
-- One shared folder for CDL images.
+- A model of the facts a driver must know, and of how each state's facts differ.
+- A way to compose a state's course from shared questions, the state's facts, and the state's own additions, replacements and removals.
+- One shared folder for CDL drawings that we make ourselves.
 - A validator check for images named by AsciiDoc `image` macros.
+- A local check for text copied from the manuals.
 - One pilot course, Washington, covering the air brakes section (shared) and one module of Washington licensing rules (state-specific).
 
 Out:
 
 - The other 51 courses, and the rest of the manual. A later epic covers them once the pilot shows the mechanism works.
 - Changes to the app's loader, exercise types or saved-data format.
-- Automatic generation of questions from the manuals.
+- Automatic generation of facts or questions from the manuals.
 - Fixing the `cdl` repo.
 
-Washington was picked because its overlap (77%) is near the middle and its manual comes from the state's own site. The pilot state can be changed before content work starts.
+Washington is the pilot state (confirmed by the owner). Its overlap (77%) is near the middle and its manual comes from the state's own site.
+
+## Source rules
+
+We have a copyright problem with the manuals, so we follow course-prep practice: facts and rules are free to teach, but the way a publication expresses them is not. This is the project's working rule, not legal advice.
+
+- **Sources are for facts.** Manuals show what a driver must know and where states differ. Where a federal rule covers a fact, check it against 49 CFR (mainly Parts 383, 392 and 393), which is public domain.
+- **Write from the fact list.** Record each fact and its source first. Write explanations and questions from the facts, without the manual's sentences in view.
+- **Do not mirror the manual.** Organize lessons around what the learner has to be able to do.
+- **Draw our own images** from how the thing works, without tracing or closely imitating a manual's figure. No manual image or text enters the repository.
+- **Do not imply endorsement.** No state seals or AAMVA branding, no claim of real exam questions, and a notice that the course is not an official publication.
+- **Keep provenance.** Each fact records its source and edition, so a manual revision shows what to recheck.
+
+## Fact model
+
+A **fact** is one checkable thing a learner must know, independent of any wording or state:
+
+- an ID,
+- a statement in our own words,
+- a type: number (with unit), yes/no, one choice, a set, or short text,
+- the federal value and citation, where a federal rule covers it.
+
+Each state records, for every fact its course uses, one of:
+
+| Status | Meaning | State records |
+|---|---|---|
+| `same` | Checked, and the state follows the federal value | source |
+| `differs` | The state's value is different or stricter, or no federal value exists | value and source |
+| `not_applicable` | The rule does not exist in this state | source |
+| `unverified` | Not yet checked | nothing |
+
+**Silence never means "same".** Composition fails for a fact that is `unverified` or missing. A state can also define facts of its own, used by its own content.
+
+Comparing states then means comparing values fact by fact. The composer can report that table without reading any course text.
 
 ## Design
 
-See [ADR-034](../adr/034-shared-course-material.md). In short, a script composes each state's `course.yml` ahead of time, and the app loads it like any other course.
+See [ADR-034](../adr/034-shared-course-material.md) (composing ahead of time) and [ADR-035](../adr/035-course-fact-model.md) (the fact model).
 
 ```
 src/courses/
   cdl.common/            # no course.yml, so it is not a course
-    common.yml           # shared units, lessons, modules
-    images/
+    facts.yml            # fact definitions and federal values
+    common.yml           # shared units, lessons, modules and questions
+    images/              # our own SVG drawings
   cdl.wa/
-    overlay.yml          # what Washington adds, replaces or removes
+    facts.yml            # Washington's status, value and source for each fact
+    overlay.yml          # content only Washington has, or does differently
     course.yml           # generated; committed; never edited by hand
 ```
 
-An overlay names divisions by their `name` path and slides by their `txt`, which is already a slide's identity in saved data, so no author IDs are introduced. It can:
+Shared questions take values from facts, in the question, options, answer and explanation:
 
-- add a unit, lesson, module or slide,
-- replace one,
-- remove one.
+- A question that depends on a `not_applicable` fact is left out.
+- Wrong options are written by the author. Composition fails if one equals the state's correct value.
+- A yes/no question states a value: the true one, or a wrong one the author supplies. Composition fails if the wrong one equals the true one.
 
-Composing fails, naming the target, if an overlay refers to something `common.yml` does not contain. A change to shared text must not silently drop a state's override.
+Differences in value need no overlay. An overlay is for differences in substance. It names divisions by their `name` path and slides by their `txt` as composed, and can add, replace or remove them. Composition fails, naming the target, if it refers to something that does not exist.
 
-## Licensing
-
-The manuals are derived from the AAMVA CDL model manual. Whether we may reuse its images and wording has not been established. Questions are written in our own words, and no manual image is added to the repository until the owner confirms reuse is allowed.
+The generated `course.yml` contains no fact IDs or references.
 
 ## Success Criteria
 
 - `cdl.wa` appears in the course list and can be completed in the app.
-- Its `course.yml` is produced entirely from `common.yml` and `overlay.yml`, and a test fails if the committed file differs from a fresh composition.
-- Changing a shared question changes the Washington course after recomposing, with no edit under `cdl.wa/`.
+- Its `course.yml` is produced entirely from the shared and Washington sources, and a test fails if the committed file differs from a fresh composition.
+- Every fact the course uses has a status, and a source unless composition has rejected it.
+- Changing a shared question or a Washington value changes the course after recomposing, with no edit to `course.yml`.
 - The overlay exercises all three operations.
-- An overlay target that does not exist fails composition.
+- Composition fails for a missing or `unverified` fact, a wrong option equal to the correct value, and an overlay target that does not exist.
+- The fact table for the pilot shows where Washington differs from the federal values.
+- The repository holds no manual text or image, and the copied-text check reports nothing for `cdl`.
 - The validator reports a missing image named by an `image` macro.
 - Every existing course still passes validation, and `make` passes.
 
 ## Testing
 
-- Unit tests for composition: each operation at each level, and each way it can fail.
+- Unit tests for composition, using invented states and facts: each status, each question rule, each overlay operation, and each way composition can fail.
 - A test that committed `course.yml` files match their sources.
-- Unit tests for the new validator rule.
+- Unit tests for the new validator rule and the copied-text check.
 - The existing all-courses validation covers the generated course.
-- A manual run through `cdl.wa` in the browser, including an image from the shared folder.
+- A manual run through `cdl.wa` in the browser, including a shared drawing.
+
+The copied-text check flags any run of eight or more words that also appears in a manual. The manuals are outside the repository, so it is a local `make` target, not part of the test suite. It finds copying, not close paraphrase, so a person still reads the content.

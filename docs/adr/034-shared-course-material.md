@@ -32,3 +32,4 @@ It adds sharing without touching the running app, and the committed output keeps
 - Editing shared material requires recomposing, and produces a diff in every state course.
 - At 52 courses the repeated text and diff size may become a burden; revisit build-time composition then.
 - The build copies all of `src/courses` into the app, so shared images and 52 courses would enlarge every build, including builds that need none of them. This is not solved here and should be before the full rollout.
+- [ADR-035](035-course-fact-model.md) adds a fact model: differences in value come from each state's facts, leaving overlays for differences in substance.

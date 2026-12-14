@@ -7,33 +7,46 @@ status: "TODO"
 
 ## Before content work
 
-- [ ] **T-001** Owner confirms the pilot state (proposed: Washington)
-- [ ] **T-002** Owner confirms whether manual images and wording may be reused; record the answer in `DEC-025.jsonl`
+- [x] **T-001** Owner confirms the pilot state: Washington
+- [x] **T-002** Owner decides how sources may be used: facts only; our own wording and drawings (`DEC-025.jsonl`)
+
+## Fact model
+
+- [ ] **T-005** Define the format of `facts.yml` for shared facts and for a state, including the four statuses
+- [ ] **T-006** Load and check facts: unique IDs, value matches type, source present
+- [ ] **T-007** Report a fact table comparing each state with the federal values
 
 ## Composition
 
-- [ ] **T-010** Write a script that composes `course.yml` from `cdl.common/common.yml` and a state's `overlay.yml`, with add, replace and remove
-- [ ] **T-011** Fail composition on an overlay target that does not exist or is ambiguous
-- [ ] **T-012** Mark the generated file as generated in its first line
-- [ ] **T-013** Add a `make` target that composes all CDL courses
-- [ ] **T-014** Add a test that each committed `course.yml` matches a fresh composition
+- [ ] **T-010** Write a script that composes `course.yml` from shared material, state facts and `overlay.yml`
+- [ ] **T-011** Fill fact values into questions; leave out questions on `not_applicable` facts
+- [ ] **T-012** Fail on a missing or `unverified` fact, or a wrong option equal to the correct value
+- [ ] **T-013** Overlay add, replace and remove; fail on a target that does not exist or is ambiguous
+- [ ] **T-014** Mark the generated file as generated in its first line
+- [ ] **T-015** Add a `make` target that composes all CDL courses
+- [ ] **T-016** Add a test that each committed `course.yml` matches a fresh composition
 
-## Assets
+## Checks and assets
 
 - [ ] **T-020** Confirm how an `image` macro in a course resolves a path into `cdl.common/images/`, in the dev server and in a build
 - [ ] **T-021** Add a validator rule for missing `image` macro files; fix or report-list any existing course it flags
-- [ ] **T-022** Copy only the images the pilot uses (depends on T-002)
+- [ ] **T-022** Add a `make` target that flags runs of eight or more words shared with a manual
 
 ## Pilot content
 
-- [ ] **T-030** Write the shared air brakes material in `common.yml`
-- [ ] **T-031** Write the Washington licensing module in `cdl.wa/overlay.yml`
-- [ ] **T-032** Check the air brakes material against the Washington manual, and use a replacement and a removal where it differs
-- [ ] **T-033** Add `cdl.wa` to `src/courses/listing.yml`
+- [ ] **T-030** List the air brakes facts, with federal values and citations
+- [ ] **T-031** Record Washington's status, value and source for each fact
+- [ ] **T-032** Write the shared air brakes questions from the facts, in our own words
+- [ ] **T-033** Draw the SVG images the pilot needs
+- [ ] **T-034** Write the Washington licensing facts and module; use add, replace and remove in the overlay
+- [ ] **T-035** Add the "not an official publication" notice
+- [ ] **T-036** Add `cdl.wa` to `src/courses/listing.yml`
+- [ ] **T-037** A person reads the content for close paraphrase of a manual
 
 ## Validation
 
 - [ ] **T-090** `make` passes
 - [ ] **T-091** `yarn validate:courses` reports nothing for `cdl.wa`
-- [ ] **T-092** Complete `cdl.wa` in the browser, including a shared image
-- [ ] **T-093** `make pipeline` from `/workspace`; no open SpoonFeeder issues
+- [ ] **T-092** The copied-text check reports nothing
+- [ ] **T-093** Complete `cdl.wa` in the browser, including a shared drawing
+- [ ] **T-094** `make pipeline` from `/workspace`; no open SpoonFeeder issues
