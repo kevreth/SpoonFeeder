@@ -444,3 +444,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Merge `feat/024-test-coverage` and acis `fix/container-node-22`.
 
 ---
+
+## 2026-12-14 | SpoonFeeder 439885f | 025-cdl-courses
+
+**What changed:** Wrote the PRD, task list and ADR-034 for CDL courses: one per state, composed from shared material, with a Washington pilot.
+**Blocked:** Reuse rights for the manuals' images and wording are not established (T-002).
+**Next session:** Confirm the pilot state and reuse rights, then implement TSK-025.
+
+---
