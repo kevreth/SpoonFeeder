@@ -6,6 +6,7 @@ export default {
   success: 'Action was successful',
   droplist: {
     progress: 'Progress',
+    units: 'Units',
     courses: 'Courses',
     settings: 'Settings',
     help: 'Help',
@@ -13,6 +14,13 @@ export default {
   courseSelector: {
     title: 'Course',
     course: '{course}',
+  },
+  units: {
+    title: 'Units',
+    finished: 'Finished',
+    progress: '{finished} of {total}',
+    restartWarning: 'This unit is finished. Restart it? Your answers in this unit will be erased.',
+    choose: 'Choose a unit to continue.',
   },
   trail: {
     abbr: { CRS: 'CRS', UNT: 'UNT', LSN: 'LSN', MOD: 'MOD' },
@@ -27,7 +35,6 @@ export default {
     notComplete: 'Delete and Restart are available once every question in this section has been answered.',
     deleteWarning: 'Delete the saved answers for this section? This cannot be undone.',
     restartWarning: 'Restart this section? Your answers in it will be erased and you will start it again.',
-    restartWarningLater: 'Restart this section? Your answers in it and in every later section will be erased, and you will start it again.',
     empty: 'Nothing answered in this section yet.',
   },
   tableColumns: {

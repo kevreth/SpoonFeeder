@@ -30,6 +30,8 @@ export {
   getMostRecentRecord,
   getHighestReachedIndex,
   setHighestReachedIndex,
+  completedBy,
+  isUnlocked,
 } from '../ts/main/review/index';
 export type { AnswerType, SlideInterface } from '../ts/main/quiz/index';
 export type {
@@ -39,4 +41,5 @@ export type {
   SlideResult,
   ScopeType,
 } from '../ts/main/review/index';
-
+export { finishedPrefix, progress, unitTarget } from '../ts/main/course/position/position';
+export { writePosition } from '../ts/main/course/position/positionStore';

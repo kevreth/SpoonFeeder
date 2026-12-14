@@ -15,7 +15,8 @@ import { deleteSection, restartSection } from '../../main/course/section/section
 import { SaveData } from '../../main/dataaccess/saveData/saveData';
 import { Json } from '../../main/dataaccess/saveData/saveFile';
 import { COURSE_NAME } from '../../main/dataaccess/webstorage/webStorage';
-import { getQuizState } from '../../main/quiz/stateActionDispatcher';
+import { resolvePosition } from '../../main/course/position/position';
+import { readPosition, writePosition } from '../../main/course/position/positionStore';
 import type { SectionRange, SlideInterface } from '../../main/slide/slideInterface';
 
 const course = load(readFileSync('src/courses/test/course.yml', 'utf8')) as Course;
@@ -133,25 +134,17 @@ describe('sectionData', () => {
     expect(sectionSlides(slides, range).map((s) => s.txt)).toEqual(['b', 'c']);
   });
 
-  it('ownedKeys section scope is the range', () => {
-    expect([...ownedKeys(slides, range, 'section')]).toEqual(['b', 'c']);
-  });
-
-  it('ownedKeys onward scope is the range and everything after', () => {
-    expect([...ownedKeys(slides, range, 'onward')].sort()).toEqual(['b', 'c', 'd', 'e']);
+  it('ownedKeys is the range', () => {
+    expect([...ownedKeys(slides, range)]).toEqual(['b', 'c']);
   });
 
   it('a key shared with a slide outside is not owned (title is the save key)', () => {
     const shared = ['a', 'b', 'c', 'b', 'e'].map(mk);
-    expect([...ownedKeys(shared, range, 'section')]).toEqual(['c']);
-    // onward: b also appears before the section? no, a,b... start=1 so 'a' only is kept
-    expect([...ownedKeys(shared, range, 'onward')].sort()).toEqual(['b', 'c', 'e']);
-    const before = ['b', 'b', 'c', 'd', 'e'].map(mk);
-    expect([...ownedKeys(before, range, 'onward')].sort()).toEqual(['c', 'd', 'e']);
+    expect([...ownedKeys(shared, range)]).toEqual(['c']);
   });
 
   it('empty txt is never owned', () => {
-    expect([...ownedKeys(['', 'x'].map(mk), { path: [], start: 0, end: 2 }, 'section')]).toEqual(['x']);
+    expect([...ownedKeys(['', 'x'].map(mk), { path: [], start: 0, end: 2 })]).toEqual(['x']);
   });
 });
 
@@ -186,15 +179,23 @@ describe('deleteSection and restartSection', () => {
     expect(slides.map((s) => s.cont)).toEqual([true, false, false, true, true]);
   });
 
-  it('restart removes the section and everything after, so the course resumes there', async () => {
+  it('restart removes only the section and moves the learner to its start', async () => {
     await restartSection(slides, range);
-    expect(await saved()).toEqual(['a']);
+    expect(await saved()).toEqual(['a', 'd', 'e']);
+    expect(resolvePosition(slides, SaveData.getSaved(), readPosition())).toEqual({ kind: 'slide', index: 1 });
   });
 
   it('restart of the first section leaves nothing, which begins the course', async () => {
     await restartSection(slides, { path: [], start: 0, end: 5 });
     expect(await saved()).toEqual([]);
-    expect(getQuizState(slides, await SaveData.get(), true)).toBe('BEGIN');
+    expect(resolvePosition(slides, SaveData.getSaved(), readPosition())).toEqual({ kind: 'slide', index: 0 });
+  });
+
+  it('delete keeps the place, even when the removed records decided it', async () => {
+    await SaveData.removeKeys(new Set(['d', 'e']));
+    writePosition(3); // on 'd', after a, b and c
+    await deleteSection(slides, range);
+    expect(resolvePosition(slides, SaveData.getSaved(), readPosition())).toEqual({ kind: 'slide', index: 3 });
   });
 
   it('getSaved reads the records synchronously, in order, and is empty with no course', async () => {
@@ -217,25 +218,5 @@ describe('deleteSection and restartSection', () => {
     COURSE_NAME.set('sectest');
     await expect(deleteSection(slides, range)).resolves.toBeUndefined();
     expect(await saved()).toEqual([]);
-  });
-});
-
-describe('a finished course with a deleted middle section still ends', () => {
-  it('is END when the last slide was the last answer, though saves < slides', () => {
-    const slides = ['a', 'b', 'c'].map(mk);
-    const saves = [new SaveData('a', '', 't', true), new SaveData('c', '', 't', true)];
-    expect(getQuizState(slides, saves, true)).toBe('END');
-  });
-
-  it('is not END when the last answer is an earlier slide', () => {
-    const slides = ['a', 'b', 'c'].map(mk);
-    const saves = [new SaveData('a', '', 't', true)];
-    expect(getQuizState(slides, saves, true)).toBe('NEXT');
-  });
-
-  it('is not END if the last slide is saved but not yet continued', () => {
-    const slides = ['a', 'b', 'c'].map(mk);
-    const saves = [new SaveData('a', '', 't', true), new SaveData('c', '', 't', false)];
-    expect(getQuizState(slides, saves, true)).toBe('DECORATE');
   });
 });

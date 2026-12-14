@@ -101,6 +101,7 @@ import {
   sectionSlides,
 } from '../../../../../../mediator';
 import reloadApp from '../../../../../../composables/reloadApp';
+import { useSlideStore } from '../../../../../../stores/slideStore';
 
 const props = defineProps<{
   /** Path of the selected division from the course root ([] is the course). */
@@ -135,10 +136,7 @@ const answeredCount = computed(() => answered.value.length);
 const evaluationHtml = computed(() => evaluate(answered.value));
 
 const warning = computed(() => {
-  if (pending.value === 'delete') return t('sectionSummary.deleteWarning');
-  const r = range.value;
-  const hasLater = r !== undefined && r.end < Json.get().length;
-  return t(hasLater ? 'sectionSummary.restartWarningLater' : 'sectionSummary.restartWarning');
+  return t(pending.value === 'delete' ? 'sectionSummary.deleteWarning' : 'sectionSummary.restartWarning');
 });
 
 async function confirm(): Promise<void> {
@@ -149,6 +147,7 @@ async function confirm(): Promise<void> {
   try {
     if (action === 'delete') {
       await deleteSection(Json.get(), r);
+      useSlideStore().answerSaved(); // other views of progress read again
       pending.value = null;
       emit('changed');
       closeSummary();

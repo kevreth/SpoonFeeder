@@ -47,7 +47,13 @@
       <component> switcher (PRD-001/003). The switcher is hidden while a review
       session/prompt is active so the two surfaces never overlap.
     -->
-    <div v-show="!quizComplete" class="sf-slide-surface">
+    <!-- Nothing left ahead, but earlier units are unfinished (PRD-026). -->
+    <div v-if="choosing && !showSession && !showPrompt" data-cy="choose-unit">
+      <p class="sf-choose">{{ $t('units.choose') }}</p>
+      <UnitList />
+    </div>
+
+    <div v-show="!quizComplete && !choosing" class="sf-slide-surface">
       <NarrationControl v-if="!showSession && !showPrompt" />
       <GroupContextBanner
         v-if="currentSlide && currentSlide.groupId && !showSession && !showPrompt"
@@ -55,6 +61,7 @@
       />
       <!-- Outside the keyed exercise component, so a stage persists across slides (PRD-013). -->
       <StagePlayer
+        :key="jumps"
         v-if="currentSlide && !showSession && !showPrompt"
         :stage-ref="currentSlide.stage"
         :slide-key="currentSlide.txt"
@@ -63,7 +70,7 @@
       <component
         :is="exerciseComponent"
         v-if="exerciseComponent && currentSlide && !showSession && !showPrompt"
-        :key="currentSlide.txt"
+        :key="`${jumps}:${slideNumber}:${currentSlide.txt}`"
         :slide="currentSlide"
         :multiple="currentSlideType === 'ma' || currentSlideType === 'ema'"
         :restored="restored"
@@ -97,6 +104,9 @@ import {
   evaluate,
   postRender,
   firePreAdvanceHook,
+  completedBy,
+  finishedPrefix,
+  writePosition,
   AudioPlayer,
   MUTE,
 } from '../mediator';
@@ -123,6 +133,7 @@ import reloadPage from '../composables/startOver';
 import { EXERCISE_COMPONENTS } from '../components/exercise/exerciseComponents';
 import GroupContextBanner from '../components/exercise/GroupContextBanner.vue';
 import StagePlayer from '../components/stage/StagePlayer.vue';
+import UnitList from '../components/units/UnitList.vue';
 import NarrationControl from '../components/narration/NarrationControl.vue';
 import { useNarration } from '../composables/useNarration';
 import { markSentence, markWord, readAlongTarget } from '../../ts/main/narration';
@@ -134,7 +145,10 @@ import { markSentence, markWord, readAlongTarget } from '../../ts/main/narration
  * review path — PRD-003).
  */
 const slideStore = useSlideStore();
-const { currentSlide, currentSlideType, quizComplete, restored } = storeToRefs(slideStore);
+const { currentSlide, currentSlideType, quizComplete, restored, choosing, jumps } = storeToRefs(slideStore);
+
+/** Tells apart slides whose text is the same or empty. */
+const slideNumber = computed(() => (currentSlide.value ? Json.get().indexOf(currentSlide.value) : -1));
 
 const exerciseComponent = computed<Component | null>(() => {
   const type = currentSlideType.value;
@@ -167,6 +181,20 @@ watch(currentSlide, (slide) => {
 watch(quizComplete, (done) => {
   if (done) narrator.cancel();
 });
+watch(choosing, (now) => {
+  if (now) narrator.cancel();
+});
+// An explanation belongs to the slide that was left. Run at once, so the new
+// slide's narration is not the one cancelled.
+watch(
+  jumps,
+  () => {
+    narrator.cancel();
+    showExplain.value = false;
+    explainText.value = '';
+  },
+  { flush: 'sync' },
+);
 
 const audioEl = ref<HTMLAudioElement | null>(null);
 let audioPlayer: AudioPlayer | null = null;
@@ -189,7 +217,10 @@ function handleAnswer({ selected, correct }: { selected: AnswerType; correct: bo
   // Visual and tactile learners hear no sound cues; the feedback is on screen.
   const silent = settings.access === 'VISUAL' || settings.access === 'TACTILE';
   if (!slide.immediateConclusion && !silent) audioPlayer?.playAudio(correct);
-  void slide.saveData().then(() => slideStore.answerSaved());
+  void slide.saveData().then(() => {
+    if (currentSlide.value === slide) writePosition(Json.get().indexOf(slide));
+    slideStore.answerSaved();
+  });
   if (!slide.immediateConclusion) void narrator.onAnswer(slide, correct);
   showExplain.value = !!slide.exp;
   explainText.value = slide.exp ?? '';
@@ -203,8 +234,11 @@ async function handleContinue(): Promise<void> {
   showExplain.value = false;
   explainText.value = '';
   await SaveData.setContinueTrue(txt);
-  const nextSlideIndex = Json.findMatchingSlide(txt) + 1;
-  await firePreAdvanceHook(nextSlideIndex);
+  // The slide itself, not the first with its text: texts can repeat.
+  const found = Json.get().indexOf(slide);
+  const index = found < 0 ? Json.findMatchingSlide(txt) : found;
+  writePosition(index, true);
+  await firePreAdvanceHook(index);
   await showSlides(document);
 }
 
@@ -283,16 +317,17 @@ watch(reviewLaunchPending, async (req) => {
   await runReviewSession(req.boundary, req.type);
 });
 
-setPreAdvanceHook(async (nextSlideIndex: number) => {
+setPreAdvanceHook(async (finishedIndex: number) => {
   const course = CourseFile.get();
   if (!course) return;
 
   const courseName = COURSE_NAME.get();
-  if (courseName) setHighestReachedIndex(nextSlideIndex, courseName);
+  const saves = SaveData.getSaved();
+  if (courseName) setHighestReachedIndex(finishedPrefix(Json.get(), saves), courseName);
   void refreshDueState(); // a newly completed scope can unlock due items
 
   const bmap = buildBoundaryMap(course);
-  const matching = bmap.filter((b) => b.slideIndex === nextSlideIndex);
+  const matching = completedBy(bmap, finishedIndex, Json.get(), Json.sections(), saves);
   if (matching.length === 0) return;
 
   for (const boundary of matching) {
@@ -395,6 +430,9 @@ function initialize() {
 </script>
 
 <style>
+.sf-choose {
+  text-align: center;
+}
 /* Read-along: background plus underline, so colour is not the only cue. */
 ::highlight(sf-read-along) {
   background-color: rgba(255, 213, 0, 0.45);

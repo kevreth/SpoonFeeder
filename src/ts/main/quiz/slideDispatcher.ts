@@ -1,67 +1,34 @@
-import { last } from 'lodash';
-import type { SlideInterface } from '../slide/slideInterface';
-import type { StateActions } from './stateActionDispatcher';
+import type { AnswerType } from '../slide/slideInterface';
 import { Json } from '../dataaccess/saveData/saveFile';
 import { SaveData } from '../dataaccess/saveData/saveData';
-import { dispatch2 } from './stateActionDispatcher';
+import { resolvePosition } from '../course/position/position';
+import { readPosition, writePosition } from '../course/position/positionStore';
 import { useSlideStore } from '../../../vue/stores/slideStore';
-
-export async function showSlides(doc: Document): Promise<void> {
-  const slides = Json.get();
-  const saves = await SaveData.get();
-  const ss = new SlideDispatcher(doc, saves);
-  dispatch2(ss, slides, saves, true);
-}
-
-export function fillMatchingSlide(slide: SlideInterface, last: SaveData) {
-  slide.cont = last.cont;
-  slide.res = last.result;
-}
 
 /**
  * Drives quiz flow by pushing the active slide into the Pinia slide store
- * (ADR-019); the Vue layer renders reactively from the store. This class does
- * not touch the DOM — the legacy imperative renderer was removed in PRD-003.
+ * (ADR-019); the Vue layer renders reactively from the store. Which slide that
+ * is comes from the position rules (PRD-026). This does not touch the DOM.
  *
- * `doc` is retained on the signature for caller compatibility (callers still
- * pass it) but is unused by the store-driven flow.
+ * `doc` is retained on the signature for caller compatibility. `jump` marks a
+ * move to another place in the course, not the next step.
  */
-class SlideDispatcher implements StateActions<void> {
-  constructor(
-    public doc: Document,
-    private saves: SaveData[]
-  ) {}
-
-  private getSlide(increment: number) {
-    const save = last(this.saves) as SaveData;
-    const idx = Json.findMatchingSlide(save.txt);
-    const slide = Json.getMatchingSlide(idx + increment);
-    fillMatchingSlide(slide, save);
-    return slide;
-  }
-
-  begin(): void {
-    const slide = Json.getFirstSlide();
-    useSlideStore().setSlide(slide, slide.type);
-  }
-
-  current(): void {
-    throw new Error('current() is unreachable from showSlides (advance=true)');
-  }
-
-  decorate(): void {
-    // Reload mid-slide (answered, not yet continued): restore the answered
-    // state. `restored = true` tells the component to render from slide.res.
-    const slide = this.getSlide(0);
-    useSlideStore().setSlide(slide, slide.type, true);
-  }
-
-  next(): void {
-    const slide = this.getSlide(1);
-    useSlideStore().setSlide(slide, slide.type);
-  }
-
-  end(): void {
-    useSlideStore().setQuizComplete();
-  }
+export async function showSlides(_doc: Document, jump = false): Promise<void> {
+  const slides = Json.get();
+  const saves = await SaveData.get();
+  const target = resolvePosition(slides, saves, readPosition());
+  const store = useSlideStore();
+  if (target.kind === 'done') return store.setQuizComplete();
+  if (target.kind === 'choose') return store.setChoosing();
+  const slide = slides[target.index];
+  if (!slide) return;
+  // Each slide shows its own record, if it has one.
+  const record = saves.find((s) => s.txt === slide.txt);
+  slide.res = record ? record.result : ('' as AnswerType);
+  slide.cont = record?.cont ?? false;
+  writePosition(target.index);
+  // Counted together with the new slide, so the old one is never remounted.
+  if (jump) store.jumped();
+  // Answered but not continued (reload, or coming back): show the answer.
+  store.setSlide(slide, slide.type, !!record && !record.cont);
 }

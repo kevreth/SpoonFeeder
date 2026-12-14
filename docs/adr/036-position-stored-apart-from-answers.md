@@ -28,7 +28,8 @@ keys can disagree.
 ## Decision
 
 Store `position_<course>` with its own version. It records the slide's text and
-index, and the answer list's length and last key when written. It is used only
+index, the answer list's length and last key when written, and whether the
+slide was continued past (needed for slides with no text, which have no answer). It is used only
 while those still match; otherwise the old rule applies.
 
 ## Rationale

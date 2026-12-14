@@ -41,3 +41,4 @@ export {
 export { buildDraft, restoreDraft, describeDraft } from './reviewDraft';
 export type { RestoredReview } from './reviewDraft';
 export { subscribeDraftOffer } from './scheduleService';
+export { completedBy, isUnlocked } from './unlock';

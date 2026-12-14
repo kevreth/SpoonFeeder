@@ -2,6 +2,7 @@ import { readFileSync } from 'fs';
 import { load } from 'js-yaml';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { flushPromises, mount } from '@vue/test-utils';
+import { createPinia, setActivePinia } from 'pinia';
 import { createI18n } from 'vue-i18n';
 import SummaryTable from '../../../vue/components/menuoverlay/menubtn/droplist/overlaytable/progresstable/SummaryTable.vue';
 import CourseList from '../../../vue/components/menuoverlay/menubtn/droplist/courseselector/CourseList.vue';
@@ -33,6 +34,7 @@ function mountSummary(path: number[], complete: boolean, locale = 'en-US') {
 }
 
 beforeEach(() => {
+  setActivePinia(createPinia());
   localStorage.clear();
   sessionStorage.clear();
   reload.mockClear();
@@ -142,16 +144,12 @@ describe('SummaryTable (issue #117)', () => {
     expect(reload).toHaveBeenCalledTimes(1);
   });
 
-  it('Restart warns about later sections when there are some', async () => {
+  it('Restart warns only about the section itself', async () => {
     const w = mountSummary(MODULE, true);
     await w.find('[data-cy="summary-restart"]').trigger('click');
-    expect(w.find('[data-cy="summary-warning"]').text()).toContain('every later section');
-  });
-
-  it('Restart of the whole course has no later sections to warn about', async () => {
-    const w = mountSummary([], true);
-    await w.find('[data-cy="summary-restart"]').trigger('click');
-    expect(w.find('[data-cy="summary-warning"]').text()).not.toContain('later');
+    const warning = w.find('[data-cy="summary-warning"]').text();
+    expect(warning).toContain('Restart this section');
+    expect(warning).not.toContain('later');
   });
 
   it('does nothing when the section is not complete, even if confirmed', async () => {

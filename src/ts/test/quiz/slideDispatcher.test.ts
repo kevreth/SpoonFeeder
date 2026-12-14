@@ -55,8 +55,9 @@ describe('showSlides', () => {
     expect(store.currentSlide).toBeNull();
   });
 
-  it('marks the quiz complete when the last slide is saved but earlier saves were deleted', async () => {
+  it('asks for a unit when the last slide is saved but earlier answers were deleted', async () => {
     const store = await resume([saved('q3', true)]);
-    expect(store.quizComplete).toBe(true);
+    expect(store.quizComplete).toBe(false);
+    expect(store.choosing).toBe(true);
   });
 });

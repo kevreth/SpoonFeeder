@@ -22,6 +22,14 @@
         </span>
         <span>{{ $t('droplist.progress') }}</span>
       </div>
+      <div class="dropItem" data-cy="menu-units" @click="units = true">
+        <span class="dropIcon">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2 3.5h10M2 7h10M2 10.5h10" stroke="#00bfff" stroke-width="1.2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span>{{ $t('droplist.units') }}</span>
+      </div>
       <!-- Disable course selector -->
       <!-- <div class="dropItem" @click="courseList = true">
         <span class="dropIcon">
@@ -134,6 +142,9 @@
   </q-menu>
 
   <OverlayTable :isEnable="isEnable" v-model:showOverlay="overlay" />
+  <q-dialog v-model="units">
+    <UnitList @chosen="units = false" />
+  </q-dialog>
   <CourseSelector
     :isEnable="isEnable"
     v-model="courseList"
@@ -151,12 +162,14 @@ import { ref } from 'vue';
 import OverlayTable from './overlaytable/OverlayTable.vue';
 import CourseSelector from './courseselector/CourseSelector.vue';
 import SettingsOverlay from './settings/SettingsOverlay.vue';
+import UnitList from '../../../units/UnitList.vue';
 import { reviewMenuOpen, dueCount } from '../../../../composables/reviewMenuState';
 
 const emit = defineEmits(['keyDeleted']);
 const isEnable = ref(false);
 const droplist = ref(false);
 const overlay = ref(false);
+const units = ref(false);
 const courseList = ref(false);
 const settingOverlay = ref(false);
 </script>
