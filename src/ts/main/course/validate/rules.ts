@@ -127,6 +127,17 @@ const answerInOptions: Rule = {
   },
 };
 
+/** An AsciiDoc image macro, block (`image::`) or inline (`image:`). */
+const IMAGE_MACRO = /image::?([^\s:[\]][^\s[\]]*)\[/g;
+
+/** Resolves `.` and `..`, so a shared folder beside the course reads plainly. */
+const normalizePath = (path: string) =>
+  path.split('/').reduce<string[]>((out, part) => {
+    if (part === '..') out.pop();
+    else if (part && part !== '.') out.push(part);
+    return out;
+  }, []).join('/');
+
 /** Files a slide refers to, as paths from the repository root. */
 export function assetRefs(slide: RawSlide, course: string): string[] {
   const refs: string[] = [];
@@ -139,6 +150,7 @@ export function assetRefs(slide: RawSlide, course: string): string[] {
   const texts: unknown[] = [
     slide.txt,
     slide.exp,
+    slide.ref,
     ...(Array.isArray(slide.o) ? (slide.o as unknown[]) : []),
     ...(isMap(slide.list) ? Object.values(slide.list) : []),
   ];
@@ -146,6 +158,9 @@ export function assetRefs(slide: RawSlide, course: string): string[] {
     if (typeof t !== 'string') continue;
     for (const m of t.matchAll(/\b(svg|html)=([A-Za-z0-9_.]*[A-Za-z0-9_])/g))
       refs.push(`src/courses/${course}/${m[2]}.${m[1]}`);
+    // The renderer resolves an image from the course folder.
+    for (const m of t.matchAll(IMAGE_MACRO))
+      if (!/^(https?:|data:)/i.test(m[1])) refs.push(normalizePath(`src/courses/${course}/${m[1]}`));
   }
   return refs;
 }

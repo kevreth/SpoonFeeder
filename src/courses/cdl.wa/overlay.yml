@@ -1,0 +1,33 @@
+# What Washington adds, replaces or removes from ../cdl.common/common.yml.
+name: 'CDL: Washington'
+changes:
+# The Washington lesson below says this for itself.
+- op: remove
+  key: state-rules
+# Washington also limits renewal, so its question says so.
+- op: replace
+  key: permit-validity
+  item:
+    type: mc
+    txt: A Washington learner's permit can be renewed once. For how long is it valid as first issued?
+    o: ['{{cdl.clp.valid_days}}', '30 days', '900 days']
+- op: add
+  at: [Licensing, Permit and licence rules]
+  item:
+    name: Washington rules
+    inst:
+    - type: info
+      txt: Washington adds its own conditions on training, supervision and timing.
+    exercises:
+    - type: mc
+      txt: How many times may a Washington learner's permit be renewed?
+      o: ['{{wa.permit.renewals}}', '3 time', '5 time']
+    - type: mc
+      txt: In Washington, how long after passing the skills test must you wait before the licence can be issued?
+      o: ['{{wa.test.wait_hours}}', '2 hours', '720 hours']
+    - type: mc
+      txt: Practising on a Washington permit, your supervisor needs how much experience in that class of vehicle?
+      o: ['{{wa.supervisor.class_years}}', '8 years', '10 years']
+    - type: mc
+      txt: And how much driving experience in total must that Washington supervisor have?
+      o: ['{{wa.supervisor.total_years}}', '12 years', '15 years']

@@ -1,4 +1,4 @@
-.PHONY: coverage test check lint typecheck unit
+.PHONY: coverage test check lint typecheck unit cdl cdl-facts cdl-copycheck
 
 # Quality infrastructure (shared fragment). This is a TypeScript project, so it
 # includes quality-ts.mk only; checks.mk is the Python developer-check fragment
@@ -44,3 +44,14 @@ voice:
 	VOICE_EXPORT=$(VOICE_COURSE) npx vitest run src/ts/test/narration/voiceExport.test.ts
 	$(VOICE_PYTHON) voice/generate.py $(VOICE_COURSE)
 	$(VOICE_PYTHON) voice/align.py $(VOICE_COURSE)
+
+# CDL courses (PRD-025). cdl rewrites each state's course.yml from the shared
+# material; cdl-facts prints the fact table; cdl-copycheck looks for manual text
+# (set MANUALS_DIR if the manuals are elsewhere).
+CDL_TEST := npx vitest run src/ts/test/course/cdl.test.ts
+cdl:
+	CDL_WRITE=1 $(CDL_TEST)
+cdl-facts:
+	CDL_TABLE=1 $(CDL_TEST)
+cdl-copycheck:
+	CDL_COPYCHECK=1 $(CDL_TEST)

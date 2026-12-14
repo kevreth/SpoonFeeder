@@ -1,0 +1,187 @@
+# Shared CDL material (PRD-025). Values come from facts: {{id}} or {{id wrong=N}}.
+# `key` lets a state replace or remove a slide; neither reaches course.yml.
+name: CDL
+units:
+- name: Before you start
+  lessons:
+  - name: About this course
+    modules:
+    - name: What this is
+      inst:
+      - type: info
+        txt: |
+          This is a study aid written for SpoonFeeder.
+          It is not an official publication of any state
+          or licensing agency, and its questions are not
+          taken from any real test.
+          Check current rules with your licensing agency.
+- name: Air brakes
+  lessons:
+  - name: How the system works
+    modules:
+    - name: From engine to wheel
+      inst:
+      - type: info
+        txt: |
+          image::../cdl.common/images/air-system.svg[Air flows from compressor to tank, pedal and brake chamber]
+
+          An engine-driven compressor fills storage tanks.
+          Pressing the pedal lets tank air into the brake chambers,
+          which push the brakes on at the wheels.
+      exercises:
+      - type: mc
+        txt: What does the governor cut-out level do?
+        o:
+        - Stops the compressor pumping into the tanks
+        - Applies the parking brakes
+        - Releases air from the brake chambers
+      - type: mc
+        txt: A governor typically stops the compressor at about what tank pressure?
+        o: ['{{brake.governor.cut_out}}', '60 psi', '200 psi']
+      - type: mc
+        txt: A governor typically lets the compressor start again at about what tank pressure?
+        o: ['{{brake.governor.cut_in}}', '40 psi', '180 psi']
+      - type: mc
+        txt: A safety relief valve is usually set to open at what pressure?
+        o: ['{{brake.safety_valve.psi}}', '75 psi', '300 psi']
+    - name: Keeping the air clean and dry
+      inst:
+      - type: info
+        txt: |
+          Compressed air carries water and oil, which collect in the tanks.
+          Drain them, because trapped water can freeze and disable the brakes.
+      exercises:
+      - type: bool
+        txt: Every air tank must offer a way to drain it by hand.
+        ans: '{{brake.tank.manual_drain}}'
+  - name: Warnings and spring brakes
+    modules:
+    - name: Low-air warning
+      inst:
+      - type: info
+        txt: |
+          A warning you can see, often with a buzzer,
+          tells you that tank pressure is getting low.
+          When it comes on, stop safely while you still control the brakes.
+      exercises:
+      - type: mc
+        txt: By the time tank pressure has fallen to what level must the low-air warning be on?
+        o: ['{{brake.warning.psi}}', '20 psi', '95 psi']
+      - type: bool
+        txt: A warning that first appears at {{brake.warning.psi wrong=30}} is soon enough.
+        ans: 'no'
+    - name: Spring and parking brakes
+      inst:
+      - type: info
+        txt: |
+          image::../cdl.common/images/spring-brake.svg[Air holds the spring back; without air the spring applies the brake]
+
+          Powerful springs apply the parking and emergency brakes.
+          Air pressure holds the springs back while you drive.
+      exercises:
+      - type: bool
+        txt: A parking brake may rely on air pressure to stay applied.
+        ans: '{{brake.parking.air_only}}'
+      - type: mc
+        txt: In a tractor or straight truck, spring brakes come fully on when pressure falls into which range?
+        o: ['{{brake.spring.range}}', '60 to 80 psi', '100 to 125 psi']
+  - name: Checking the system
+    modules:
+    - name: Pressure build-up and slack
+      inst:
+      - type: info
+        txt: |
+          Before driving, confirm that pressure builds quickly enough
+          and that the brakes are in adjustment.
+      exercises:
+      - type: mc
+        txt: In a dual system at operating engine speed, pressure should climb from 85 to 100 psi within what time?
+        o: ['{{brake.buildup.seconds}}', '180 seconds', '600 seconds']
+      - type: mc
+        txt: You pull a slack adjuster by hand. Beyond about how much push rod movement does it probably need adjusting?
+        o: ['{{brake.slack.travel}}', '4 inch', '8 inch']
+    - name: Leak tests with brakes released
+      inst:
+      - type: info
+        txt: |
+          Charge the system, shut off the engine, release the brakes,
+          and watch the gauge for one minute.
+      exercises:
+      - type: mc
+        txt: With brakes released, what one-minute pressure drop is the limit for a single vehicle?
+        o: ['{{brake.leak.static.single}}', '9 psi', '14 psi']
+      - type: mc
+        txt: With brakes released, what one-minute pressure drop is the limit for two coupled vehicles that both have air brakes?
+        o: ['{{brake.leak.static.combo2}}', '10 psi', '15 psi']
+      - type: mc
+        txt: With brakes released, what one-minute pressure drop is the limit for three or more coupled vehicles that all have air brakes?
+        o: ['{{brake.leak.static.combo3}}', '11 psi', '16 psi']
+    - name: Leak tests with the pedal held
+      inst:
+      - type: info
+        txt: |
+          Next hold the foot brake fully on, engine still off,
+          and watch the gauge for another minute.
+          A faster drop than allowed means a leak to repair before driving.
+      exercises:
+      - type: mc
+        txt: With the pedal held, what one-minute pressure drop is the limit for a single vehicle?
+        o: ['{{brake.leak.applied.single}}', '9 psi', '14 psi']
+      - type: mc
+        txt: With the pedal held, what one-minute pressure drop is the limit for two coupled vehicles that both have air brakes?
+        o: ['{{brake.leak.applied.combo2}}', '10 psi', '15 psi']
+      - type: mc
+        txt: With the pedal held, what one-minute pressure drop is the limit for three or more coupled vehicles that all have air brakes?
+        o: ['{{brake.leak.applied.combo3}}', '11 psi', '16 psi']
+  - name: Using air brakes
+    modules:
+    - name: Lag, antilock brakes and restrictions
+      inst:
+      - type: info
+        txt: |
+          Air takes a moment to reach the wheels, so an air-braked vehicle
+          travels further before braking begins. This delay is called brake lag.
+      exercises:
+      - type: mc
+        txt: At 55 mph on dry pavement, brake lag adds roughly how much distance?
+        o: ['{{brake.lag.feet}}', '3 feet', '320 feet']
+      - type: mc
+        txt: New truck tractors with air brakes have needed antilock brakes since March 1 of which year?
+        o: ['{{brake.abs.tractor_year}}', '1975', '2012']
+      - type: mc
+        txt: Other new air-braked vehicles, such as trailers, have needed antilock brakes since March 1 of which year?
+        o: ['{{brake.abs.other_year}}', '1980', '2015']
+      - type: mc
+        txt: Which restriction code marks a driver who may not operate any vehicle equipped with air brakes?
+        o: ['{{brake.restriction.air}}', 'E', 'V']
+      - type: mc
+        txt: Which restriction code marks a driver limited to vehicles without full air brakes?
+        o: ['{{brake.restriction.full_air}}', 'M', 'V']
+- name: Licensing
+  lessons:
+  - name: Permit and licence rules
+    modules:
+    - name: Learner's permit
+      inst:
+      - type: info
+        key: state-rules
+        txt: Federal rules set a floor. Your state may add rules of its own.
+      exercises:
+      - type: mc
+        txt: What is the youngest age for a commercial learner's permit?
+        o: ['{{cdl.age.permit}}', '16 years', '25 years']
+      - type: mc
+        txt: For how long must you hold a commercial learner's permit before taking the skills test?
+        o: ['{{cdl.clp.wait_days}}', '2 days', '90 days']
+      - type: mc
+        key: permit-validity
+        txt: For how long is a commercial learner's permit valid as first issued, at most?
+        o: ['{{cdl.clp.valid_days}}', '30 days', '900 days']
+    - name: Alcohol
+      inst:
+      - type: info
+        txt: Commercial drivers are held to a stricter alcohol limit than other drivers.
+      exercises:
+      - type: mc
+        txt: At what alcohol concentration or higher does operating a commercial vehicle disqualify a driver?
+        o: ['{{cdl.bac.limit}}', '0.08 percent', '0.12 percent']

@@ -60,7 +60,7 @@ A **fact** is one checkable thing a learner must know, independent of any wordin
 
 - an ID,
 - a statement in our own words,
-- a type: number (with unit), yes/no, one choice, a set, or short text,
+- a type: number (with unit), range, yes/no, one choice, a set, or short text,
 - the federal value and citation, where a federal rule covers it.
 
 Each state records, for every fact its course uses, one of:
@@ -125,3 +125,23 @@ Placeholders and keys exist only in the source files. The generated `course.yml`
 - A manual run through `cdl.wa` in the browser, including a shared drawing.
 
 The copied-text check flags any run of eight or more words that also appears in a manual. The manuals are outside the repository, so it is a local `make` target, not part of the test suite. It finds copying, not close paraphrase, so a person still reads the content.
+
+## Findings from the pilot
+
+What Washington's and California's facts showed about the model:
+
+| Finding | Handling |
+|---|---|
+| Spring brakes come on across a range of pressures | Added the `range` type |
+| Washington warns at 60 psi; the federal equipment minimum is 55 | `differs`, as designed |
+| Washington gives one leak limit for any combination; California gives more for three or more vehicles | Washington records its figure under each fact |
+| California allows less loss if the towed vehicle has no air brakes | Not expressible as one value. The shared questions say the vehicles have air brakes |
+| Washington words a limit "less than", California "not more than" | Questions ask for "the limit", which suits both |
+| California's handbook gives two different warning pressures | One value recorded, with the conflict in the entry's `note` |
+
+A California course would need no overlay for the shared air brake questions. Its licensing rules that differ in substance would.
+
+## Authoring limits
+
+- The renderer resolves only the **first** image in a text field from the course folder, and draws it 200 px high. One image per field, no wider than about 3:2.
+- The manuals used are converted copies, and the Washington one shows no edition.
