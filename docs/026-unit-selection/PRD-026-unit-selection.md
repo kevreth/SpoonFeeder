@@ -2,7 +2,7 @@
 title: "PRD-026: Unit Selection — Study Units in Any Order Without Risking Saved Progress"
 repo: "spoonfeeder/SpoonFeeder"
 created: "2026-12-14"
-status: "Active"
+status: "Complete"
 priority: "1 (PRD-027 depends on it)"
 ---
 

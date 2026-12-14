@@ -2,7 +2,7 @@
 title: "TSK-026: Unit Selection"
 prd: "PRD-026-unit-selection.md"
 created: "2026-12-14"
-status: "In Progress"
+status: "Done"
 ---
 
 ## Protect existing data (before any code change)
@@ -42,4 +42,4 @@ status: "In Progress"
 - [x] **T-092** The current `main` build resumes from data written by this one
 - [x] **T-093** Replay snapshot differs from the baseline only by the new key
 - [x] **T-094** E2E specs pass, including choosing units
-- [ ] **T-095** `make pipeline` from `/workspace`; no open SpoonFeeder issues
+- [x] **T-095** `make pipeline` from `/workspace`; no open SpoonFeeder issues
