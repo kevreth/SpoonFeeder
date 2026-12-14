@@ -14,7 +14,7 @@ status: "TODO"
 
 - [ ] **T-005** Define the format of `facts.yml` for shared facts and for a state, including the four statuses
 - [ ] **T-006** Load and check facts: unique IDs, value matches type, source present
-- [ ] **T-007** Report a fact table comparing each state with the federal values
+- [ ] **T-007** Report a fact table comparing each state with the federal values and with other states
 
 ## Composition
 
@@ -42,6 +42,12 @@ status: "TODO"
 - [ ] **T-035** Add the "not an official publication" notice
 - [ ] **T-036** Add `cdl.wa` to `src/courses/listing.yml`
 - [ ] **T-037** A person reads the content for close paraphrase of a manual
+
+## Model check against California
+
+- [ ] **T-040** Record California's status, value and source for each fact the pilot uses, in `cdl.ca/facts.yml`
+- [ ] **T-041** Review the fact table; record each difference the model cannot express, and change the model or note the overlay it needs
+- [ ] **T-042** Confirm the shared questions stay correct with California's values
 
 ## Validation
 

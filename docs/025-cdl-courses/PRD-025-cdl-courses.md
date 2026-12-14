@@ -30,6 +30,7 @@ In:
 - A validator check for images named by AsciiDoc `image` macros.
 - A local check for text copied from the manuals.
 - One pilot course, Washington, covering the air brakes section (shared) and one module of Washington licensing rules (state-specific).
+- California's facts for the same topics, with no course, to test the fact model against real differences.
 
 Out:
 
@@ -39,6 +40,8 @@ Out:
 - Fixing the `cdl` repo.
 
 Washington is the pilot state (confirmed by the owner). Its overlap (77%) is near the middle and its manual comes from the state's own site.
+
+California is the comparison state because its overlap is low (18%), so it is likely to differ in ways the model has to express.
 
 ## Source rules
 
@@ -107,7 +110,8 @@ Placeholders and keys exist only in the source files. The generated `course.yml`
 - Changing a shared question or a Washington value changes the course after recomposing, with no edit to `course.yml`.
 - The overlay exercises all three operations.
 - Composition fails for a missing or `unverified` fact, a wrong option equal to the correct value, and an overlay target that does not exist.
-- The fact table for the pilot shows where Washington differs from the federal values.
+- The fact table shows where Washington and California differ from the federal values and from each other.
+- Every fact the pilot uses has a status and source for California. Each difference is expressible by a value or a status, or is recorded as needing an overlay or a change to the model.
 - The repository holds no manual text or image, and the copied-text check reports nothing for `cdl`.
 - The validator reports a missing image named by an `image` macro.
 - Every existing course still passes validation, and `make` passes.
