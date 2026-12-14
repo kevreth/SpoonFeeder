@@ -484,3 +484,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Implement 026, starting with save data fixtures from the current build.
 
 ---
+
+## 2026-12-14 | SpoonFeeder docs | 028-course-builds
+
+**What changed:** Wrote the epic for distributing each course as its own web and Android app, and ADR-038.
+**Blocked:** Nothing.
+**Next session:** Owner confirms `history` and `cdl.wa` as the first courses, their names and app IDs.
+
+---

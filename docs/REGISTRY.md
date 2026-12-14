@@ -29,3 +29,4 @@
 | [025-cdl-courses/PRD-025-cdl-courses.md](025-cdl-courses/PRD-025-cdl-courses.md) | PRD-025: CDL Courses — One per State, Composed from Shared Material | Complete |
 | [026-unit-selection/PRD-026-unit-selection.md](026-unit-selection/PRD-026-unit-selection.md) | PRD-026: Unit Selection — Study Units in Any Order Without Risking Saved Progress | Active |
 | [027-cdl-washington/PRD-027-cdl-washington.md](027-cdl-washington/PRD-027-cdl-washington.md) | PRD-027: The Rest of the Washington CDL Course | Active |
+| [028-course-builds/PRD-028-course-builds.md](028-course-builds/PRD-028-course-builds.md) | PRD-028: Course Builds — Each Course Distributed as Its Own Web and Android App | Active |
