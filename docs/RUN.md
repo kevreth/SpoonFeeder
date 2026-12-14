@@ -428,3 +428,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Implement TSK-024.
 
 ---
+
+## 2026-12-14 | SpoonFeeder 112db22 | 024-test-coverage
+
+**What changed:** Added unit tests for the ten exercise components and `slideDispatcher`, and a reload e2e spec. Coverage now counts all of `src/` (78.5% lines, 69% branches) with floors of 76/67. Fixed `sort` marking duplicate items wrong and empty answers being lost on reload. Separately, moved the ACIS container to Node 22 (acis 34843e3 + branch `fix/container-node-22`), which had recorded 0% coverage.
+**Blocked:** T-930: `make pipeline` exits 1 at CodeGraph sync. The host CodeGraph 0.7.3 cannot open the database. SpoonFeeder's audit, rebuilt by hand, has no quality failures.
+**Next session:** Fix host CodeGraph, rerun the pipeline, tick T-930, merge both branches.
+
+---
