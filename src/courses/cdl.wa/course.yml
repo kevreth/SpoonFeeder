@@ -14,63 +14,147 @@ units:
                   or licensing agency, and its questions are not
                   taken from any real test.
                   Check current rules with your licensing agency.
+          - name: Course overview
+            inst:
+              - type: info
+                txt: |
+                  The course has two parts.
+
+                  * *Air brakes*: the system, its warnings, how to check it, and stopping.
+                  * *Licensing*: the learner's permit and the alcohol limit.
+            exercises:
+              - type: mc
+                txt: Which part of this course covers spring brakes?
+                o:
+                  - Air brakes
+                  - Licensing
+                exp: Spring brakes are part of the air brake system.
+              - type: mc
+                txt: Which part of this course covers the learner's permit?
+                o:
+                  - Licensing
+                  - Air brakes
+                exp: Permits, like other rules about who may drive, come under licensing.
   - name: Air brakes
     lessons:
       - name: How the system works
         modules:
-          - name: From engine to wheel
+          - name: Air brake overview
+            inst:
+              - type: info
+                txt: |
+                  This part has four lessons:
+
+                  . How the system works
+                  . Warnings and spring brakes
+                  . Checking the system
+                  . Stopping and equipment rules
+            exercises:
+              - type: sort
+                txt: Put the air brake lessons in the order you will study them.
+                ans:
+                  - How the system works
+                  - Warnings and spring brakes
+                  - Checking the system
+                  - Stopping and equipment rules
+                exp: First what the parts do, then what warns you, how to check them, and how they behave on the road.
+          - name: Compressor and governor
             inst:
               - type: info
                 txt: |
                   image::../cdl.common/images/air-system.svg[Air flows from compressor to tank, pedal and brake chamber]
 
-                  An engine-driven compressor fills storage tanks.
-                  Pressing the pedal lets tank air into the brake chambers,
+                  An engine-driven *compressor* pumps air into storage tanks.
+                  Pressing the pedal lets tank air into the *brake chambers*,
                   which push the brakes on at the wheels.
+              - type: info
+                txt: |
+                  A *governor* switches the compressor's pumping off and on.
+
+                  * *Cut-out*, about 125 psi: it stops the compressor pumping into the tanks.
+                  * *Cut-in*, about 100 psi: pumping starts again.
             exercises:
               - type: mc
-                txt: What does the governor cut-out level do?
+                txt: What is the compressor's job?
+                o:
+                  - Pumps air into storage tanks
+                  - Pushes the brakes on at the wheels
+                  - Releases air from the brake chambers
+                exp: The compressor only supplies the tanks. The brake chambers are what apply the brakes.
+              - type: mc
+                txt: What does the governor do at the cut-out level?
                 o:
                   - Stops the compressor pumping into the tanks
                   - Applies the parking brakes
                   - Releases air from the brake chambers
-              - type: mc
-                txt: A governor typically stops the compressor at about what tank pressure?
-                o:
+                exp: Cut-out is the top of the range. The tanks have enough air, so pumping stops.
+              - type: gap
+                txt: The governor cuts out at about (1) and cuts back in at about (2) .
+                ans:
                   - 125 psi
-                  - 60 psi
-                  - 200 psi
-              - type: mc
-                txt: A governor typically lets the compressor start again at about what tank pressure?
-                o:
                   - 100 psi
-                  - 40 psi
-                  - 180 psi
+                exp: Cut-out is the higher figure and cut-in the lower, so tank pressure stays between the two.
+          - name: Safety relief valve
+            inst:
+              - type: info
+                txt: |
+                  The first tank has a *safety relief valve* as a backstop against
+                  too much pressure. It is normally set to open at 150 psi.
+                  Air escaping from it means a fault for a mechanic to fix.
+            exercises:
               - type: mc
-                txt: What pressure is a tank's safety relief valve normally set to vent at?
+                txt: At what pressure is a tank's safety relief valve normally set to open?
                 o:
                   - 150 psi
-                  - 75 psi
-                  - 300 psi
+                  - 110 psi
+                  - 175 psi
+                exp: That is above the governor's cut-out, so the valve opens only if pumping fails to stop.
+              - type: bool
+                txt: Air escaping from the safety relief valve is a sign of a fault.
+                ans: 'yes'
+                exp: In normal use the governor stops the compressor long before the valve has to open.
           - name: Keeping the air clean and dry
             inst:
               - type: info
                 txt: |
-                  Tanks gather moisture and oil from compressed air.
-                  In freezing weather that moisture can ice up and stop
-                  the brakes from working, so empty it out.
+                  Water and compressor oil from compressed air settle in the bottom
+                  of the tanks, so they have to be drained out.
+                  Every tank can be drained by hand; some also drain themselves.
+              - type: info
+                txt: |
+                  In freezing weather, water left in the system can turn to ice.
+                  Ice can make the brakes fail.
             exercises:
               - type: bool
                 txt: Every air tank must offer a way to drain it by hand.
                 ans: 'yes'
+                exp: Water and oil must be able to come out, even if an automatic drain stops working.
+              - type: mc
+                txt: What settles in the bottom of the air tanks?
+                o:
+                  - Water and compressor oil
+                  - Brake fluid
+                  - Dry nitrogen
+                exp: Air brakes use no brake fluid. The moisture comes in with the air, and the oil from the compressor.
+              - type: mc
+                txt: Why does water in the air system matter in freezing weather?
+                o:
+                  - Ice can make the brakes fail
+                  - It raises tank pressure too high
+                  - It drains the battery
+                exp: Ice can block the parts that air has to move through or work.
       - name: Warnings and spring brakes
         modules:
           - name: Low-air warning
             inst:
               - type: info
                 txt: |
-                  Treat the low-air warning, a signal you see and may also hear,
-                  as your cue to pull over before braking is lost.
+                  A *low-air warning* you can see, often a red light, must be on before
+                  tank pressure falls below 60 psi. A buzzer may sound too.
+              - type: info
+                txt: |
+                  Treat it as your cue to stop and park safely,
+                  while the brakes still answer.
             exercises:
               - type: mc
                 txt: By the time tank pressure has fallen to what level must the low-air warning be on?
@@ -78,199 +162,381 @@ units:
                   - 60 psi
                   - 20 psi
                   - 95 psi
+                exp: The warning comes early enough to let you stop with air still in the tanks.
               - type: bool
                 txt: A warning that first appears at 30 psi is soon enough.
                 ans: 'no'
+                exp: It must be on by 60 psi. Much lower, the spring brakes may already be starting to apply.
+              - type: mc
+                txt: The low-air warning comes on while you are driving. What should you do?
+                o:
+                  - Stop and park safely
+                  - Pump the pedal to rebuild pressure
+                  - Carry on to your destination
+                exp: Pumping the pedal uses up more air. Stop while the foot brakes still work.
           - name: Spring and parking brakes
             inst:
               - type: info
                 txt: |
                   image::../cdl.common/images/spring-brake.svg[Air holds the spring back; without air the spring applies the brake]
 
-                  Parking and emergency braking come from strong springs,
-                  which air keeps compressed while you drive.
+                  Parking and emergency brakes are worked by strong springs.
+                  Air holds the springs back while you drive, so losing the air
+                  applies the brakes.
+              - type: info
+                txt: |
+                  A parking brake must not rely on air to stay on, because air can leak away.
+                  On a tractor or straight truck, the spring brakes come fully on
+                  at 20 to 45 psi.
             exercises:
+              - type: mc
+                txt: What works the parking and emergency brakes?
+                o:
+                  - Strong springs
+                  - Air from the compressor
+                  - Hydraulic fluid
+                exp: Air works against the springs, holding them back. It does not apply these brakes.
               - type: bool
                 txt: A parking brake may rely on air pressure to stay applied.
                 ans: 'no'
+                exp: A parked vehicle can lose its air over time. A spring keeps pushing.
               - type: mc
-                txt: Falling air pressure lets a truck's spring brakes apply completely. At what pressure does that happen?
+                txt: Falling air pressure lets a truck's spring brakes come fully on. At what pressure?
                 o:
                   - 20 to 45 psi
                   - 60 to 80 psi
                   - 100 to 125 psi
+                exp: This is below the low-air warning, which is there to make you stop first.
       - name: Checking the system
         modules:
-          - name: Pressure build-up and slack
+          - name: Pressure build-up
             inst:
               - type: info
                 txt: |
-                  Before driving, confirm that pressure builds quickly enough
-                  and that the brakes are in adjustment.
+                  Run the engine at operating speed. A dual air system should then gain
+                  the pressure between 85 and 100 psi in no more than 45 seconds.
+                  Larger tanks may be allowed longer.
+              - type: info
+                txt: |
+                  If pressure builds too slowly, get it fixed before driving.
             exercises:
               - type: mc
                 txt: With the engine up to speed, how long may a dual system take to gain pressure from 85 to 100 psi?
                 o:
                   - 45 seconds
+                  - 90 seconds
                   - 180 seconds
-                  - 600 seconds
+                exp: A slow build-up means the compressor may not keep up with your braking.
               - type: mc
-                txt: Tugging a slack adjuster by hand, how much travel at the push rod suggests it is out of adjustment?
+                txt: Your air pressure builds much more slowly than the maker allows. What should you do?
                 o:
-                  - 1 inch
-                  - 4 inch
-                  - 8 inch
-          - name: Leak tests with brakes released
+                  - Get it fixed before driving
+                  - Drive gently and watch the gauge
+                  - Drain the tanks and set off
+                exp: On the road, pressure could drop far enough to force an emergency stop.
+          - name: Slack adjusters
             inst:
               - type: info
                 txt: |
-                  Start with full tanks, engine off and brakes released,
-                  then time one minute on the gauge.
+                  *Slack adjusters* link the push rods of the brake chambers to the brakes.
+                  To check one:
+
+                  . Find level ground to stop on
+                  . Put chocks at the wheels
+                  . Let off the parking brakes
+                  . Tug on the slack adjuster
+              - type: info
+                txt: |
+                  Movement of more than about 1 inch at the push rod joint
+                  is a sign that the brake needs adjusting.
+                  Badly adjusted brakes make a vehicle very hard to stop.
+            exercises:
+              - type: sort
+                txt: Put the steps for checking a slack adjuster in order.
+                ans:
+                  - Find level ground to stop on
+                  - Put chocks at the wheels
+                  - Let off the parking brakes
+                  - Tug on the slack adjuster
+                exp: The chocks go in before the parking brakes come off, so the vehicle cannot roll.
+              - type: mc
+                txt: When you pull a slack adjuster by hand, how much movement at the push rod suggests it needs adjusting?
+                o:
+                  - 1 inch
+                  - 3 inch
+                  - 5 inch
+                exp: Extra travel is push rod stroke used up before the brake starts to work.
+          - name: Leak test with brakes released
+            inst:
+              - type: info
+                txt: |
+                  To test for leaks, start with full tanks and the engine off.
+                  First release the parking brakes and watch the gauge for one minute.
+              - type: info
+                txt: |
+                  Most pressure you may lose in that minute:
+
+                  * single vehicle: 2 psi
+                  * two coupled vehicles: 3 psi
+                  * three or more: 3 psi
+
+                  These figures are for vehicles that all have air brakes.
             exercises:
               - type: mc
                 txt: With brakes released, what one-minute pressure drop is the limit for a single vehicle?
                 o:
                   - 2 psi
+                  - 7 psi
                   - 9 psi
-                  - 14 psi
-              - type: mc
-                txt: With brakes released, what one-minute pressure drop is the limit for two coupled vehicles that both have air brakes?
-                o:
+                exp: With the engine off nothing replaces lost air, so any fall on the gauge is leakage.
+              - type: gap
+                txt: With brakes released, the one-minute limit is (1) for two coupled vehicles and (2) for three or more.
+                ans:
                   - 3 psi
-                  - 10 psi
-                  - 15 psi
-              - type: mc
-                txt: With brakes released, what one-minute pressure drop is the limit for three or more coupled vehicles that all have air brakes?
-                o:
                   - 3 psi
-                  - 11 psi
-                  - 16 psi
-          - name: Leak tests with the pedal held
+                exp: Coupled vehicles have more lines and joints, so they are allowed more loss than a single vehicle.
+          - name: Leak test with the pedal held
             inst:
               - type: info
                 txt: |
-                  Repeat with the pedal held down.
-                  A bigger loss than allowed must be repaired first.
+                  Next, hold the brake pedal fully down for one minute.
+                  This tests the system with the brakes applied.
+              - type: info
+                txt: |
+                  Most pressure you may lose with the pedal held:
+
+                  * single vehicle: 3 psi
+                  * two coupled vehicles: 4 psi
+                  * three or more: 4 psi
+
+                  A bigger loss must be repaired before you drive.
             exercises:
               - type: mc
                 txt: With the pedal held, what one-minute pressure drop is the limit for a single vehicle?
                 o:
                   - 3 psi
-                  - 9 psi
-                  - 14 psi
-              - type: mc
-                txt: With the pedal held, what one-minute pressure drop is the limit for two coupled vehicles that both have air brakes?
-                o:
+                  - 8 psi
+                  - 12 psi
+                exp: Applying the brakes puts more of the system under pressure, so a little more loss is allowed than with them released.
+              - type: gap
+                txt: With the pedal held, the one-minute limit is (1) for two coupled vehicles and (2) for three or more.
+                ans:
                   - 4 psi
-                  - 10 psi
-                  - 15 psi
-              - type: mc
-                txt: With the pedal held, what one-minute pressure drop is the limit for three or more coupled vehicles that all have air brakes?
-                o:
                   - 4 psi
-                  - 11 psi
-                  - 16 psi
+                exp: These are a little higher than the limits with the brakes released.
+              - type: bool
+                txt: A leak above the limit can wait until after the trip.
+                ans: 'no'
+                exp: A leak that fails the test could leave you without brakes on the road.
       - name: Stopping and equipment rules
         modules:
-          - name: Lag, antilock brakes and restrictions
+          - name: Brake lag
             inst:
               - type: info
                 txt: |
-                  Air takes a moment to reach the wheels, so an air-braked vehicle
-                  travels further before braking begins. This delay is called brake lag.
+                  *Brake lag* is the delay while air travels to the brakes:
+                  half a second or more. At 55 mph on a dry road it adds about
+                  32 feet to a stop.
+              - type: info
+                txt: |
+                  A whole stop covers ground in four stages, one after another:
+
+                  . Perception
+                  . Reaction
+                  . Brake lag
+                  . Braking
             exercises:
+              - type: mc
+                txt: What is brake lag?
+                o:
+                  - The delay while air travels to the brakes
+                  - The time a driver takes to see a hazard
+                  - The slow fading of hot brakes
+                exp: Hydraulic brakes act almost at once. Air takes a moment to get to the wheels.
               - type: mc
                 txt: Because of brake lag, how much farther does a vehicle go at 55 mph on a dry road?
                 o:
                   - 32 feet
-                  - 3 feet
-                  - 320 feet
+                  - 5 feet
+                  - 150 feet
+                exp: The vehicle is still at speed while the air is on its way.
+              - type: sort
+                txt: Put the four stages of a stop in order.
+                ans:
+                  - Perception
+                  - Reaction
+                  - Brake lag
+                  - Braking
+                exp: You see the hazard, move to the pedal, wait for the air, and only then do the brakes slow you.
+          - name: Antilock brakes
+            inst:
+              - type: info
+                txt: |
+                  *Antilock brakes* (ABS) keep the wheels from locking in a hard stop,
+                  which helps you stay in control. They do not necessarily shorten the stop.
+              - type: info
+                txt: |
+                  New air-braked truck tractors need ABS from March 1, 1997.
+                  Other new air-braked vehicles, such as trailers, need it from March 1,
+                  1998.
+            exercises:
               - type: mc
-                txt: New truck tractors with air brakes have needed antilock brakes since March 1 of which year?
+                txt: What do antilock brakes do?
                 o:
+                  - Keep the wheels from locking
+                  - Add air to the tanks
+                  - Apply the brakes by themselves
+                exp: A locked wheel slides and cannot steer, so preventing lock keeps you in control.
+              - type: bool
+                txt: Antilock brakes always shorten the stopping distance.
+                ans: 'no'
+                exp: Their purpose is control. The stop may or may not be shorter.
+              - type: gap
+                txt: Antilock brakes are needed from March 1, (1) on new truck tractors, and from March 1, (2) on other new air-braked vehicles.
+                ans:
                   - '1997'
-                  - '1975'
-                  - '2012'
-              - type: mc
-                txt: Other new air-braked vehicles, such as trailers, have needed antilock brakes since March 1 of which year?
-                o:
                   - '1998'
-                  - '1980'
-                  - '2015'
+                exp: Tractors came first, and trailers and other vehicles followed.
+          - name: Air brake restrictions
+            inst:
+              - type: info
+                txt: |
+                  A *restriction code* on a licence limits what you may drive.
+                  Code L bars any vehicle with air brakes.
+                  It follows from skipping the air brake knowledge test, or from testing
+                  in a vehicle that has none.
+              - type: info
+                txt: |
+                  Code Z bars vehicles with full air brakes.
+                  You get it by testing in a vehicle with air-over-hydraulic brakes.
+            exercises:
               - type: mc
                 txt: Which restriction code marks a driver who may not operate any vehicle equipped with air brakes?
                 o:
                   - L
                   - E
                   - V
+                exp: It applies to a driver who has not shown any air brake ability.
               - type: mc
                 txt: Which restriction code marks a driver limited to vehicles without full air brakes?
                 o:
                   - Z
                   - M
                   - V
+                exp: Testing on a partly hydraulic system does not show you can drive with full air brakes.
+              - type: mc
+                txt: You test in a vehicle with air-over-hydraulic brakes. What are you barred from driving?
+                o:
+                  - Vehicles with full air brakes
+                  - Vehicles with hydraulic brakes
+                  - Any bus
+                exp: The restriction matches what you did not show in the test.
   - name: Licensing
     lessons:
       - name: Permit and licence rules
         modules:
+          - name: Licensing overview
+            inst:
+              - type: info
+                txt: |
+                  This part covers three things:
+
+                  . The learner's permit
+                  . The alcohol limit
+                  . Washington's own rules
+            exercises:
+              - type: sort
+                txt: Put the licensing topics in the order you will study them.
+                ans:
+                  - The learner's permit
+                  - The alcohol limit
+                  - Washington's own rules
+                exp: The rules that apply everywhere come first, then what Washington adds.
           - name: Learner's permit
-            inst: []
+            inst:
+              - type: info
+                txt: |
+                  The first step is a *commercial learner's permit*, open to people
+                  aged 18 years or over. Keep it for 14 days
+                  before you attempt the skills test.
+              - type: info
+                txt: Washington's first issue of a learner's permit lasts 180 days.
             exercises:
               - type: mc
                 txt: What is the youngest age for a commercial learner's permit?
                 o:
                   - 18 years
-                  - 16 years
-                  - 25 years
+                  - 19 years
+                  - 21 years
+                exp: This is the federal minimum for the permit itself. Some kinds of driving need you to be older.
               - type: mc
                 txt: For how long must you hold a commercial learner's permit before taking the skills test?
                 o:
                   - 14 days
-                  - 2 days
-                  - 90 days
+                  - 7 days
+                  - 30 days
+                exp: The wait gives you time to practise with a licensed driver beside you.
               - type: mc
                 txt: How long is a Washington learner's permit valid as first issued?
                 o:
                   - 180 days
-                  - 30 days
-                  - 900 days
+                  - 90 days
+                  - 730 days
+                exp: Washington issues it for about half a year.
           - name: Alcohol
             inst:
               - type: info
-                txt: Commercial drivers are held to a stricter alcohol limit than other drivers.
+                txt: |
+                  Commercial drivers are held to a stricter alcohol limit than other drivers.
+                  Driving a commercial vehicle at 0.04 percent or higher disqualifies you.
             exercises:
               - type: mc
                 txt: At what alcohol concentration or higher does operating a commercial vehicle disqualify a driver?
                 o:
                   - 0.04 percent
+                  - 0.02 percent
                   - 0.08 percent
-                  - 0.12 percent
+                exp: A large, heavy vehicle does far more harm in a crash, so the limit is strict.
+              - type: bool
+                txt: The alcohol limit for commercial vehicles is the same as for private cars.
+                ans: 'no'
+                exp: It is stricter, at 0.04 percent.
           - name: Washington rules
             inst:
               - type: info
-                txt: Washington adds its own conditions on training, supervision and timing.
+                txt: |
+                  A Washington permit may be renewed only 1 time.
+              - type: info
+                txt: |
+                  On a permit, a driver with a CDL valid for the vehicle must sit beside you.
+                  That person needs at least 2 years of experience in
+                  that class of vehicle, and 5 years of driving in all.
+              - type: info
+                txt: |
+                  After passing the skills test, wait 24 hours before going
+                  to a licensing office to have your licence issued.
             exercises:
               - type: mc
                 txt: How many times may a Washington learner's permit be renewed?
                 o:
                   - 1 time
+                  - 2 times
                   - 3 times
-                  - 5 times
+                exp: After that renewal runs out, the permit cannot be extended again.
+              - type: gap
+                txt: The driver beside a Washington permit holder needs (1) of experience in that class of vehicle and (2) of driving in all.
+                ans:
+                  - 2 years
+                  - 5 years
+                exp: The longer figure is all driving; the shorter one is time in the class of vehicle you are learning.
+              - type: bool
+                txt: A Washington permit holder may practise on public roads alone.
+                ans: 'no'
+                exp: A qualified CDL holder must be in the seat beside you to instruct.
               - type: mc
                 txt: In Washington, how long after passing the skills test must you wait before the licence can be issued?
                 o:
                   - 24 hours
-                  - 2 hours
-                  - 720 hours
-              - type: mc
-                txt: Practising on a Washington permit, your supervisor needs how much experience in that class of vehicle?
-                o:
-                  - 2 years
-                  - 8 years
-                  - 10 years
-              - type: mc
-                txt: And how much driving experience in total must that Washington supervisor have?
-                o:
-                  - 5 years
-                  - 12 years
-                  - 15 years
+                  - 48 hours
+                  - 72 hours
+                exp: Passing the test does not give you the licence on the spot.

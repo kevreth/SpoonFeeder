@@ -5,7 +5,13 @@ import { AdocVisitor } from '../../misc/adocVisitor';
 import type { SlideType } from '../../misc/slideType';
 export class Sort extends Slide implements SlideType {
   setProperties(props: SlideInterface): void {
-    ({ txt: this.txt, ans: this.ans, isExercise: this.isExercise } = props);
+    ({
+      txt: this.txt,
+      ans: this.ans,
+      exp: this.exp,
+      ref: this.ref,
+      isExercise: this.isExercise,
+    } = props);
     this.accept(new AdocVisitor());
   }
   accept(visitor: AdocVisitorInterface): void {

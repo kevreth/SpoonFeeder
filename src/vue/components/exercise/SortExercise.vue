@@ -40,6 +40,7 @@
 import { ref, computed, onMounted, nextTick } from 'vue';
 import { VueDraggable } from 'vue-draggable-plus';
 import ContinueButton from './ContinueButton.vue';
+import { displayOrder } from './displayOrder';
 import { evaluateAnswer } from '../../mediator';
 import type { SlideInterface, AnswerType } from '../../mediator';
 
@@ -60,7 +61,7 @@ const emit = defineEmits<{
 
 const answersArr = computed<string[]>(() => (props.slide.ans as string[]) ?? []);
 // Initialize synchronously so VueDraggable mounts with items already populated.
-const items = ref<Item[]>(answersArr.value.map((text, id) => ({ id, text })));
+const items = ref<Item[]>(displayOrder(answersArr.value.map((text, id) => ({ id, text }))));
 const answered = ref(false);
 const correct = ref(false);
 const rootEl = ref<HTMLElement | null>(null);

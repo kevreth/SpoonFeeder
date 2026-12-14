@@ -76,3 +76,7 @@ a build with `DEFAULT_COURSE=cdl.wa`.
 - Unit: composition from several files, `src` removal, the repeat check and the
   similarity report, with invented content.
 - E2E: the composed course, unit by unit.
+
+## Teaching standard
+
+Every stage meets PRD-029; `cdlPedagogy.test.ts` checks it for composed courses.
