@@ -51,8 +51,8 @@ status: "In Progress"
 
 ## Validation
 
-- [ ] **T-090** `make` passes
+- [x] **T-090** `make` passes
 - [x] **T-091** `yarn validate:courses` reports nothing for `cdl.wa`
 - [x] **T-092** The copied-text check reports nothing
 - [x] **T-093** Complete `cdl.wa` in the browser, including a shared drawing
-- [ ] **T-094** `make pipeline` from `/workspace`; no open SpoonFeeder issues
+- [x] **T-094** `make pipeline` from `/workspace`; no open SpoonFeeder issues
