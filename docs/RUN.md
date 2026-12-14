@@ -436,3 +436,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Fix host CodeGraph, rerun the pipeline, tick T-930, merge both branches.
 
 ---
+
+## 2026-12-14 | SpoonFeeder a7fac96 | 024-test-coverage
+
+**What changed:** Upgraded the host's global CodeGraph from 0.7.3 to 1.6.2, matching the ACIS container. CodeGraph sync and `make pipeline` now pass, so T-930 is ticked and the epic is Complete.
+**Blocked:** Nothing for SpoonFeeder. The audit shows a `pip-audit` failure in `acis` (bracex, filelock, wcmatch).
+**Next session:** Merge `feat/024-test-coverage` and acis `fix/container-node-22`.
+
+---

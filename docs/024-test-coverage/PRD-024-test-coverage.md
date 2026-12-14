@@ -2,7 +2,7 @@
 title: "PRD-024: Test Coverage — Honest Measurement, Exercise Components and Course Resume"
 repo: "spoonfeeder/SpoonFeeder"
 created: "2026-12-14"
-status: "Active"
+status: "Complete"
 priority: "2 (quality debt)"
 ---
 

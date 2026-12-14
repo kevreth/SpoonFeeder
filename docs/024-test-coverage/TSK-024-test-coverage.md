@@ -2,7 +2,7 @@
 title: "TSK-024: Test Coverage"
 prd: "PRD-024-test-coverage.md"
 created: "2026-12-14"
-status: "In Progress"
+status: "Done"
 ---
 
 ## Setup
@@ -43,4 +43,4 @@ status: "In Progress"
 - [x] **T-900** `make` — 0 failures, floors met
 - [x] **T-910** Coverage: each of the ten components at least 85% lines, `slideDispatcher.ts` at least 90%, all source at least 75%
 - [x] **T-920** `yarn test:e2e` — 0 failures
-- [ ] **T-930** `make pipeline` from `/workspace`; no open SpoonFeeder issues
+- [x] **T-930** `make pipeline` from `/workspace`; no open SpoonFeeder issues
