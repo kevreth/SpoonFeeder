@@ -452,3 +452,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Confirm the pilot state and reuse rights, then implement TSK-025.
 
 ---
+
+## 2026-12-14 | SpoonFeeder 32be2c0 | 025-cdl-courses
+
+**What changed:** Added source rules (facts only; own wording and drawings), a fact model (ADR-035) and the Washington pilot confirmation to epic 025.
+**Blocked:** Nothing.
+**Next session:** Implement TSK-025.
+
+---
