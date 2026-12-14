@@ -468,3 +468,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Do T-037, then merge `feat/025-cdl-courses`.
 
 ---
+
+## 2026-12-14 | SpoonFeeder 95f5a0b | 025-cdl-courses
+
+**What changed:** Did T-037 (author's check, accepted by the owner), reworded content close to the Washington manual, fixed two faults in the renewal questions and marked the epic complete. The pipeline was not run on this branch.
+**Blocked:** Nothing.
+**Next session:** Merge `feat/025-paraphrase-review`.
+
+---
