@@ -2,7 +2,7 @@
 title: "PRD-025: CDL Courses — One per State, Composed from Shared Material"
 repo: "spoonfeeder/SpoonFeeder"
 created: "2026-12-14"
-status: "Active"
+status: "Complete"
 priority: "3 (new content)"
 ---
 

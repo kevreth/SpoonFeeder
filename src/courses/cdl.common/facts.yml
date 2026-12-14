@@ -15,19 +15,19 @@ brake.governor.cut_in:
   type: number
   unit: psi
 brake.safety_valve.psi:
-  statement: Pressure at which the safety relief valve is usually set to open
+  statement: Normal venting pressure of the safety relief valve
   type: number
   unit: psi
 brake.spring.range:
-  statement: Pressure range in which spring brakes come fully on in a tractor or straight truck
+  statement: Air pressure range for full spring brake application, tractors and straight trucks
   type: range
   unit: psi
 brake.buildup.seconds:
-  statement: Longest a dual system should take to build from 85 to 100 psi at operating engine speed
+  statement: Dual system build time limit, 85 to 100 psi, engine up to speed
   type: number
   unit: seconds
 brake.slack.travel:
-  statement: Push rod movement, pulled by hand, above which a slack adjuster probably needs adjusting
+  statement: Hand-pulled push rod travel that signals a slack adjuster is out of adjustment
   type: number
   unit: inch
 brake.leak.static.single:

@@ -47,7 +47,7 @@ units:
                   - 40 psi
                   - 180 psi
               - type: mc
-                txt: A safety relief valve is usually set to open at what pressure?
+                txt: What pressure is a tank's safety relief valve normally set to vent at?
                 o:
                   - 150 psi
                   - 75 psi
@@ -56,8 +56,9 @@ units:
             inst:
               - type: info
                 txt: |
-                  Compressed air carries water and oil, which collect in the tanks.
-                  Drain them, because trapped water can freeze and disable the brakes.
+                  Tanks gather moisture and oil from compressed air.
+                  In freezing weather that moisture can ice up and stop
+                  the brakes from working, so empty it out.
             exercises:
               - type: bool
                 txt: Every air tank must offer a way to drain it by hand.
@@ -68,9 +69,8 @@ units:
             inst:
               - type: info
                 txt: |
-                  A warning you can see, often with a buzzer,
-                  tells you that tank pressure is getting low.
-                  When it comes on, stop safely while you still control the brakes.
+                  Treat the low-air warning, a signal you see and may also hear,
+                  as your cue to pull over before braking is lost.
             exercises:
               - type: mc
                 txt: By the time tank pressure has fallen to what level must the low-air warning be on?
@@ -87,14 +87,14 @@ units:
                 txt: |
                   image::../cdl.common/images/spring-brake.svg[Air holds the spring back; without air the spring applies the brake]
 
-                  Powerful springs apply the parking and emergency brakes.
-                  Air pressure holds the springs back while you drive.
+                  Parking and emergency braking come from strong springs,
+                  which air keeps compressed while you drive.
             exercises:
               - type: bool
                 txt: A parking brake may rely on air pressure to stay applied.
                 ans: 'no'
               - type: mc
-                txt: In a tractor or straight truck, spring brakes come fully on when pressure falls into which range?
+                txt: Falling air pressure lets a truck's spring brakes apply completely. At what pressure does that happen?
                 o:
                   - 20 to 45 psi
                   - 60 to 80 psi
@@ -109,13 +109,13 @@ units:
                   and that the brakes are in adjustment.
             exercises:
               - type: mc
-                txt: In a dual system at operating engine speed, pressure should climb from 85 to 100 psi within what time?
+                txt: With the engine up to speed, how long may a dual system take to gain pressure from 85 to 100 psi?
                 o:
                   - 45 seconds
                   - 180 seconds
                   - 600 seconds
               - type: mc
-                txt: You pull a slack adjuster by hand. Beyond about how much push rod movement does it probably need adjusting?
+                txt: Tugging a slack adjuster by hand, how much travel at the push rod suggests it is out of adjustment?
                 o:
                   - 1 inch
                   - 4 inch
@@ -124,8 +124,8 @@ units:
             inst:
               - type: info
                 txt: |
-                  Charge the system, shut off the engine, release the brakes,
-                  and watch the gauge for one minute.
+                  Start with full tanks, engine off and brakes released,
+                  then time one minute on the gauge.
             exercises:
               - type: mc
                 txt: With brakes released, what one-minute pressure drop is the limit for a single vehicle?
@@ -149,9 +149,8 @@ units:
             inst:
               - type: info
                 txt: |
-                  Next hold the foot brake fully on, engine still off,
-                  and watch the gauge for another minute.
-                  A faster drop than allowed means a leak to repair before driving.
+                  Repeat with the pedal held down.
+                  A bigger loss than allowed must be repaired first.
             exercises:
               - type: mc
                 txt: With the pedal held, what one-minute pressure drop is the limit for a single vehicle?
@@ -171,7 +170,7 @@ units:
                   - 4 psi
                   - 11 psi
                   - 16 psi
-      - name: Using air brakes
+      - name: Stopping and equipment rules
         modules:
           - name: Lag, antilock brakes and restrictions
             inst:
@@ -181,7 +180,7 @@ units:
                   travels further before braking begins. This delay is called brake lag.
             exercises:
               - type: mc
-                txt: At 55 mph on dry pavement, brake lag adds roughly how much distance?
+                txt: Because of brake lag, how much farther does a vehicle go at 55 mph on a dry road?
                 o:
                   - 32 feet
                   - 3 feet
@@ -230,7 +229,7 @@ units:
                   - 2 days
                   - 90 days
               - type: mc
-                txt: A Washington learner's permit can be renewed once. For how long is it valid as first issued?
+                txt: How long is a Washington learner's permit valid as first issued?
                 o:
                   - 180 days
                   - 30 days
@@ -255,8 +254,8 @@ units:
                 txt: How many times may a Washington learner's permit be renewed?
                 o:
                   - 1 time
-                  - 3 time
-                  - 5 time
+                  - 3 times
+                  - 5 times
               - type: mc
                 txt: In Washington, how long after passing the skills test must you wait before the licence can be issued?
                 o:

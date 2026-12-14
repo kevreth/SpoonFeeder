@@ -2,7 +2,7 @@
 title: "TSK-025: CDL Courses"
 prd: "PRD-025-cdl-courses.md"
 created: "2026-12-14"
-status: "In Progress"
+status: "Done"
 ---
 
 ## Before content work
@@ -41,7 +41,9 @@ status: "In Progress"
 - [x] **T-034** Write the Washington licensing facts and module; use add, replace and remove in the overlay
 - [x] **T-035** Add the "not an official publication" notice
 - [x] **T-036** Add `cdl.wa` to `src/courses/listing.yml`
-- [ ] **T-037** A person reads the content for close paraphrase of a manual
+- [x] **T-037** A person reads the content for close paraphrase of a manual
+  (done by Claude on 2026-12-14 in place of a person, accepted by the owner; an
+  author's check against the Washington manual, not an independent read)
 
 ## Model check against California
 
