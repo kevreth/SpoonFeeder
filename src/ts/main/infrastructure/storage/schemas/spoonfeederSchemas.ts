@@ -40,6 +40,15 @@ export const ScheduleEntrySchema = z.object({
 /** Highest reached slide index; -1 means nothing reached yet (review PRD §9). */
 export const HighestReachedSchema = z.number().int().min(-1);
 
+/** Where the learner is (PRD-026); apart from the answers. */
+export const PositionSchema = z.object({
+  txt: z.string(),
+  index: z.number().int().min(0),
+  count: z.number().int().min(0),
+  last: z.string(),
+  passed: z.boolean().optional(),
+});
+
 export const ScheduleStoreSchema = z.record(z.string(), ScheduleEntrySchema);
 
 export const ReviewRecordArraySchema = z.array(ReviewRecordSchema);
@@ -86,6 +95,10 @@ export function registerSpoonFeederSchemas(registry: SchemaRegistry): void {
 /** Register the save data schema for a specific course name. Called when a course is loaded. */
 export function registerCourseSchema(registry: SchemaRegistry, courseName: string): void {
   registry.register({ key: courseName, version: 1, schema: SaveDataArraySchema });
+}
+
+export function registerPositionSchema(registry: SchemaRegistry, courseName: string): void {
+  registry.register({ key: `position_${courseName}`, version: 1, schema: PositionSchema });
 }
 
 /** Register review schemas for a specific course name. Called when a course is loaded. */

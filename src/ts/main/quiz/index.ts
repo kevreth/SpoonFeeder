@@ -21,7 +21,5 @@ export { INFO, initSlide } from '../slidetype/index';
 export type {} from '../slidetype/misc/adocVisitor';
 export { Evaluation, evaluate, makeRow, percentCorrect } from './evaluate';
 export { switchCourse } from './quiz';
-export { fillMatchingSlide, showSlides } from './slideDispatcher';
-export { dispatch2 } from './stateActionDispatcher';
-export type { StateActions } from './stateActionDispatcher';
+export { showSlides } from './slideDispatcher';
 export { getChildIds, remove, removeListener } from './utilities';

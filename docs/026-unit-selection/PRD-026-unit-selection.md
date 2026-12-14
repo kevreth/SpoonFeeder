@@ -2,7 +2,7 @@
 title: "PRD-026: Unit Selection — Study Units in Any Order Without Risking Saved Progress"
 repo: "spoonfeeder/SpoonFeeder"
 created: "2026-12-14"
-status: "Active"
+status: "Complete"
 priority: "1 (PRD-027 depends on it)"
 ---
 
@@ -76,7 +76,8 @@ screen appears only when nothing is unfinished.
 
 **Position** is stored whenever a slide is shown, a record is written or a unit
 is chosen. It holds the slide's text and index, and enough about the answer list
-(length and last key) to tell that something else has changed it since. It is
+(length and last key) to tell that something else has changed it since, and
+whether Continue was used on the slide. It is
 used only if it is still current; otherwise the app uses the last record, as
 today. If the last record's text is no longer in the course, the latest record
 that is gets used.
@@ -122,3 +123,11 @@ what they would show on reaching that slide in order.
 - Fixtures: saved data from the current build, loaded by the new one.
 - E2E: choose a unit, answer, reload, switch, finish a course out of order.
 - Differential replay (`yarn test:e2e:snapshot`) against the baseline.
+
+## Found while implementing
+
+- Slides without text are never recorded, so Continue could not pass them. Ten
+  listed courses that are empty placeholders have such slides. The stored
+  position now records that a slide was continued past.
+- A build from before this epic reads new data without changing it. It takes a
+  course whose last slide is answered as finished, even with earlier units open.

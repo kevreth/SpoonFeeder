@@ -485,6 +485,13 @@ simulation) — both were blocked on this epic's types.
 
 ---
 
+## 2026-12-14 | SpoonFeeder 65bce6f | 026-unit-selection
+
+**What changed:** Units can be studied in any order. The position is stored apart from the unchanged saved answers. Fixed the trap on repeated or empty slide text. `make`, e2e specs and the pipeline passed.
+**Blocked:** Nothing.
+**Next session:** Try narration and an info stage after a jump, merge `feat/026-unit-selection`, then epic 027.
+---
+
 ## 2026-12-14 | SpoonFeeder docs | 028-course-builds
 
 **What changed:** Wrote the epic for distributing each course as its own web and Android app, and ADR-038.

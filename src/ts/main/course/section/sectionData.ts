@@ -63,26 +63,11 @@ export function sectionSlides(
 
 /**
  * Save keys (txt) a section owns outright: those on its slides that no slide
- * outside `keep` also uses. Titles are the save key, so two slides can share
- * one record, and removing it would wipe the other slide's answer.
- *
- * `scope` 'section' covers the section alone (DELETE); 'onward' covers it and
- * everything after it (RESTART), keeping only what comes before.
+ * outside it also uses. Titles are the save key, so two slides can share one
+ * record, and removing it would wipe the other slide's answer.
  */
-export function ownedKeys(
-  slides: SlideInterface[],
-  range: SectionRange,
-  scope: 'section' | 'onward'
-): Set<string> {
-  const end = scope === 'section' ? range.end : slides.length;
-  const target = new Set(slides.slice(range.start, end).map((s) => s.txt));
-  const kept = new Set([
-    ...slides.slice(0, range.start).map((s) => s.txt),
-    ...(scope === 'section' ? slides.slice(range.end).map((s) => s.txt) : []),
-  ]);
-  const owned = new Set<string>();
-  target.forEach((txt) => {
-    if (txt !== '' && !kept.has(txt)) owned.add(txt);
-  });
-  return owned;
+export function ownedKeys(slides: SlideInterface[], range: SectionRange): Set<string> {
+  const outside = new Set([...slides.slice(0, range.start), ...slides.slice(range.end)].map((s) => s.txt));
+  const owned = slides.slice(range.start, range.end).map((s) => s.txt);
+  return new Set(owned.filter((txt) => txt !== '' && !outside.has(txt)));
 }

@@ -34,9 +34,12 @@ export function navSummary(
   current?: string,
 ): { done: string; rows: NavRow[] } {
   const modules = sections.filter((s) => s.path.length === 3);
+  // The module completed most recently, which out of order need not be the latest one.
+  const when = new Map(saves.map((s, i) => [s.txt, i]));
+  const savedAt = (s: SectionRange) => when.get(slides[s.end - 1]?.txt ?? '') ?? -1;
   const last = modules
     .filter((s) => isSectionComplete(slides, s, saves))
-    .sort((a, b) => b.end - a.end)[0];
+    .sort((a, b) => savedAt(b) - savedAt(a) || b.end - a.end)[0];
   const at = slides.findIndex((s) => s.txt === current);
   // Course, unit and lesson title slides are in no module: keep the last one.
   const here = modules.find((s) => at >= s.start && at < s.end) ?? last;

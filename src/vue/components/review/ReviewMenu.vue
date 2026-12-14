@@ -81,7 +81,8 @@ import { SAMPLE_SIZES } from '../../../ts/main/review/reviewTypes';
 import { buildBoundaryMap, countReviewableExercises } from '../../../ts/main/review/reviewExtractor';
 import { getReviewRecords, getHighestReachedIndex } from '../../../ts/main/review/reviewStorage';
 import { CourseFile } from '../../../ts/main/course/index';
-import { COURSE_NAME } from '../../../ts/main/dataaccess/index';
+import { COURSE_NAME, Json, SaveData } from '../../../ts/main/dataaccess/index';
+import { isUnlocked } from '../../../ts/main/review/unlock';
 import { DUE_BOUNDARY, getDueState, getMasteryByScope } from '../../../ts/main/review/scheduleService';
 import type { ScopeMastery } from '../../../ts/main/review/masteryView';
 import MasteryBar from './MasteryBar.vue';
@@ -131,7 +132,7 @@ onMounted(async () => {
   masteryByScope.value = await getMasteryByScope();
 
   scopeItems.value = bmap.map((boundary) => {
-    const locked = highest < boundary.slideIndex;
+    const locked = !isUnlocked(boundary, highest, Json.get(), Json.sections(), SaveData.getSaved());
     const forScope = records.filter((r) => r.scopeKey === boundary.scopeKey);
     const mostRecent = forScope.length > 0 ? forScope[forScope.length - 1] : undefined;
     const focusedRaw = countReviewableExercises(course, boundary, 'focused');

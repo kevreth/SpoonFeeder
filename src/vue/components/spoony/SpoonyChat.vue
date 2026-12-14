@@ -114,8 +114,8 @@ import {
   sendMessage as apiSendMessage,
 } from '../../../ts/main/spoony/spoonyApi';
 import type { SpoonyContext } from '../../../ts/main/spoony/spoonyApi';
-import { COURSE_NAME, Json, SaveData } from '../../../ts/main/dataaccess/index';
-import { last } from '../../../ts/main/index';
+import { COURSE_NAME, Json } from '../../../ts/main/dataaccess/index';
+import { currentTarget } from '../../../ts/main/course/position/positionStore';
 import { appClock } from '../../../ts/main/infrastructure/storage/storageInit';
 
 type ChatMessage = SpoonyMessage & { errorType?: SpoonyErrorType };
@@ -159,23 +159,17 @@ function startRateLimitCountdown() {
   }, 1000);
 }
 
-async function getCurrentSlide() {
+function getCurrentSlide() {
   try {
-    const slides = Json.get();
-    const saves = await SaveData.get();
-    if (!saves.length) return slides[0] ?? null;
-    const save = last(saves)!;
-    const idx = Json.findMatchingSlide(save.txt);
-    if (save.cont && slides.length === saves.length) return null; // end/score screen
-    if (save.cont) return slides[idx + 1] ?? null; // mirrors showSlides advance=true
-    return slides[idx] ?? null;
+    const target = currentTarget();
+    return target.kind === 'slide' ? (Json.get()[target.index] ?? null) : null;
   } catch {
     return null;
   }
 }
 
 async function getCurrentContext(): Promise<SpoonyContext> {
-  const slide = await getCurrentSlide();
+  const slide = getCurrentSlide();
   let slideText = '';
   if (slide) {
     const lines: string[] = [`type: ${slide.type}`];

@@ -20,6 +20,8 @@ import { buildKeyIndex, scheduleKeyFor, type KeyIndex } from './scheduleKeys';
 import { computeScopeMastery, type ScopeMastery } from './masteryView';
 import { applyAnswer } from './scheduleModel';
 import { pruneOrphans, reportDuplicateKeys, seedSchedule } from './scheduleSync';
+import { isUnlocked } from './unlock';
+import { finishedPrefix } from '../course/position/position';
 import {
   buildDueSlides,
   computeDuePool,
@@ -63,8 +65,9 @@ function buildIndexes(course: Course, courseName: string): Indexes {
   const full = buildKeyIndex(courseBoundary ? extractPool(course, courseBoundary, 'focused') : []);
   const highest = getHighestReachedIndex(courseName);
   const pool: SlideInterface[] = [];
+  const saves = SaveData.getSaved();
   for (const b of bmap) {
-    if (highest >= b.slideIndex) pool.push(...extractPool(course, b, 'focused'));
+    if (isUnlocked(b, highest, Json.get(), Json.sections(), saves)) pool.push(...extractPool(course, b, 'focused'));
   }
   return { full, unlocked: buildKeyIndex(pool) };
 }
@@ -98,27 +101,22 @@ export async function getMasteryByScope(): Promise<Record<string, ScopeMastery>>
   const store = await getSchedule(ctx.courseName);
   const highest = getHighestReachedIndex(ctx.courseName);
   const now = appClock.now();
+  const saves = SaveData.getSaved();
   const out: Record<string, ScopeMastery> = {};
   for (const b of buildBoundaryMap(ctx.course)) {
-    if (highest < b.slideIndex) continue;
+    if (!isUnlocked(b, highest, Json.get(), Json.sections(), saves)) continue;
     out[b.scopeKey] = computeScopeMastery(store, buildKeyIndex(extractPool(ctx.course, b, 'focused')), now);
   }
   return out;
 }
 
 /**
- * Slide index the learner has already reached, from their last saved answer:
- * that slide, or the one after it once they continued past it. -1 if unknown.
+ * How far the learner has got without a gap, so that studying a later unit
+ * does not count as reaching everything before it (ADR-037). -1 if nothing.
  */
 export function restoredFloor(saves: SaveData[]): number {
-  const last = saves[saves.length - 1];
-  if (!last) return -1;
-  try {
-    const idx = Json.findMatchingSlide(last.txt);
-    return idx < 0 ? -1 : idx + (last.cont ? 1 : 0);
-  } catch {
-    return -1; // slide list not available
-  }
+  const known = saves.some((save) => Json.findMatchingSlide(save.txt) >= 0);
+  return known ? finishedPrefix(Json.get(), saves) : -1;
 }
 
 /** Seed from SaveData, prune orphans, report duplicates. Runs once per successful course load. */

@@ -6,6 +6,7 @@ export default {
   success: 'Action was successful',
   droplist: {
     progress: '进度',
+    units: '单元',
     courses: '课程',
     settings: '设置',
     help: '帮助'
@@ -13,6 +14,13 @@ export default {
   courseSelector: {
     title: '课程',
     course: '{course}'
+  },
+  units: {
+    title: '单元',
+    finished: '已完成',
+    progress: '{finished} / {total}',
+    restartWarning: '本单元已完成。要重新开始吗？本单元的答案将被清除。',
+    choose: '请选择一个单元继续。',
   },
   trail: {
     abbr: { CRS: '课程', UNT: '单元', LSN: '课时', MOD: '模块' },
@@ -27,7 +35,6 @@ export default {
     notComplete: '回答完本部分的所有问题后，才能删除或重新开始。',
     deleteWarning: '删除本部分已保存的答案？此操作无法撤销。',
     restartWarning: '重新开始本部分？本部分的答案将被清除，并从头开始。',
-    restartWarningLater: '重新开始本部分？本部分及之后所有部分的答案都将被清除，并从头开始。',
     empty: '本部分尚无已回答的问题。',
   },
   tableColumns: {
