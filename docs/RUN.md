@@ -476,3 +476,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Merge `feat/025-paraphrase-review`.
 
 ---
+
+## 2026-12-14 | SpoonFeeder 4bd5586 | 026-unit-selection, 027-cdl-washington
+
+**What changed:** Wrote the unit selection epic (ADR-036, ADR-037) and the Washington course epic.
+**Blocked:** Nothing.
+**Next session:** Implement 026, starting with save data fixtures from the current build.
+
+---
