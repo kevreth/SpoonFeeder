@@ -1,11 +1,11 @@
 // The composed CDL course in the browser (PRD-025): every question accepts its
 // answer, and the drawings shared between states load.
 import { load } from 'js-yaml';
-import { chooseOption, continueCy, skipReviewPrompt } from './functions';
+import { answerExercise, type Slide } from './answers';
+import { continueCy, skipReviewPrompt } from './functions';
 
 Cypress.on('uncaught:exception', (err) => !/ResizeObserver loop|Non-Error promise rejection/i.test(err.message));
 
-type Slide = { type: string; txt: string; o?: string[]; ans?: string };
 type Division = { name: string; inst?: Slide[]; exercises?: Slide[]; lessons?: Division[]; modules?: Division[] };
 
 const hasExercises = (lesson: Division) => !!lesson.modules?.some((m) => m.exercises?.length);
@@ -25,8 +25,6 @@ const slidesOf = (course: { units: Division[] }) => {
   return out;
 };
 
-const answerOf = (slide: Slide) => (slide.type === 'mc' ? (slide.o as string[])[0] : String(slide.ans));
-
 describe('CDL: Washington', () => {
   it('can be completed, with its shared drawings', () => {
     cy.visit('/', {
@@ -41,17 +39,19 @@ describe('CDL: Washington', () => {
     cy.readFile('src/courses/cdl.wa/course.yml').then((text: string) => {
       const slides = slidesOf(load(text) as { units: Division[] });
       let drawings = 0;
+      const explained = new Set<string>();
       slides.forEach((slide) => {
         if (slide === 'review') return skipReviewPrompt();
         if (slide && slide.type !== 'info') {
-          cy.get('[data-cy="choice-exercise"]').should('be.visible');
-          const answer = answerOf(slide);
-          cy.get('[data-cy^="option-"]').then(($options) => {
-            const index = [...$options].findIndex((o) => o.innerText.trim() === answer);
-            expect(index, `option "${answer}" for "${slide.txt}"`).to.be.at.least(0);
-            chooseOption(index);
-            cy.get(`[data-cy="option-${index}"]`).should('have.class', 'sf-option--correct');
-          });
+          answerExercise(slide);
+          // The explanation opens for each kind of exercise.
+          if (!explained.has(slide.type)) {
+            explained.add(slide.type);
+            cy.get('#explainIcon').click();
+            cy.get('.exp-box').should('contain.text', (slide.exp as string).trim());
+            cy.get('#btn_exit').click();
+            cy.get('.exp-box').should('not.exist');
+          }
         } else if (slide?.txt.includes('image::')) {
           drawings++;
           cy.get('[data-cy="info-exercise"] img')
@@ -66,7 +66,10 @@ describe('CDL: Washington', () => {
         }
         continueCy();
       });
-      cy.wrap(null).then(() => expect(drawings).to.eq(2));
+      cy.wrap(null).then(() => {
+        expect(drawings).to.eq(2);
+        expect([...explained].sort()).to.deep.eq(['bool', 'gap', 'mc', 'sort']);
+      });
     });
   });
 });

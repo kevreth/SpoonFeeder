@@ -501,6 +501,14 @@ simulation) — both were blocked on this epic's types.
 
 ---
 
+## 2026-12-14 | SpoonFeeder 36ebc77 | 029-cdl-pedagogy
+
+**What changed:** The CDL course teaches each fact before asking it and explains every answer. Yes/no, fill-in and ordering slides keep explanations; the last two shuffle when shuffling is on. `make`, e2e specs and the pipeline passed.
+**Blocked:** Nothing.
+**Next session:** Someone who knows trucks reads the reasons given in the explanations; merge `feat/029-cdl-pedagogy`; then epic 027.
+
+---
+
 ## 2026-12-15 | spoonfeeder/SpoonFeeder d7e6f2b | COURSE environment variable
 
 **What changed:** `COURSE=<name>` picks the starting course again. The app-vite 3 upgrade (7ca0231) left `quasar.config.js` using `rawDefine`, which is ignored; it now uses `defineEnv`. Checked in a `quasar dev` server and a `quasar build` with `COURSE=cdl.wa`.

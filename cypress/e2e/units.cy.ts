@@ -1,10 +1,10 @@
 // Studying units in any order (PRD-026), on the Washington CDL course.
 import { load } from 'js-yaml';
-import { chooseOption, continueCy, skipReviewPrompt } from './functions';
+import { answerExercise, type Slide } from './answers';
+import { continueCy, skipReviewPrompt } from './functions';
 
 Cypress.on('uncaught:exception', (err) => !/ResizeObserver loop|Non-Error promise rejection/i.test(err.message));
 
-type Slide = { type: string; txt: string };
 type Division = { name: string; inst?: Slide[]; exercises?: Slide[]; lessons?: Division[]; modules?: Division[] };
 
 /** What a unit shows in order; 'review' is a prompt on finishing a lesson or the unit. */
@@ -23,10 +23,7 @@ const stepsOf = (unit: Division) => {
 const walk = (unit: Division) =>
   stepsOf(unit).forEach((step) => {
     if (step === 'review') return skipReviewPrompt();
-    if (step !== 'title' && step.type !== 'info') {
-      cy.get('[data-cy="choice-exercise"]').should('be.visible');
-      chooseOption(0);
-    }
+    if (step !== 'title' && step.type !== 'info') answerExercise(step);
     continueCy();
   });
 

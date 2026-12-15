@@ -30,3 +30,4 @@
 | [026-unit-selection/PRD-026-unit-selection.md](026-unit-selection/PRD-026-unit-selection.md) | PRD-026: Unit Selection — Study Units in Any Order Without Risking Saved Progress | Complete |
 | [027-cdl-washington/PRD-027-cdl-washington.md](027-cdl-washington/PRD-027-cdl-washington.md) | PRD-027: The Rest of the Washington CDL Course | Active |
 | [028-course-builds/PRD-028-course-builds.md](028-course-builds/PRD-028-course-builds.md) | PRD-028: Course Builds — Each Course Distributed as Its Own Web and Android App | Active |
+| [029-cdl-pedagogy/PRD-029-cdl-pedagogy.md](029-cdl-pedagogy/PRD-029-cdl-pedagogy.md) | PRD-029: CDL Course Pedagogy — Teach Before Asking, Explain After | Complete |

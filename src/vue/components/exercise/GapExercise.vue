@@ -75,6 +75,7 @@ import { ref, computed, watch, onMounted, nextTick } from 'vue';
 import { VueDraggable } from 'vue-draggable-plus';
 import { isEqual } from 'lodash';
 import ContinueButton from './ContinueButton.vue';
+import { displayOrder } from './displayOrder';
 import { evaluateAnswer } from '../../mediator';
 import type { SlideInterface, AnswerType } from '../../mediator';
 
@@ -116,7 +117,7 @@ const correct = ref(false);
 const corr = ref<boolean[]>([]);
 
 function init(): void {
-  pool.value = answers.value.map((text, id) => ({ id, text }));
+  pool.value = displayOrder(answers.value.map((text, id) => ({ id, text })));
   slotLists.value = answers.value.map(() => []);
 }
 

@@ -10,7 +10,8 @@ import { COURSE_NAME } from '../dataaccess/webstorage/webStorage';
 // After that, we use HANDLEBARS to import the code to display
 // external files (svg and html).
 export function adoc2html(str: string): string {
-  if (typeof str === 'undefined') return '';
+  // A YAML key left empty reads as null.
+  if (str === undefined || str === null) return '';
   const course = COURSE_NAME.get();
   // console.log(str)
   // let txt = str.replace('image::',`image::src/courses/${course}/`);

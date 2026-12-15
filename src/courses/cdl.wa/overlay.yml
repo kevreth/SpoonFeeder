@@ -4,30 +4,67 @@ changes:
 # The Washington lesson below says this for itself.
 - op: remove
   key: state-rules
-# Washington limits renewal, so ask about the permit as first issued.
+- op: replace
+  key: licensing-overview
+  item:
+    type: info
+    txt: |
+      This part covers three things:
+
+      . The learner's permit
+      . The alcohol limit
+      . Washington's own rules
+- op: replace
+  key: licensing-order
+  item:
+    type: sort
+    txt: Put the licensing topics in the order you will study them.
+    ans: [The learner's permit, The alcohol limit, Washington's own rules]
+    exp: The rules that apply everywhere come first, then what Washington adds.
+# Washington limits renewal, so speak of the permit as first issued.
+- op: replace
+  key: permit-validity-fact
+  item:
+    type: info
+    txt: Washington's first issue of a learner's permit lasts {{cdl.clp.valid_days}}.
 - op: replace
   key: permit-validity
   item:
     type: mc
     txt: How long is a Washington learner's permit valid as first issued?
-    o: ['{{cdl.clp.valid_days}}', '30 days', '900 days']
+    o: ['{{cdl.clp.valid_days}}', '90 days', '730 days']
+    exp: Washington issues it for about half a year.
 - op: add
   at: [Licensing, Permit and licence rules]
   item:
     name: Washington rules
     inst:
     - type: info
-      txt: Washington adds its own conditions on training, supervision and timing.
+      txt: |
+        A Washington permit may be renewed only {{wa.permit.renewals}}.
+    - type: info
+      txt: |
+        On a permit, a driver with a CDL valid for the vehicle must sit beside you.
+        That person needs at least {{wa.supervisor.class_years}} of experience in
+        that class of vehicle, and {{wa.supervisor.total_years}} of driving in all.
+    - type: info
+      txt: |
+        After passing the skills test, wait {{wa.test.wait_hours}} before going
+        to a licensing office to have your licence issued.
     exercises:
     - type: mc
       txt: How many times may a Washington learner's permit be renewed?
-      o: ['{{wa.permit.renewals}}', '3 times', '5 times']
+      o: ['{{wa.permit.renewals}}', '2 times', '3 times']
+      exp: After that renewal runs out, the permit cannot be extended again.
+    - type: gap
+      txt: The driver beside a Washington permit holder needs (1) of experience in that class of vehicle and (2) of driving in all.
+      ans: ['{{wa.supervisor.class_years}}', '{{wa.supervisor.total_years}}']
+      exp: The longer figure is all driving; the shorter one is time in the class of vehicle you are learning.
+    - type: bool
+      txt: A Washington permit holder may practise on public roads alone.
+      ans: 'no'
+      exp: A qualified CDL holder must be in the seat beside you to instruct.
     - type: mc
       txt: In Washington, how long after passing the skills test must you wait before the licence can be issued?
-      o: ['{{wa.test.wait_hours}}', '2 hours', '720 hours']
-    - type: mc
-      txt: Practising on a Washington permit, your supervisor needs how much experience in that class of vehicle?
-      o: ['{{wa.supervisor.class_years}}', '8 years', '10 years']
-    - type: mc
-      txt: And how much driving experience in total must that Washington supervisor have?
-      o: ['{{wa.supervisor.total_years}}', '12 years', '15 years']
+      o: ['{{wa.test.wait_hours}}', '48 hours', '72 hours']
+      exp: Passing the test does not give you the licence on the spot.
