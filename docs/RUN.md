@@ -500,3 +500,11 @@ simulation) — both were blocked on this epic's types.
 **Next session:** Owner confirms `history` and `cdl.wa` as the first courses, their names and app IDs.
 
 ---
+
+## 2026-12-15 | spoonfeeder/SpoonFeeder d7e6f2b | COURSE environment variable
+
+**What changed:** `COURSE=<name>` picks the starting course again. The app-vite 3 upgrade (7ca0231) left `quasar.config.js` using `rawDefine`, which is ignored; it now uses `defineEnv`. Checked in a `quasar dev` server and a `quasar build` with `COURSE=cdl.wa`.
+**Blocked:** Nothing.
+**Next session:** Merge `fix/course-env-var`. Epic 028 (course builds) depends on it.
+
+---
