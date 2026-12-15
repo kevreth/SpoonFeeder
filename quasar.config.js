@@ -118,10 +118,9 @@ export default defineConfig(function (ctx) {
       alias: {
         src: path.resolve(import.meta.dirname, 'src'),
       },
-      rawDefine: {
-        'import.meta.env.DEFAULT_COURSE': JSON.stringify(
-          process.env.COURSE || 'test',
-        ),
+      // Becomes import.meta.env.DEFAULT_COURSE, already JSON-stringified.
+      defineEnv: {
+        DEFAULT_COURSE: process.env.COURSE || 'test',
       },
       target: {
         browser: ['es2019', 'edge88', 'firefox78', 'chrome87', 'safari13.1'],
