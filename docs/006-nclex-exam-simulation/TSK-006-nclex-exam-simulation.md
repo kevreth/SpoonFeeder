@@ -2,10 +2,10 @@
 title: "TSK-006: NCLEX-RN Practice Exam & Timed Simulation Mode"
 prd: "PRD-006-nclex-exam-simulation.md"
 created: "2026-08-06"
-status: "TODO"
+status: "Deferred"
 ---
 
-> **Deferred 2026-11-29.** NCLEX work stopped; see PRD-006.
+> **Indefinite hiatus (since 2026-12-25).** Paused with PRD-005 until an expert is found; see PRD-006.
 
 ## Setup
 

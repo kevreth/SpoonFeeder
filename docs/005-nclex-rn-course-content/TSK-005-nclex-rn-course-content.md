@@ -5,7 +5,7 @@ created: "2026-08-06"
 status: "Deferred"
 ---
 
-> **Deferred 2026-11-29.** No further work. Content is retained unverified; T-930 is intentionally left open and will not be completed. See PRD-005.
+> **Indefinite hiatus (since 2026-12-25).** No work until a qualified expert is found. Content is retained unverified; T-930 stays open until an expert can complete it. See PRD-005.
 
 ## Setup
 

@@ -6,7 +6,7 @@ status: "Deferred"
 priority: "High"
 ---
 
-> **Deferred 2026-11-29.** NCLEX-RN work has stopped. The authored course (`src/courses/nclex-rn/`, 5,238 slides / 2,085 exercises) is **retained as-is** and remains listed in `listing.yml`, but it is unverified (see `REVIEW-005-content-accuracy.md`) and will receive no further expansion or review. The T-930 accuracy gate will not be pursued; the content ships, if at all, as unreviewed. Do not describe it as clinically verified.
+> **Indefinite hiatus (since 2026-12-25).** NCLEX-RN work is paused until a qualified subject-matter expert is found; the previous expert is no longer available. The authored course (`src/courses/nclex-rn/`, 5,238 slides / 2,085 exercises) is **retained as-is** and remains listed in `listing.yml`, but it is unverified (see `REVIEW-005-content-accuracy.md`). No expansion or review will happen until an expert is found. The T-930 accuracy gate stays open; until it passes, the content must not be described as clinically verified. Originally deferred 2026-11-29.
 
 ## Problem
 

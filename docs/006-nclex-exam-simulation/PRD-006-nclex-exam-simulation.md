@@ -6,7 +6,7 @@ status: "Deferred"
 priority: "Medium — depends on PRD-004; benefits from PRD-005 being underway"
 ---
 
-> **Deferred 2026-11-29.** This epic is NCLEX-specific and depends on the NCLEX-RN course (PRD-005), which is no longer being worked on. No items were started. Revisit only if NCLEX work resumes; a generic timed-exam mode would need a new PRD.
+> **Indefinite hiatus (since 2026-12-25).** This epic is NCLEX-specific and depends on the NCLEX-RN course (PRD-005), which is paused until a qualified expert is found. No items were started. Resume when NCLEX work resumes; a generic timed-exam mode would need a new PRD. Originally deferred 2026-11-29.
 
 ## Problem
 
