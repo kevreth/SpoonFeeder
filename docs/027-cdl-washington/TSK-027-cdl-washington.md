@@ -19,7 +19,7 @@ status: "In Progress"
 - [x] **T-020** Combination vehicles
 - [x] **T-030** Passengers and school buses
 - [x] **T-040** Doubles, triples and tank vehicles
-- [ ] **T-050** Hazardous materials
+- [x] **T-050** Hazardous materials
 - [ ] **T-060** Skills test
 
 ## Validation

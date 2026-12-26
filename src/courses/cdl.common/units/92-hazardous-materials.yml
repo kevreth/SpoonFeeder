@@ -1,0 +1,487 @@
+# One unit of the shared CDL material (PRD-025, PRD-027). Stage 5 of PRD-027: hazardous
+# materials (manual section 9). Written from notes on the facts, not the manual's sentences.
+name: Hazardous materials
+lessons:
+- name: Rules and responsibilities
+  modules:
+  - name: Hazardous materials overview
+    inst:
+    - type: info
+      src: "this course"
+      txt: |
+        This part has four lessons:
+
+        . Rules and responsibilities
+        . Papers, labels and placards
+        . Loading and bulk tanks
+        . Driving, parking and emergencies
+    exercises:
+    - type: sort
+      src: "this course"
+      txt: Put the lessons of the hazardous materials part in order.
+      ans: [Rules and responsibilities, 'Papers, labels and placards', Loading and bulk tanks, 'Driving, parking and emergencies']
+      exp: You learn who does what, how the danger is communicated, how the load is handled, and what to do on the road.
+    - type: mc
+      src: "this course"
+      txt: Which lesson covers placards?
+      o: [Papers, labels and placards, Loading and bulk tanks, Rules and responsibilities]
+      exp: Placards are one way of communicating the danger.
+  - name: What the rules are for
+    inst:
+    - type: info
+      src: "Manual 9; 49 CFR 171-180"
+      txt: |
+        *Hazardous materials* are products that can harm health, safety or property while being transported, often shortened to *hazmat* or *HM*.
+        The rules fill *49 CFR 171 to 180*, which belong to the federal code's Title 49. They protect you, the public and the environment.
+
+        Their aims are to *contain the material* through packaging, to *communicate the risk* through labels, papers and placards,
+        and to assure safe drivers and equipment.
+    exercises:
+    - type: mc
+      src: "Manual 9.1"
+      txt: Where are the hazardous materials regulations found?
+      o: [49 CFR 171 to 180, 49 CFR 1 to 50, 14 CFR 100]
+      exp: They sit in the federal code's Title 49.
+    - type: bool
+      src: "Manual 9.1.1"
+      txt: Shippers package hazardous materials to contain them.
+      ans: 'yes'
+      exp: Packaging is how the material is contained.
+  - name: The endorsement and training
+    inst:
+    - type: info
+      src: "Manual 9; 49 CFR 383.93"
+      txt: |
+        Under 49 CFR 383.5, a vehicle of any size that carries hazardous material needs a driver holding *a hazmat-endorsed CDL*.
+        To earn it you must pass a written test. Your employer must train and test you, including training on security threats.
+        Breaking the rules can mean fines and jail.
+    exercises:
+    - type: mc
+      src: "Manual 9"
+      txt: What licence does a driver of any hazardous materials vehicle need?
+      o: [A hazmat-endorsed CDL, A class D license, No special license]
+      exp: Size does not matter, only the load.
+    - type: bool
+      src: "Manual 9.1.3"
+      txt: Breaking hazardous materials rules can lead to fines and jail.
+      ans: 'yes'
+      exp: Shortcuts also raise the risk of injury.
+  - name: Shipper, carrier and driver
+    inst:
+    - type: info
+      src: "Manual 9.2"
+      txt: |
+        The *shipper* identifies the product, packages, marks and labels it, prepares the shipping papers, provides emergency response information,
+        supplies placards, and certifies the shipment. The *carrier* checks that the shipper did this correctly and refuses improper shipments.
+    - type: info
+      src: "Manual 9.2.3"
+      txt: |
+        The *driver* confirms that the shipper identified, marked and labeled the material properly, and *refuses* leaking packages: the answer to a leak is to refuse it. The driver placards the vehicle when loading,
+        moves the shipment without delay, puts the shipping papers and emergency response information where they belong, and reports accidents to the proper agency.
+    exercises:
+    - type: mc
+      src: "Manual 9.2.3"
+      txt: What must a driver do with a leaking package?
+      o: [Refuse it, Load it last, Tape it]
+      exp: Leaks spell trouble. Do not transport them.
+    - type: mc
+      src: "Manual 9.2.1"
+      txt: Who must certify that the shipment was prepared according to the rules?
+      o: [The shipper, The driver, The dispatcher]
+      exp: The signed certification goes on the original paper.
+    - type: bool
+      src: "Manual 9.2.2"
+      txt: A carrier should accept an improperly prepared shipment and sort it out later.
+      ans: 'no'
+      exp: Carriers refuse improper shipments.
+- name: Papers, labels and placards
+  modules:
+  - name: Hazard classes and the table
+    inst:
+    - type: info
+      src: "Manual 9.3.1, 9.3.3"
+      txt: |
+        A material's *hazard class* shows its risks. There are *nine* classes. The *Hazardous Materials Table*, in 49 CFR 172.101, lists
+        each material's shipping name, hazard class, identification number and packing group. It is not all-inclusive, and shippers also use two appendices:
+        one for hazardous substances and reportable quantities, and one for marine pollutants.
+    - type: info
+      src: "Manual 9.3.3"
+      txt: |
+        An *identification number* is a four-digit code that first responders use. It starts with *UN* or *NA*. In the table, a "Forbidden" entry means you must *never* carry the material.
+    exercises:
+    - type: gap
+      src: "Manual 9.3.1"
+      txt: There are (1) hazard classes of hazardous materials.
+      ans: [nine]
+      exp: They range from explosives to miscellaneous hazards.
+    - type: mc
+      src: "Manual 9.3.3"
+      txt: What does a "Forbidden" entry in the Hazardous Materials Table mean?
+      o: [Never carry the material, Carry it with extra placards, Carry it only at night]
+      exp: It cannot be transported.
+    - type: bool
+      src: "Manual 9.3.3"
+      txt: An identification number is a four-digit code.
+      ans: 'yes'
+      exp: It starts with the letters UN or NA.
+  - name: Shipping papers
+    inst:
+    - type: info
+      src: "Manual 9.3.4, 9.3.5"
+      txt: |
+        A shipping paper describes the material. Bills of lading, shipping orders and manifests all qualify. The order for a hazardous materials entry is:
+        the *identification number*, the *proper shipping name*, the *hazard class* and the *packing group*. It also gives the quantity, the number and type of packages, and an *emergency response telephone number*.
+    - type: info
+      src: "Manual 9.3.5"
+      txt: |
+        With ordinary goods on the paper, hazardous entries must be *listed first or in a contrasting color or marked with an X* (or RQ) in the HM column.
+        The shipper signs a *certification* that the shipment was prepared according to the rules.
+    exercises:
+    - type: sort
+      src: "Manual 9.3.5"
+      txt: Put the parts of a basic hazardous materials description in order.
+      ans: [Identification number, Proper shipping name, Hazard class, Packing group]
+      exp: This is the order the rules require.
+    - type: mc
+      src: "Manual 9.3.5"
+      txt: How must hazardous entries be shown on a shipping paper that also lists other goods?
+      o: [Listed first or in a contrasting color or marked with an X, Written in pencil, Left off]
+      exp: They must stand out from the rest.
+  - name: Keeping the papers
+    inst:
+    - type: info
+      src: "Manual 9.3.1, 9.6.10"
+      txt: |
+        After a crash you may be unable to speak, so responders must find the papers quickly. Keep the hazardous materials papers *on top of the other papers*, or tabbed.
+        While driving, keep them *within reach while belted in*, or tucked in the driver's door pouch. When you are out of the cab, leave them on the driver's seat or in the door pouch.
+        Keep the emergency response information with them.
+    exercises:
+    - type: mc
+      src: "Manual 9.6.10"
+      txt: Where should shipping papers be when you are out of the cab?
+      o: [On the driver's seat or in the door pouch, In the glove box, In the sleeper berth]
+      exp: Responders must be able to see them quickly.
+    - type: bool
+      src: "Manual 9.3.1"
+      txt: Hazardous materials papers should be kept under the other papers.
+      ans: 'no'
+      exp: Keep them on top, or tabbed.
+  - name: Package labels and markings
+    inst:
+    - type: info
+      src: "Manual 9.3.2, 9.3.7"
+      txt: |
+        Most packages carry a diamond-shaped *hazard label* put there by the shipper. Printed on the package are the *shipping name and identification number*, and the shipper's or consignee's name and address.
+        Compare the shipping paper with the markings and labels, and refuse the shipment if they disagree.
+    exercises:
+    - type: mc
+      src: "Manual 9.3.7"
+      txt: What should you compare with the markings and labels on the package?
+      o: [The shipping paper, The placards on another truck, The fuel receipt]
+      exp: They must show the same description.
+  - name: Placards
+    inst:
+    - type: info
+      src: "Manual 9.3.3, 9.3.10"
+      txt: |
+        image::../cdl.common/images/placard-positions.svg[Placards on the front and back and both sides of a vehicle]
+
+        *Placards* are diamond signs on the outside of the vehicle that show the hazard class. Display them *on the front and back and on both sides* before you drive.
+        They must be easy to see, level and read left to right, at least three inches from other markings, kept clean, and clear of ladders, doors and tarpaulins.
+        Slogans such as "Drive Safely" are not allowed on or near them.
+    - type: info
+      src: "Manual 9.3.10"
+      txt: |
+        You may move an incorrectly placarded vehicle only in an emergency, to protect life or property.
+        The choice of placard depends on *hazard class and amount shipped and total weight of all classes* together.
+    exercises:
+    - type: mc
+      src: "Manual 9.3.10"
+      txt: Which facts together decide the placards needed?
+      o: [Hazard class and amount shipped and total weight of all classes, Color and size and shape, Driver and carrier and shipper]
+      exp: These are the facts the placard tables use.
+    - type: bool
+      src: "Manual 9.3.10"
+      txt: A placarded vehicle shows placards at the front and back and on both sides.
+      ans: 'yes'
+      exp: Anyone approaching from any direction must be able to read them.
+  - name: The placard tables
+    inst:
+    - type: info
+      src: "Manual 9.3.11"
+      txt: |
+        *Table 1* materials need placards for *any amount*. Most *Table 2* materials need them only when the total is *1,001 pounds or more*, including packaging.
+        A *DANGEROUS* placard may replace separate Table 2 placards when you have two or more Table 2 classes totalling 1,001 pounds or more,
+        but under 2,205 pounds of any one class loaded at one place.
+    - type: info
+      src: "Manual 9.3.11"
+      txt: |
+        *Inhalation hazard* and *dangerous when wet* materials need their placards in addition to the others, and the 1,000-pound allowance is lost.
+        A *bulk package*, meaning a container over 119 gallons, needs placards even when it holds only residue.
+    exercises:
+    - type: gap
+      src: "Manual 9.3.11"
+      txt: Table 2 materials generally need placards when the total is (1) pounds or more.
+      ans: ['1,001']
+      exp: Table 1 materials need placards for any amount.
+    - type: bool
+      src: "Manual 9.3.11"
+      txt: A DANGEROUS placard is required for any mixed load.
+      ans: 'no'
+      exp: It is an option. You can always use the specific placards.
+    - type: mc
+      src: "Manual 9.3.11"
+      txt: When does a bulk package need placards?
+      o: [Even when it holds only residue, Only when full, Only at night]
+      exp: A bulk package holds more than 119 gallons.
+- name: Loading and bulk tanks
+  modules:
+  - name: General loading rules
+    inst:
+    - type: info
+      src: "Manual 9.4.1"
+      txt: |
+        Set the parking brake so the vehicle cannot move. Do not use tools that could damage containers, and never use hooks.
+        Load away from heat. *Leaks spell trouble*: never carry a leaking package. Brace containers so they cannot fall, slide or bounce.
+    - type: info
+      src: "Manual 9.4.1"
+      txt: |
+        Keep fire away and allow *no smoking* near explosives, flammable gas, flammable liquids, flammable solids and oxidizers.
+        In transit, do not open packages or pour between containers; only a cargo tank may be emptied.
+    exercises:
+    - type: mc
+      src: "Manual 9.4.1"
+      txt: What must you not use when loading hazardous materials?
+      o: [Hooks, Pallets, Straps]
+      exp: Hooks can damage containers.
+    - type: bool
+      src: "Manual 9.4.1"
+      txt: You may open a package of hazardous material during the trip if it is not a cargo tank.
+      ans: 'no'
+      exp: Never open a package in transit, except to empty a cargo tank.
+  - name: Heaters and closed cargo space
+    inst:
+    - type: info
+      src: "Manual 9.4.1"
+      txt: |
+        The rules usually forbid cargo heaters in the cargo space for *explosives, flammable gas and flammable liquids*.
+        Explosives, flammable solids and oxidizers must go in a *closed cargo space* unless every package is fire and water resistant, or covered with a tarp that is.
+    exercises:
+    - type: mc
+      src: "Manual 9.4.1"
+      txt: Which of these should not be loaded in a cargo space with a heater?
+      o: [Flammable liquids, Paper, Water]
+      exp: Cargo heaters are generally forbidden with explosives, flammable gas and flammable liquids.
+    - type: bool
+      src: "Manual 9.4.1"
+      txt: Oxidizers may ride in an open truck if they are in plain cartons.
+      ans: 'no'
+      exp: They need closed space or fire and water resistant packaging.
+  - name: Special care for explosives and corrosives
+    inst:
+    - type: info
+      src: "Manual 9.4.1"
+      txt: |
+        *Turn it off* whenever explosives are being loaded or unloaded. Disable cargo heaters and check the space for sharp points. Protect the packages, never drop, throw or roll them,
+        and never carry a package that is damp or stained with oil.
+        Moving explosives between vehicles on a public road is allowed only in an emergency.
+    - type: info
+      src: "Manual 9.4.1"
+      txt: |
+        Load breakable corrosive containers one by one, right side up, and never roll them. Never load *nitric acid* above any other product.
+        Keep charged batteries upright and protected from short circuits. Do not load corrosives next to or above oxidizers or flammable solids.
+    exercises:
+    - type: mc
+      src: "Manual 9.4.1"
+      txt: What should you do with the engine before loading explosives?
+      o: [Turn it off, Idle it, Rev it]
+      exp: Sparks and heat are dangers around explosives.
+    - type: bool
+      src: "Manual 9.4.1"
+      txt: Nitric acid may be loaded on top of other products.
+      ans: 'no'
+      exp: Never load nitric acid above any other product.
+  - name: Bulk tanks
+    inst:
+    - type: info
+      src: "Manual 9.5.1, 9.5.2"
+      txt: |
+        *Cargo tanks* are bulk containers permanently fixed to the vehicle. *Portable tanks* are bulk containers that are loaded onto it. Show the *identification number* on tanks and other bulk packaging.
+
+        Someone must watch while a cargo tank is loaded or unloaded. That person has to be alert and *within 25 feet*, with a clear view of the tank, and must know the hazards and the emergency procedures,
+        and be able to move the tank. Close all manholes and valves before moving, whatever the amount or distance.
+    - type: info
+      src: "Manual 9.5.3, 9.5.4"
+      txt: |
+        Turn off the engine before loading or unloading flammable liquids, unless you need it to run a pump, and ground the tank before filling through an open hole.
+        A compressed gas tank's liquid discharge valves stay shut apart from loading and unloading. If the engine runs the pump, turn it off *after* you have unhooked the hoses.
+    exercises:
+    - type: gap
+      src: "Manual 9.5.2"
+      txt: The person watching a cargo tank being loaded must be within (1) feet of it.
+      ans: ['25']
+      exp: They must also have a clear view of the tank.
+    - type: bool
+      src: "Manual 9.5.2"
+      txt: You may move a tank with a small amount of hazardous material if the manholes are open and the trip is short.
+      ans: 'no'
+      exp: Close all manholes and valves whatever the amount or distance.
+- name: Driving, parking and emergencies
+  modules:
+  - name: Parking
+    inst:
+    - type: info
+      src: "Manual 9.6.1"
+      txt: |
+        Never park explosives within *5 feet* of the traveled road, and not within *300 feet* of a bridge, tunnel, building, place where people gather or open fire,
+        except briefly for work such as fueling. Someone must always watch the vehicle, except at a *safe haven*, which is an *approved place to leave explosives unattended*.
+    - type: info
+      src: "Manual 9.6.2, 9.6.3"
+      txt: |
+        A placarded vehicle without explosives may stand within 5 feet of the road only when the job demands it, and briefly. The attendant is either *inside the vehicle*, awake and out of the sleeper berth,
+        or *within 100 feet* with a clear view of it. They must know the hazards, know what to do in an emergency, and be able to move the vehicle.
+    exercises:
+    - type: gap
+      src: "Manual 9.6.3"
+      txt: An attendant outside a parked placarded vehicle must be within (1) feet of it with a clear view.
+      ans: ['100']
+      exp: An attendant in the vehicle must be awake and out of the sleeper berth.
+    - type: mc
+      src: "Manual 9.6.1"
+      txt: Where may explosives be left without an attendant?
+      o: ['At a safe haven, which is an approved place to leave explosives unattended', At a rest area, At a weigh station]
+      exp: Local authorities usually designate them.
+  - name: Flares, smoking and fueling
+    inst:
+    - type: info
+      src: "Manual 9.6.4, 9.6.6, 9.6.7"
+      txt: |
+        Put out *reflective triangles or red electric lights* and never flares or fuses near a tank for flammable liquids or gas, loaded or empty, or a vehicle with explosives.
+        Do not smoke within *25 feet* of such a tank or of a vehicle with explosives, flammables or oxidizers.
+        Turn the engine off to fuel, and have someone at the nozzle at all times.
+    exercises:
+    - type: mc
+      src: "Manual 9.6.4"
+      txt: Which warning devices may be used near a flammable liquid tank?
+      o: [Reflective triangles or red electric lights, Flares, Fusees]
+      exp: Burning signals could ignite the vapor.
+    - type: bool
+      src: "Manual 9.6.7"
+      txt: You may leave the engine running while you fuel a vehicle carrying hazardous materials.
+      ans: 'no'
+      exp: Turn the engine off, and keep someone at the nozzle.
+  - name: Routes, tires and equipment
+    inst:
+    - type: info
+      src: "Manual 9.6.5"
+      txt: |
+        Some states and counties require permits and limit routes, and the rules change often, so find out. Ask your dispatcher, or the state agencies if you work alone.
+        While placarded, avoid crowds, tunnels, narrow streets and heavily populated areas, even if the other way is inconvenient.
+        Explosives need a *written route plan*.
+    - type: info
+      src: "Manual 9.6.8, 9.6.9, 9.6.11"
+      txt: |
+        The power unit needs a fire extinguisher rated *10 B:C or more*. Check the tires at the start of every trip and every time you park, with a *tire gauge*.
+        Remove an overheated tire and place it well away from the vehicle. A chlorine tanker needs an approved gas mask and an emergency kit for leaks.
+    exercises:
+    - type: mc
+      src: "Manual 9.6.8"
+      txt: What fire extinguisher rating does a placarded vehicle's power unit need?
+      o: [10 B:C or more, 2 A, Any rating]
+      exp: A smaller extinguisher is not enough.
+    - type: bool
+      src: "Manual 9.6.5"
+      txt: A written route plan is required for explosives.
+      ans: 'yes'
+      exp: The carrier prepares it and gives you a copy.
+  - name: Railroad crossings with hazardous materials
+    inst:
+    - type: info
+      src: "Manual 9.6.12"
+      txt: |
+        The stop applies to a *placarded* vehicle, to any vehicle with *any amount of chlorine*, and to one with a *cargo tank used for hazardous materials*, loaded or empty.
+        Stop *15 to 50 feet* from the nearest rail, cross only when sure no train is coming, and do not shift gears on the tracks.
+    exercises:
+    - type: mc
+      src: "Manual 9.6.12"
+      txt: Which of these must stop before every railroad crossing?
+      o: [A placarded vehicle, A pickup truck, An empty box truck]
+      exp: Any placarded vehicle must stop.
+    - type: bool
+      src: "Manual 9.6.12"
+      txt: An empty cargo tank used for hazardous materials need not stop at a crossing.
+      ans: 'no'
+      exp: Cargo tanks must stop, whether loaded or empty.
+  - name: Crashes and fires
+    inst:
+    - type: info
+      src: "Manual 9.7.1, 9.7.2"
+      txt: |
+        The *Emergency Response Guidebook* (ERG), published by the Department of Transportation, tells responders how to deal with hazardous materials.
+        At a crash, keep people away, limit the spread only if safe, and give the emergency responders the shipping papers and emergency response information.
+        Send people *far away and upwind*, then warn others and call for help.
+    - type: info
+      src: "Manual 9.7.3"
+      txt: |
+        Do not fight a hazardous materials fire unless you have the training and equipment. You may use the extinguisher on a small truck fire to stop it spreading to the cargo.
+        Touch the trailer doors to test for heat before you open them. Do not touch leaking material.
+    exercises:
+    - type: mc
+      src: "Manual 9.7.2"
+      txt: Where should you keep people at a hazardous materials crash?
+      o: [Far away and upwind, Close and downwind, Beside the vehicle]
+      exp: Fumes travel with the wind.
+    - type: bool
+      src: "Manual 9.7.3"
+      txt: You should fight a hazardous materials fire if you have an extinguisher.
+      ans: 'no'
+      exp: It needs special training and equipment.
+  - name: Leaks and getting help
+    inst:
+    - type: info
+      src: "Manual 9.7.3"
+      txt: |
+        Never keep driving a leaking vehicle to find a phone or help. The rule is: *park it*, *secure the area*, *stay there* and *call for help* or send someone.
+        Tell whoever goes your *exact location*, a description of the emergency, your name and your carrier's, and the material's identification number, hazard class and shipping name.
+        Write it down for them.
+    exercises:
+    - type: sort
+      src: "Manual 9.7.3"
+      txt: Put the steps for a leaking hazardous materials vehicle in order.
+      ans: [Park it, Secure the area, Stay there, Call for help]
+      exp: You stop first, so you do not spread the material.
+    - type: bool
+      src: "Manual 9.7.3"
+      txt: You should drive on to the next truck stop to call for help if you have a leak.
+      ans: 'no'
+      exp: Driving would spread the material.
+  - name: Reporting incidents
+    inst:
+    - type: info
+      src: "Manual 9.7.5"
+      txt: |
+        You or your employer must call the *National Response Center* when a person is killed, an injured person needs hospital treatment,
+        property damage is over *$50,000*, the public is evacuated for more than an hour, a major road is closed for an hour or more,
+        or there is fire, breakage, spillage or suspected radioactive contamination.
+    - type: info
+      src: "Manual 9.7.5"
+      txt: |
+        The number is *800-424-8802*, open around the clock. Be ready to give your name, the carrier's name and address, a phone number, the date, time and place,
+        the injuries, and the class, name and quantity of the material. *CHEMTREC* gives technical advice on 800-424-9300.
+        Carriers must write a detailed report within 30 days.
+    exercises:
+    - type: mc
+      src: "Manual 9.7.5"
+      txt: Which agency do you call to report certain hazardous materials incidents?
+      o: [The National Response Center, The weather service, The highway department]
+      exp: It is a resource for police and firefighters at chemical incidents.
+    - type: gap
+      src: "Manual 9.7.5"
+      txt: You must report an incident when property damage exceeds (1) dollars.
+      ans: ['$50,000']
+      exp: A death or a hospital injury must also be reported.
+    - type: bool
+      src: "Manual 9.7.5"
+      txt: A hazardous materials spill that closes a major road for an hour must be reported.
+      ans: 'yes'
+      exp: An hour or more is the threshold.
