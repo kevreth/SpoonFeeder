@@ -516,7 +516,7 @@ lessons:
       txt: |
         image::../cdl.common/images/stopping-distance.svg[Perception and reaction and braking add up to the total stopping distance]
 
-        Total stopping distance is the sum of three distances:
+        Stopping a vehicle takes three distances added together:
 
         . Perception distance
         . Reaction distance

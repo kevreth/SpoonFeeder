@@ -1,0 +1,465 @@
+# One unit of the shared CDL material (PRD-025, PRD-027). Values come from facts:
+# {{id}} or {{id wrong=N}}. `key` lets a state replace or remove a slide; `src` names
+# the manual section or regulation behind a slide that uses no fact. Neither reaches
+# course.yml. Every answer is taught before it is asked and explained after (PRD-029).
+# Stage 2 of PRD-027: combination vehicles. Written from notes on the facts, not from
+# the manual's sentences.
+name: Combination vehicles
+lessons:
+- name: Driving a combination
+  modules:
+  - name: Combination vehicles overview
+    inst:
+    - type: info
+      src: "this course"
+      txt: |
+        This part has four lessons:
+
+        . Driving a combination
+        . Combination air brakes
+        . Coupling and uncoupling
+        . Inspecting a combination
+    exercises:
+    - type: sort
+      src: "this course"
+      txt: Put the lessons of the combination vehicles part in the order you will study them.
+      ans: [Driving a combination, Combination air brakes, Coupling and uncoupling, Inspecting a combination]
+      exp: You learn how a combination behaves, how its brakes work, how it is joined together, and finally how to check it.
+    - type: mc
+      src: "this course"
+      txt: Which lesson covers glad hands?
+      o: [Combination air brakes, Driving a combination, Coupling and uncoupling]
+      exp: Glad hands are the couplings of the air lines, so they belong with the brakes.
+  - name: Rollover and crack-the-whip
+    inst:
+    - type: info
+      src: "Manual 6.1.1"
+      txt: |
+        Rollovers cause over half of the deaths of truck drivers in crashes. The higher the load,
+        the higher the *center of gravity*, and the easier the truck turns over. A fully loaded rig is
+        far more likely to roll than an empty one.
+
+        The cure is to keep cargo low and take turns slowly, with the load centered on the rig.
+    - type: info
+      src: "Manual 6.1.1"
+      txt: |
+        With a trailer there is a second danger, *crack-the-whip*. In a quick lane change the swing
+        of the tractor is magnified at the back of the rig, and the trailer can tip over while
+        the tractor stays upright. This magnifying is called *rearward amplification*, and it is worst
+        with several trailers.
+    exercises:
+    - type: mc
+      src: "Manual 6.1.1"
+      txt: What is the best way to reduce the risk of a rollover?
+      o: [Keep cargo low and take turns slowly, Drive faster through curves, Load the heaviest cargo on top]
+      exp: A low load and low speed keep the rig stable.
+    - type: mc
+      src: "Manual 6.1.1"
+      txt: What makes a trailer tip over in a quick lane change?
+      o: [Rearward amplification, Brake fade, A low center of gravity]
+      exp: The motion of the tractor is magnified at the back of the rig.
+    - type: bool
+      src: "Manual 6.1.1"
+      txt: A quick lane change is more dangerous in a combination than in a straight truck.
+      ans: 'yes'
+      exp: Only a combination has a trailer that the sudden movement can whip over.
+  - name: Steering and braking a combination
+    inst:
+    - type: info
+      src: "Manual 6.1.2, 6.1.3"
+      txt: |
+        Steer gently and smoothly, since a sudden movement can tip the trailer. Keep a bigger gap
+        than the minimum, and look far ahead so that you can brake *early* and never have to
+        make a panic stop.
+    - type: info
+      src: "Manual 6.1.3"
+      txt: |
+        An *empty* or lightly loaded combination can take *longer* to stop than a loaded one, not less. Its stiff
+        springs and strong brakes grip poorly and the wheels lock easily. Control your speed
+        whether you are loaded or empty.
+    exercises:
+    - type: mc
+      src: "Manual 6.1.3"
+      txt: A combination is empty. How does its stopping distance compare with the same rig loaded?
+      o: [Longer, Always shorter, The same]
+      exp: Empty rigs lose grip, so the wheels lock more easily.
+    - type: bool
+      src: "Manual 6.1.2"
+      txt: A sudden turn of the steering wheel can tip a trailer over.
+      ans: 'yes'
+      exp: That is why you steer gently and smoothly with a trailer.
+  - name: Trailer skids and jackknifes
+    inst:
+    - type: info
+      src: "Manual 6.1.5"
+      txt: |
+        When trailer wheels lock, the trailer swings around, which is called a *trailer jackknife*.
+        It is likeliest with an empty or lightly loaded trailer. You first see it in your mirrors,
+        so check them whenever you brake hard.
+    - type: info
+      src: "Manual 6.1.5"
+      txt: |
+        To end the skid, *release the brakes* so that the wheels grip again. Keep off the trailer hand brake: it
+        cannot straighten the rig, since the trailer brakes caused the skid. Once the trailer follows the tractor again,
+        steer and brake gently.
+    exercises:
+    - type: mc
+      src: "Manual 6.1.5"
+      txt: What is the first thing to do when the trailer starts to skid?
+      o: [Release the brakes, Apply the trailer hand brake, Accelerate hard]
+      exp: Wheels that are rolling can grip. Wheels that are locked cannot.
+    - type: bool
+      src: "Manual 6.1.5"
+      txt: The trailer hand brake is the right tool for straightening a skidding trailer.
+      ans: 'no'
+      exp: The trailer brakes are what locked the wheels.
+    - type: mc
+      src: "Manual 6.1.5"
+      txt: When is a trailer jackknife most likely?
+      o: [With an empty or lightly loaded trailer, When the trailer is full, When the road is dry and straight]
+      exp: A light trailer has less grip to hold its wheels against the braking force.
+  - name: Turning and off-tracking
+    inst:
+    - type: info
+      src: "Manual 6.1.6"
+      txt: |
+        image::../cdl.common/images/off-tracking.svg[The rear wheels follow a tighter path than the front wheels on a turn]
+
+        On a turn the rear wheels follow a tighter path than the front wheels. This is *off-tracking*, and
+        the longer the vehicle, the more it off-tracks. A rig therefore needs more room than its own
+        width to turn.
+
+        If you cannot make a right turn without entering another lane, finish the turn wide, and keep the rear of
+        the rig near the curb so that nobody can pass you on the right.
+    exercises:
+    - type: mc
+      src: "Manual 6.1.6"
+      txt: What is off-tracking?
+      o: [The rear wheels follow a tighter path than the front wheels, The trailer swinging out in a skid, The tractor drifting out of its lane]
+      exp: Longer vehicles off-track more, so they cut corners more tightly at the back.
+    - type: bool
+      src: "Manual 6.1.6"
+      txt: To make a right turn you should swing wide to the left before starting to turn.
+      ans: 'no'
+      exp: Someone behind could take it for a left turn and pass you on the right.
+  - name: Backing a trailer
+    inst:
+    - type: info
+      src: "Manual 6.1.7"
+      txt: |
+        Backing a trailer is different. Turn the top of the wheel *in the opposite direction* to the way
+        you want the trailer to go. When the trailer begins to swing, steer back the other way to follow it.
+
+        Look at your path first. Back slowly, check both mirrors, and correct any drift at once, by steering the top of the wheel
+        toward the drift. Make pull-ups to reposition as often as you need.
+    exercises:
+    - type: mc
+      src: "Manual 6.1.7"
+      txt: When backing a trailer, how do you steer the top of the wheel relative to where you want the trailer to go?
+      o: [In the opposite direction, In the same direction, Straight back whatever you do]
+      exp: A trailer pivots the other way from the way the top of the wheel is turned.
+    - type: bool
+      src: "Manual 6.1.7"
+      txt: If the trailer drifts off its path, you should correct it at once.
+      ans: 'yes'
+      exp: A small drift becomes a large one as you go on backing.
+    - type: sort
+      src: "Manual 6.1.7"
+      txt: Put the steps for backing a trailer in order.
+      ans: [Look at your path, Check both mirrors, Back slowly, Correct any drift at once]
+      exp: You prepare first, then move slowly, and correct small errors before they grow.
+- name: Combination air brakes
+  modules:
+  - name: Hand valve and protection valve
+    inst:
+    - type: info
+      src: "Manual 6.2.1, 6.2.2"
+      txt: |
+        The *trailer hand valve* works only the trailer brakes. Use it to test the trailer brakes, not in
+        driving, because it can make the trailer skid. Never use it to park, since the air may leak away and release
+        the brakes.
+    - type: info
+      src: "Manual 6.2.2, 6.2.3"
+      txt: |
+        The *tractor protection valve* protects the tractor's air if the trailer breaks away or leaks badly.
+        You control it with the *trailer air supply control*, a red eight-sided knob in the cab. Push it *in* to
+        feed air to the trailer. Pulling it *out* shuts the air off and applies the trailer emergency brakes.
+    exercises:
+    - type: mc
+      src: "Manual 6.2.1"
+      txt: What should the trailer hand valve be used for?
+      o: [To test the trailer brakes, For normal braking, For parking]
+      exp: Using it in driving could make the trailer skid.
+    - type: mc
+      src: "Manual 6.2.3"
+      txt: What does pulling out the red eight-sided trailer air supply knob do?
+      o: [Shuts the air off and applies the trailer emergency brakes, Feeds air to the trailer, Releases the tractor parking brake]
+      exp: Pushing it in feeds the trailer, and pulling it out cuts the air.
+    - type: bool
+      src: "Manual 6.2.1"
+      txt: You may use the trailer hand valve to hold the rig while parked.
+      ans: 'no'
+      exp: The air can leak out and release the brakes. Use the parking brakes and chocks.
+  - name: Air lines and glad hands
+    inst:
+    - type: info
+      src: "Manual 6.2.4, 6.2.5"
+      txt: |
+        Two air lines run between the tractor and the trailer:
+
+        * the *service line*, often blue, carries the signal from the foot brake or hand valve
+        * the *emergency line*, often red, fills the trailer tanks and controls the emergency brakes
+
+        *Glad hands* join the lines. Clean the rubber seals before connecting, and match blue to blue and red to red.
+    - type: info
+      src: "Manual 6.2.5"
+      txt: |
+        If the lines are crossed, the trailer tanks do not charge and its spring brakes stay on. If the
+        trailer has no spring brakes you could drive away with *no trailer brakes*. Use dummy couplers when the lines
+        are not connected.
+    exercises:
+    - type: mc
+      src: "Manual 6.2.4"
+      txt: Which air line fills the trailer tanks and controls the emergency brakes?
+      o: [The emergency line, The service line, The hand valve line]
+      exp: Losing pressure in the emergency line applies the trailer brakes.
+    - type: mc
+      src: "Manual 6.2.5"
+      txt: What color usually marks the service line?
+      o: [Blue, Red, Yellow]
+      exp: Red marks the emergency line, so the two are hard to mix up.
+    - type: bool
+      src: "Manual 6.2.5"
+      txt: Crossed air lines on an older trailer without spring brakes can leave you without trailer brakes.
+      ans: 'yes'
+      exp: The tanks do not charge, so nothing holds or applies the brakes.
+  - name: Trailer tanks, shut-off valves and brakes
+    inst:
+    - type: info
+      src: "Manual 6.2.6, 6.2.7"
+      txt: |
+        Each trailer has air tanks filled through the emergency line. Drain every tank daily so that water and oil
+        do not build up. *Shut-off valves* at the back of a trailer that can tow another must be open only when
+        another trailer follows, and *closed* on the last trailer.
+    - type: info
+      src: "Manual 6.2.8"
+      txt: |
+        Recent trailers carry spring brakes, as trucks do. Trailers built before 1975 and converter dollies need not have
+        them. Those trailers hold on air stored in the tank, and if it leaks away the brakes come off,
+        so chock the wheels when parked.
+    exercises:
+    - type: mc
+      src: "Manual 6.2.7"
+      txt: In what position must the shut-off valves on the last trailer be?
+      o: [Closed, Open, Either, it makes no difference]
+      exp: An open valve at the end of the line would let the air escape.
+    - type: bool
+      src: "Manual 6.2.8"
+      txt: You should chock the wheels of a parked trailer that has no spring brakes.
+      ans: 'yes'
+      exp: Its brakes depend on stored air, which can leak away.
+    - type: bool
+      src: "Manual 6.2.6"
+      txt: Trailer air tanks need draining only when the brakes feel weak.
+      ans: 'no'
+      exp: Drain them every day, since water and oil build up unseen.
+  - name: Antilock brakes on trailers
+    inst:
+    - type: info
+      src: "Manual 6.3; 49 CFR 393.55"
+      txt: |
+        Every trailer and converter dolly made from March 1, 1998 has to carry ABS. A yellow warning lamp
+        *on the left side, at a front or rear corner* shows it. Brake as you always have. If only the trailer has ABS,
+        and you start to lose steering control, ease off the brakes until you regain control.
+    exercises:
+    - type: mc
+      src: "Manual 6.3.1"
+      txt: Where is the ABS warning lamp on a trailer?
+      o: ['On the left side, at a front or rear corner', Under the hitch, On the roof]
+      exp: It is placed where the driver can see it when looking back.
+    - type: bool
+      src: "Manual 6.3.2"
+      txt: ABS on the trailer lets you brake in a different way from normal.
+      ans: 'no'
+      exp: You brake as you always have, using only the force you need.
+- name: Coupling and uncoupling
+  modules:
+  - name: Preparing to couple
+    inst:
+    - type: info
+      src: "Manual 6.4.1"
+      txt: |
+        Before coupling a tractor-semitrailer, inspect the *fifth wheel*: it must be mounted
+        securely, greased, and set for coupling, with the jaws open. Chock the trailer wheels or make
+        sure its spring brakes are on, and check that the cargo cannot shift.
+    - type: info
+      src: "Manual 6.4.1"
+      txt: |
+        Put the tractor squarely in front of the trailer, never at an angle, because you could push the trailer sideways
+        and break its landing gear. Reverse till the fifth wheel is touching the trailer, then secure the tractor.
+        Adjust the trailer height so the tractor lifts the nose a little as it goes under.
+    exercises:
+    - type: mc
+      src: "Manual 6.4.1"
+      txt: Why should you never back under a trailer at an angle?
+      o: [You could push the trailer sideways and break its landing gear, You could damage the air lines, It uses too much fuel]
+      exp: The landing gear is not built to take a sideways push.
+    - type: bool
+      src: "Manual 6.4.1"
+      txt: Before coupling you should check that the fifth wheel jaws are open.
+      ans: 'yes'
+      exp: Closed jaws could not take the kingpin.
+  - name: Coupling steps
+    inst:
+    - type: info
+      src: "Manual 6.4.1"
+      txt: |
+        The main coupling steps run:
+
+        . Inspect the fifth wheel and chock the trailer
+        . Position the tractor and back to the trailer
+        . Connect the air lines and supply air
+        . Lock the trailer brakes
+        . Back under the trailer slowly
+        . Test the connection by pulling gently forward
+        . Secure the vehicle and inspect the coupling
+        . Connect the electrical cord, raise the landing gear and remove the chocks
+    - type: info
+      src: "Manual 6.4.1"
+      txt: |
+        Back slowly in the lowest reverse gear until the kingpin locks into the fifth wheel. Then pull gently
+        forward with the trailer brakes still locked to test that the trailer is held.
+    exercises:
+    - type: sort
+      src: "Manual 6.4.1"
+      txt: Put these coupling steps in order.
+      ans: [Inspect the fifth wheel and chock the trailer, Connect the air lines and supply air, Back under the trailer slowly, Test the connection by pulling gently forward, Raise the landing gear and remove the chocks]
+      exp: The checks and air connection come before the move, and the landing gear is raised last.
+    - type: mc
+      src: "Manual 6.4.1"
+      txt: How do you test that the trailer is locked on?
+      o: [Pull gently forward with the trailer brakes still locked, Back under it again, Rock it by hand]
+      exp: If the coupling is not secure, the tractor will move away from the trailer.
+    - type: bool
+      src: "Manual 6.4.1"
+      txt: You should back under a trailer fast to make sure the jaws lock.
+      ans: 'no'
+      exp: Hitting the kingpin hard can damage it. Back slowly in the lowest reverse gear.
+  - name: Checking the coupling
+    inst:
+    - type: info
+      src: "Manual 6.4.1, 6.5.1"
+      txt: |
+        With the tractor secured and the key in your pocket, look under the trailer with a flashlight. The two fifth wheel plates, upper and lower, must meet with *no gap*. The jaws must grip the *shank* of the kingpin, and not its head.
+        The locking lever must be in the lock position with the safety latch in place.
+    - type: info
+      src: "Manual 6.4.1"
+      txt: |
+        A faulty coupling means the unit stays parked until it is repaired.
+
+        Wind the landing gear up so that it is *fully raised*, because gear left partway down can catch on railroad tracks.
+        Then check that the tractor frame and tires clear the landing gear and the nose of the trailer when you turn.
+    exercises:
+    - type: mc
+      src: "Manual 6.4.1"
+      txt: On which part of the kingpin must the locking jaws close?
+      o: [The shank, The head, The base plate]
+      exp: Jaws closed around the head would let the trailer come loose easily.
+    - type: bool
+      src: "Manual 6.4.1"
+      txt: Some daylight between the two fifth wheel plates is normal.
+      ans: 'no'
+      exp: A gap suggests the kingpin sits on top of closed jaws.
+    - type: mc
+      src: "Manual 6.4.1"
+      txt: How far should the landing gear be raised before you drive?
+      o: [Fully raised, Halfway, Just off the ground]
+      exp: Gear left partly down can snag on railroad tracks or other objects.
+  - name: Uncoupling
+    inst:
+    - type: info
+      src: "Manual 6.4.2"
+      txt: |
+        To uncouple, park on firm ground with the tractor lined up straight with the trailer. Lock the trailer brakes by shutting off
+        its air supply, and back gently against them, *to ease the pressure on the locking jaws*. Chock the wheels of a trailer
+        that has no spring brakes.
+    - type: info
+      src: "Manual 6.4.2"
+      txt: |
+        Lower the landing gear until it bears on the ground, and a few extra turns if the trailer is loaded. Disconnect the air lines
+        and electrical cable, and hang them where they cannot be damaged. Then pull the fifth wheel release handle, keeping your
+        legs clear of the rear tractor wheels, and drive the tractor clear slowly.
+    exercises:
+    - type: sort
+      src: "Manual 6.4.2"
+      txt: Put these uncoupling steps in order.
+      ans: [Lock the trailer brakes, Lower the landing gear, Disconnect the air lines and electrical cable, Pull the fifth wheel release handle, Drive the tractor clear]
+      exp: The trailer must be braked and supported before you free it, and the tractor leaves last.
+    - type: mc
+      src: "Manual 6.4.2"
+      txt: Why back gently against the locking jaws before releasing them?
+      o: [To ease the pressure on the locking jaws, To check the air lines, To lower the landing gear]
+      exp: Pressure on the jaws makes the release handle stiff.
+    - type: bool
+      src: "Manual 6.4.2"
+      txt: You should keep your legs clear of the rear tractor wheels when you pull the release handle.
+      ans: 'yes'
+      exp: The vehicle could move and cause serious injury.
+- name: Inspecting a combination
+  modules:
+  - name: Extra checks in the walk-around
+    inst:
+    - type: info
+      src: "Manual 6.5.1"
+      txt: |
+        Use the seven-step method, with extra checks at the coupling. On the lower fifth wheel check
+        that it is mounted securely, greased and undamaged, with no gap and the jaws around the shank.
+        On the upper part check that the glide plate is secure and the kingpin undamaged.
+    - type: info
+      src: "Manual 6.5.1"
+      txt: |
+        Check the air lines and electrical cord: connected, free of leaks and damage, and with enough slack for turns.
+        On a sliding fifth wheel the locking pins must be present and locked, and it must not be so far
+        forward that the cab or frame hits the trailer or landing gear in a turn.
+    exercises:
+    - type: mc
+      src: "Manual 6.5.1"
+      txt: What should the air lines and electrical cord have between tractor and trailer?
+      o: [Enough slack for turns, No slack at all, A pull of several inches]
+      exp: Taut lines would break or pull loose when the rig turns.
+    - type: bool
+      src: "Manual 6.5.1"
+      txt: The locking pins of a sliding fifth wheel must be present and locked.
+      ans: 'yes'
+      exp: A loose slide could move the trailer while you drive.
+  - name: Combination brake checks
+    inst:
+    - type: info
+      src: "Manual 6.5.2"
+      txt: |
+        First check that *air flows to all trailers*: hold the vehicle with the parking brake or chocks,
+        wait for normal pressure, then push the trailer air supply knob in. Next *test the tractor protection valve*:
+        with the trailer charged, switch the engine off, and press and release the brake pedal a few times
+        to see that the air supply knob pops out when pressure falls low enough.
+    - type: info
+      src: "Manual 6.5.2"
+      txt: |
+        Then test the trailer emergency brakes: charge the system, check that the trailer rolls freely, stop, and pull out the air supply
+        knob. Pull gently against the brakes to check they hold. Finally test the *trailer service brakes*: release the parking brakes,
+        move slowly forward, and use the hand control to apply the trailer brakes.
+    exercises:
+    - type: mc
+      src: "Manual 6.5.2"
+      txt: What should happen to the trailer air supply knob when pressure falls low enough in the test?
+      o: [Pops out, Stays in, Turns red]
+      exp: The valve closes automatically to save the air in the tractor.
+    - type: sort
+      src: "Manual 6.5.2"
+      txt: Put these combination brake checks in order.
+      ans: [Check that air flows to all trailers, Test the tractor protection valve, Test the trailer emergency brakes, Test the trailer service brakes]
+      exp: The air supply comes first, then the valves and brakes that depend on it.
+    - type: bool
+      src: "Manual 6.5.2"
+      txt: A faulty tractor protection valve can let a leak drain all the air from the tractor.
+      ans: 'yes'
+      exp: The tractor's emergency brakes could then come on without warning.
