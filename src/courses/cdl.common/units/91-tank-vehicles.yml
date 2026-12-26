@@ -1,0 +1,182 @@
+# One unit of the shared CDL material (PRD-025, PRD-027). Stage 4 of PRD-027: tank
+# vehicles (manual section 8). Written from notes on the facts.
+name: Tank vehicles
+lessons:
+- name: Tank inspection
+  modules:
+  - name: Tank vehicles overview
+    inst:
+    - type: info
+      src: "this course"
+      txt: |
+        This part has three lessons:
+
+        . Tank inspection
+        . Liquid in motion
+        . Driving a tank vehicle
+    exercises:
+    - type: sort
+      src: "this course"
+      txt: Put the lessons of the tank vehicles part in order.
+      ans: [Tank inspection, Liquid in motion, Driving a tank vehicle]
+      exp: You check the vehicle, learn how the load behaves, and then learn how to drive.
+    - type: mc
+      src: "this course"
+      txt: Which lesson covers surge?
+      o: [Liquid in motion, Tank inspection, Driving a tank vehicle]
+      exp: Surge is the movement of the liquid inside the tank.
+  - name: Who needs the tank endorsement
+    inst:
+    - type: info
+      src: "Manual 8; 49 CFR 383.93"
+      txt: |
+        Certain vehicles that carry liquids or gases in bulk need a *tank endorsement*. The cargo does not have to be hazardous.
+        Before loading, unloading or driving, inspect the tank vehicle, since each type has its own items to check.
+    exercises:
+    - type: bool
+      src: "Manual 8"
+      txt: A tank endorsement is needed only for hazardous cargo.
+      ans: 'no'
+      exp: Any liquid or gas carried in a qualifying tank may require it.
+  - name: Leaks and valves
+    inst:
+    - type: info
+      src: "Manual 8.1.1"
+      txt: |
+        On every tank vehicle the most important check is for *leaks*. Look under and around the vehicle. Hauling in a leaking tank is a crime:
+        you may be cited, stopped, and held liable for the clean-up.
+    - type: info
+      src: "Manual 8.1.1, 8.1.2"
+      txt: |
+        Inspect the shell for dents and leaks, and make sure the intake, discharge and cut-off valves are set correctly. Pipes and hoses can leak at joints.
+        Manhole covers need gaskets and must close tightly, and the vents must stay clear. Test any vapor recovery kit, grounding and bonding cables,
+        emergency shut-off system and built-in extinguisher. Open valves or manhole covers mean you do not drive.
+    exercises:
+    - type: mc
+      src: "Manual 8.1.1"
+      txt: What is the most important thing to check on any tank vehicle?
+      o: [Leaks, The paint, The radio]
+      exp: Carrying in a leaking tank is a crime.
+    - type: bool
+      src: "Manual 8.1.2"
+      txt: You may drive with a manhole cover open if the tank is not full.
+      ans: 'no'
+      exp: Open valves or manhole covers rule out driving, whatever the load.
+- name: Liquid in motion
+  modules:
+  - name: High center of gravity
+    inst:
+    - type: info
+      src: "Manual 8.2.1"
+      txt: |
+        Liquid tankers *have a high center of gravity*: much of the load sits high, which makes them top-heavy and easy to roll.
+        Liquid tankers can turn over at the posted speed for a curve, so take curves, ramps and turns slower than posted.
+    exercises:
+    - type: mc
+      src: "Manual 8.2.1"
+      txt: What makes a liquid tanker roll over so readily?
+      o: [A high center of gravity, They are too narrow, They are always empty]
+      exp: Much of the weight is carried high above the road.
+    - type: bool
+      src: "Manual 8.2.1"
+      txt: A tank vehicle should take a curve at the posted speed.
+      ans: 'no'
+      exp: A tanker can turn over at the speed posted for a curve.
+  - name: Surge
+    inst:
+    - type: info
+      src: "Manual 8.2.2"
+      txt: |
+        image::../cdl.common/images/tank-surge.svg[Liquid surging forward in a part-filled tank as the vehicle brakes]
+
+        *Surge* is the movement of liquid in a tank that is not full. When you stop, the liquid rolls forward and back, and the wave striking the end
+        of the tank shoves the truck the way the wave is travelling. That can hurt handling, and on slippery roads can push the truck through an intersection.
+    exercises:
+    - type: mc
+      src: "Manual 8.2.2"
+      txt: What is surge?
+      o: [The movement of liquid in a tank that is not full, A sudden rise in engine speed, A spill from the vent]
+      exp: A full tank has no room to move.
+    - type: bool
+      src: "Manual 8.2.2"
+      txt: A wave of liquid striking the end of the tank can shove the truck.
+      ans: 'yes'
+      exp: It shoves the truck the way the wave is travelling.
+  - name: Bulkheads, baffles and smooth bores
+    inst:
+    - type: info
+      src: "Manual 8.2.3, 8.2.4, 8.2.5"
+      txt: |
+        *Bulkheads* split a tank into smaller tanks, so watch the weight distribution when loading them.
+        *Baffles* are walls with holes that let the liquid through, and they control forward and back surge, though side-to-side surge can still roll the vehicle over.
+        A *smooth bore* tank has nothing inside, so forward and back surge is very strong. Tanks carrying food, such as milk, are often smooth bore.
+    exercises:
+    - type: mc
+      src: "Manual 8.2.5"
+      txt: Which kind of tank has the strongest forward and back surge?
+      o: [A smooth bore tank, A baffled tank, A tank with bulkheads]
+      exp: Nothing inside slows the liquid.
+    - type: bool
+      src: "Manual 8.2.4"
+      txt: Baffles stop side-to-side surge completely.
+      ans: 'no'
+      exp: Side-to-side surge can still cause a rollover.
+  - name: Outage and how much to load
+    inst:
+    - type: info
+      src: "Manual 8.2.6, 8.2.7"
+      txt: |
+        Do not fill a tank right to the top. Liquid expands as it warms, so leave room for it. *Outage* is the *room left in the tank for the liquid to expand*, and different liquids need different amounts.
+
+        How much to load depends on three things: how much the liquid will expand, how much it weighs, and the legal weight limits.
+        A full tank of a dense liquid may be over the legal weight.
+    exercises:
+    - type: mc
+      src: "Manual 8.2.6"
+      txt: What is outage?
+      o: [Room left in the tank for the liquid to expand, Liquid lost by leaks, The empty weight of a tank]
+      exp: Liquids expand as they warm.
+    - type: gap
+      src: "Manual 8.2.7"
+      txt: How much to load depends on expansion, weight of the liquid and legal (1) limits.
+      ans: [weight]
+      exp: A dense liquid may exceed them even in a part-filled tank.
+- name: Driving a tank vehicle
+  modules:
+  - name: Smooth driving
+    inst:
+    - type: info
+      src: "Manual 8.3.1, 8.3.2"
+      txt: |
+        Start, slow and stop very smoothly, and make smooth turns and lane changes. To control surge, *keep steady pressure and brake far in advance* of the stop, and do not
+        let go too soon. Keep a longer following distance too. For a quick stop use *controlled* or *stab braking*,
+        and do not steer sharply while braking, which can roll the vehicle.
+    exercises:
+    - type: mc
+      src: "Manual 8.3.2"
+      txt: How should you brake a tanker to control surge?
+      o: [Keep steady pressure and brake far in advance, Pump the brakes quickly, Brake hard at the last moment]
+      exp: Do not release too soon when stopping.
+    - type: bool
+      src: "Manual 8.3.2"
+      txt: Steering sharply while braking can roll a tank vehicle over.
+      ans: 'yes'
+      exp: The high center of gravity makes it top-heavy.
+  - name: Curves and stopping distance
+    inst:
+    - type: info
+      src: "Manual 8.3.3, 8.3.4, 8.3.5"
+      txt: |
+        Slow down *before* a curve and accelerate lightly through it. Wet roads *double it*: stopping takes twice the normal distance, and an empty tank vehicle can take longer to stop than a full one.
+        Do not oversteer, overaccelerate or overbrake. A skid on a tank trailer can jackknife it, so act at once to restore traction.
+    exercises:
+    - type: mc
+      src: "Manual 8.3.4"
+      txt: How does a wet road change the distance needed to stop?
+      o: [Double it, Halve it, Leave it unchanged]
+      exp: Remember that empty tankers can also take longer to stop.
+    - type: bool
+      src: "Manual 8.3.3"
+      txt: You should brake in the middle of a curve rather than before it.
+      ans: 'no'
+      exp: Slow down before the curve and accelerate lightly through it.

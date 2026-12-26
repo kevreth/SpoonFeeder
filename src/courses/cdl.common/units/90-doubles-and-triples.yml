@@ -1,0 +1,240 @@
+# One unit of the shared CDL material (PRD-025, PRD-027). Stage 4 of PRD-027: doubles and
+# triples (manual section 7). Written from notes on the facts, not the manual's sentences.
+name: Doubles and triples
+lessons:
+- name: Driving doubles and triples
+  modules:
+  - name: Doubles and triples overview
+    inst:
+    - type: info
+      src: "this course"
+      txt: |
+        This part has three lessons:
+
+        . Driving doubles and triples
+        . Coupling and uncoupling a double
+        . Inspecting doubles and triples
+    exercises:
+    - type: sort
+      src: "this course"
+      txt: Put the lessons of the doubles and triples part in order.
+      ans: [Driving doubles and triples, Coupling and uncoupling a double, Inspecting doubles and triples]
+      exp: You learn how the rig behaves, how to put it together, and how to check it.
+    - type: mc
+      src: "this course"
+      txt: Which lesson covers the converter dolly hookup?
+      o: [Coupling and uncoupling a double, Driving doubles and triples, Inspecting doubles and triples]
+      exp: Hooking up a dolly is a coupling job.
+  - name: Stability
+    inst:
+    - type: info
+      src: "Manual 7.1.1, 7.1.2"
+      txt: |
+        Compared with other commercial vehicles, doubles and triples tip more easily. Steer gently and go slowly around corners, ramps and curves,
+        because a speed that suits one trailer can be excessive for two or three.
+        The crack-the-whip effect is stronger, and the *last trailer* is the one that goes over first.
+    exercises:
+    - type: mc
+      src: "Manual 7.1.2"
+      txt: Which trailer goes over first in a quick swerve?
+      o: [The last trailer, The first trailer, The tractor]
+      exp: The swing of a lane change is magnified most at the rear.
+    - type: bool
+      src: "Manual 7.1.1"
+      txt: A curve speed that suits a single trailer can be excessive for a set of doubles.
+      ans: 'yes'
+      exp: Doubles and triples are less stable.
+  - name: Space and conditions
+    inst:
+    - type: info
+      src: "Manual 7.1.4, 7.1.5, 7.1.6, 7.1.7"
+      txt: |
+        Drive very smoothly and scan well ahead, so that slowing and lane changes can be gradual. Allow more following distance and larger gaps
+        in traffic, because the rig cannot turn or stop suddenly.
+
+        In bad weather, on slippery roads and in the mountains, take extra care: you have more length and more dead axles for the drive axles to pull.
+        Avoid *a spot you cannot pull straight through* when parking.
+    exercises:
+    - type: mc
+      src: "Manual 7.1.7"
+      txt: What should you avoid when parking doubles or triples?
+      o: [A spot you cannot pull straight through, A level lot, A spot with room around it]
+      exp: A long rig backed into a tight spot is hard to get out.
+    - type: bool
+      src: "Manual 7.1.5"
+      txt: Doubles and triples need a longer following distance than other commercial vehicles.
+      ans: 'yes'
+      exp: They cannot stop or turn suddenly.
+  - name: ABS on converter dollies
+    inst:
+    - type: info
+      src: "Manual 7.1.8; 49 CFR 393.55"
+      txt: |
+        Dollies built from March 1, 1998 have to carry antilock brakes, with a yellow lamp on the *left side*.
+    exercises:
+    - type: mc
+      src: "Manual 7.1.8"
+      txt: Where is the yellow ABS lamp on a converter dolly?
+      o: [On the left side, On the right side, Under the tongue]
+      exp: It is on the left, as on trailers.
+- name: Coupling and uncoupling a double
+  modules:
+  - name: The converter dolly and the rear trailer
+    inst:
+    - type: info
+      src: "Manual 7.2.1"
+      txt: |
+        A *converter dolly* is a coupling device that has a fifth wheel on one or two axles. It lets a semitrailer be coupled behind a tractor-trailer to make
+        a *double bottom* rig. Put *the more heavily loaded one* first, behind the tractor, and the lighter trailer at the rear.
+    - type: info
+      src: "Manual 7.2.1"
+      txt: |
+        Before coupling, secure the second trailer. Without spring brakes, bring the tractor up, hook the emergency line, fill the trailer tank, then unhook the line, which sets its emergency brakes. Chock the wheels as well. To release the dolly brakes, open the air tank petcock, or use the parking brake control if it has spring brakes.
+    exercises:
+    - type: mc
+      src: "Manual 7.2.1"
+      txt: Which trailer should be first behind the tractor?
+      o: [The more heavily loaded one, The lighter one, It makes no difference]
+      exp: The lighter trailer at the rear handles better.
+    - type: bool
+      src: "Manual 7.2.1"
+      txt: A converter dolly always has spring brakes.
+      ans: 'no'
+      exp: Some do not, so you open the petcock to release its brakes.
+  - name: Coupling a double
+    inst:
+    - type: info
+      src: "Manual 7.2.1"
+      txt: |
+        The coupling sequence for a double is:
+
+        . Secure the second trailer
+        . Put the converter dolly in line with the second trailer's kingpin
+        . Connect the dolly to the first trailer and lock the pintle hook
+        . Push the dolly under the second trailer
+        . Test the coupling and connect the chains, hoses and light cords
+        . Set the shut-off valves and charge the trailer brakes
+    - type: info
+      src: "Manual 7.2.1"
+      txt: |
+        The second trailer must sit *a little below the fifth wheel's center*, so that the dolly lifts it slightly as it pushes under.
+        Then lift the landing gear a little and test the coupling with a gentle pull on the second trailer's kingpin. Look for *no gap* where the two fifth wheel plates meet,
+        and jaws shut on the kingpin.
+    exercises:
+    - type: sort
+      src: "Manual 7.2.1"
+      txt: Put these coupling steps for a double in order.
+      ans: [Secure the second trailer, Put the converter dolly in line with the second trailer's kingpin, Connect the dolly to the first trailer and lock the pintle hook, Push the dolly under the second trailer, Test the coupling]
+      exp: The trailer and dolly are placed before the final coupling and the test.
+    - type: mc
+      src: "Manual 7.2.1"
+      txt: How should the height of the rear trailer compare with the dolly's fifth wheel?
+      o: [A little below the fifth wheel's center, Slightly higher, Exactly level]
+      exp: The dolly then lifts the nose of the trailer slightly as it goes under.
+  - name: Shut-off valves while coupling
+    inst:
+    - type: info
+      src: "Manual 7.2.1, 7.3.1"
+      txt: |
+        Once coupled, *close* the dolly's tank petcock, together with the service and emergency shut-offs on the second trailer.
+        *Open* those on the back of the first trailer, plus the dolly's if it has them. Push in the air supply knob, then open the emergency shut-off at the back of the second trailer to confirm air arrives.
+        No air means a fault, and the brakes will not work. The last trailer's shut-offs stay *closed* in use.
+    exercises:
+    - type: mc
+      src: "Manual 7.3.1"
+      txt: In use, what position are the last trailer's shut-offs in?
+      o: [Closed, Open, It depends on the weather]
+      exp: Open valves at the end would let the air escape.
+    - type: bool
+      src: "Manual 7.2.1"
+      txt: The first trailer's rear shut-offs should be open when a second trailer follows.
+      ans: 'yes'
+      exp: Air must pass through to the dolly and the second trailer.
+  - name: Uncoupling a double
+    inst:
+    - type: info
+      src: "Manual 7.2.2"
+      txt: |
+        Park straight on firm level ground, set the parking brakes and chock the wheels of a second trailer with no spring brakes.
+        With the second trailer's landing gear, take a little weight off the dolly, shut the valves behind the first trailer,
+        disconnect and secure the dolly's lines, release the dolly brakes and fifth wheel latch, and slowly drive forward so the dolly slides clear of the rear trailer.
+    - type: info
+      src: "Manual 7.2.2"
+      txt: |
+        To free the dolly from the first trailer, lower its landing gear, disconnect the chains, apply its spring brakes or chock it, and release the pintle hook.
+        *Do not release the pintle hook until the dolly is out from under the rear trailer*. The tow bar can fly up and hurt you.
+    exercises:
+    - type: mc
+      src: "Manual 7.2.2"
+      txt: Why must the dolly be drawn clear of the rear trailer before the pintle hook is released?
+      o: [The tow bar can fly up and hurt you, The air lines would freeze, The tractor would stall]
+      exp: It also makes re-coupling difficult.
+    - type: bool
+      src: "Manual 7.2.2"
+      txt: The pintle hook may be released while the dolly is still beneath the rear trailer.
+      ans: 'no'
+      exp: The tow bar of the dolly may fly up.
+  - name: Triples and other combinations
+    inst:
+    - type: info
+      src: "Manual 7.2.3, 7.2.4"
+      txt: |
+        A triple is built the same way. Couple the tractor to the first trailer as for any tractor-semitrailer, then use the method for doubles to add the second
+        and third trailers. To uncouple, take off the third trailer first, then continue as for a double.
+
+        There are many other combinations, and each has its own method, so learn the one for the rig you drive.
+    exercises:
+    - type: mc
+      src: "Manual 7.2.3"
+      txt: Which trailer do you uncouple first when taking apart a triple?
+      o: [The third trailer, The first trailer, The tractor]
+      exp: You work from the rear toward the tractor.
+    - type: bool
+      src: "Manual 7.2.4"
+      txt: The coupling method for doubles covers every kind of combination.
+      ans: 'no'
+      exp: Other rigs have other methods, which you must learn.
+- name: Inspecting doubles and triples
+  modules:
+  - name: Checking the extra equipment
+    inst:
+    - type: info
+      src: "Manual 7.3"
+      txt: |
+        Use the seven-step method with the checks for a combination, plus extra checks for the additional trailers.
+        More critical parts means more things that can go wrong, so check them all.
+    - type: info
+      src: "Manual 7.3.1"
+      txt: |
+        On the dolly, the *air tank drain valve* should be *closed*. Check the support of the air lines and the glad hand connections, a spare tire on the dolly is secured,
+        the pintle eye is in the pintle hook and the hook is latched, the safety chains are fastened to the trailers, and the light cords are firmly in their sockets.
+    exercises:
+    - type: mc
+      src: "Manual 7.3.1"
+      txt: What position should the dolly's tank drain valve be in?
+      o: [Closed, Open, Halfway]
+      exp: An open drain would let the air out.
+    - type: bool
+      src: "Manual 7.3.1"
+      txt: You should check that the pintle hook is latched.
+      ans: 'yes'
+      exp: An unlatched hook could let the rig separate.
+  - name: Air brake checks for doubles and triples
+    inst:
+    - type: info
+      src: "Manual 7.4"
+      txt: |
+        Do the combination brake checks of the earlier part, and these extra ones. To check that *air flows to all trailers*, hold the vehicle, let pressure build,
+        push in the air supply knob, and open the emergency line valve on the last trailer's back end. Air should come out.
+        Then close it again, and test the tractor protection valve, the trailer emergency brakes and the trailer service brakes as for any combination.
+    exercises:
+    - type: mc
+      src: "Manual 7.4.1"
+      txt: How can you check that air flows to all trailers?
+      o: [Open the emergency line valve on the last trailer's back end, Look at the dashboard lamp only, Tap each tank]
+      exp: Air coming out of the last line shows it has passed through all trailers.
+    - type: bool
+      src: "Manual 7.4.1"
+      txt: After the check, the emergency line valve on the last trailer's back end can stay open.
+      ans: 'no'
+      exp: It must be closed again.

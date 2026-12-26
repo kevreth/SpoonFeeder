@@ -3380,3 +3380,427 @@ units:
                 txt: A white strobe light may be used when visibility is limited.
                 ans: 'yes'
                 exp: Use it only if the bus is equipped with one.
+  - name: Doubles and triples
+    lessons:
+      - name: Driving doubles and triples
+        modules:
+          - name: Doubles and triples overview
+            inst:
+              - type: info
+                txt: |
+                  This part has three lessons:
+
+                  . Driving doubles and triples
+                  . Coupling and uncoupling a double
+                  . Inspecting doubles and triples
+            exercises:
+              - type: sort
+                txt: Put the lessons of the doubles and triples part in order.
+                ans:
+                  - Driving doubles and triples
+                  - Coupling and uncoupling a double
+                  - Inspecting doubles and triples
+                exp: You learn how the rig behaves, how to put it together, and how to check it.
+              - type: mc
+                txt: Which lesson covers the converter dolly hookup?
+                o:
+                  - Coupling and uncoupling a double
+                  - Driving doubles and triples
+                  - Inspecting doubles and triples
+                exp: Hooking up a dolly is a coupling job.
+          - name: Stability
+            inst:
+              - type: info
+                txt: |
+                  Compared with other commercial vehicles, doubles and triples tip more easily. Steer gently and go slowly around corners, ramps and curves,
+                  because a speed that suits one trailer can be excessive for two or three.
+                  The crack-the-whip effect is stronger, and the *last trailer* is the one that goes over first.
+            exercises:
+              - type: mc
+                txt: Which trailer goes over first in a quick swerve?
+                o:
+                  - The last trailer
+                  - The first trailer
+                  - The tractor
+                exp: The swing of a lane change is magnified most at the rear.
+              - type: bool
+                txt: A curve speed that suits a single trailer can be excessive for a set of doubles.
+                ans: 'yes'
+                exp: Doubles and triples are less stable.
+          - name: Space and conditions
+            inst:
+              - type: info
+                txt: |
+                  Drive very smoothly and scan well ahead, so that slowing and lane changes can be gradual. Allow more following distance and larger gaps
+                  in traffic, because the rig cannot turn or stop suddenly.
+
+                  In bad weather, on slippery roads and in the mountains, take extra care: you have more length and more dead axles for the drive axles to pull.
+                  Avoid *a spot you cannot pull straight through* when parking.
+            exercises:
+              - type: mc
+                txt: What should you avoid when parking doubles or triples?
+                o:
+                  - A spot you cannot pull straight through
+                  - A level lot
+                  - A spot with room around it
+                exp: A long rig backed into a tight spot is hard to get out.
+              - type: bool
+                txt: Doubles and triples need a longer following distance than other commercial vehicles.
+                ans: 'yes'
+                exp: They cannot stop or turn suddenly.
+          - name: ABS on converter dollies
+            inst:
+              - type: info
+                txt: |
+                  Dollies built from March 1, 1998 have to carry antilock brakes, with a yellow lamp on the *left side*.
+            exercises:
+              - type: mc
+                txt: Where is the yellow ABS lamp on a converter dolly?
+                o:
+                  - On the left side
+                  - On the right side
+                  - Under the tongue
+                exp: It is on the left, as on trailers.
+      - name: Coupling and uncoupling a double
+        modules:
+          - name: The converter dolly and the rear trailer
+            inst:
+              - type: info
+                txt: |
+                  A *converter dolly* is a coupling device that has a fifth wheel on one or two axles. It lets a semitrailer be coupled behind a tractor-trailer to make
+                  a *double bottom* rig. Put *the more heavily loaded one* first, behind the tractor, and the lighter trailer at the rear.
+              - type: info
+                txt: |
+                  Before coupling, secure the second trailer. Without spring brakes, bring the tractor up, hook the emergency line, fill the trailer tank, then unhook the line, which sets its emergency brakes. Chock the wheels as well. To release the dolly brakes, open the air tank petcock, or use the parking brake control if it has spring brakes.
+            exercises:
+              - type: mc
+                txt: Which trailer should be first behind the tractor?
+                o:
+                  - The more heavily loaded one
+                  - The lighter one
+                  - It makes no difference
+                exp: The lighter trailer at the rear handles better.
+              - type: bool
+                txt: A converter dolly always has spring brakes.
+                ans: 'no'
+                exp: Some do not, so you open the petcock to release its brakes.
+          - name: Coupling a double
+            inst:
+              - type: info
+                txt: |
+                  The coupling sequence for a double is:
+
+                  . Secure the second trailer
+                  . Put the converter dolly in line with the second trailer's kingpin
+                  . Connect the dolly to the first trailer and lock the pintle hook
+                  . Push the dolly under the second trailer
+                  . Test the coupling and connect the chains, hoses and light cords
+                  . Set the shut-off valves and charge the trailer brakes
+              - type: info
+                txt: |
+                  The second trailer must sit *a little below the fifth wheel's center*, so that the dolly lifts it slightly as it pushes under.
+                  Then lift the landing gear a little and test the coupling with a gentle pull on the second trailer's kingpin. Look for *no gap* where the two fifth wheel plates meet,
+                  and jaws shut on the kingpin.
+            exercises:
+              - type: sort
+                txt: Put these coupling steps for a double in order.
+                ans:
+                  - Secure the second trailer
+                  - Put the converter dolly in line with the second trailer's kingpin
+                  - Connect the dolly to the first trailer and lock the pintle hook
+                  - Push the dolly under the second trailer
+                  - Test the coupling
+                exp: The trailer and dolly are placed before the final coupling and the test.
+              - type: mc
+                txt: How should the height of the rear trailer compare with the dolly's fifth wheel?
+                o:
+                  - A little below the fifth wheel's center
+                  - Slightly higher
+                  - Exactly level
+                exp: The dolly then lifts the nose of the trailer slightly as it goes under.
+          - name: Shut-off valves while coupling
+            inst:
+              - type: info
+                txt: |
+                  Once coupled, *close* the dolly's tank petcock, together with the service and emergency shut-offs on the second trailer.
+                  *Open* those on the back of the first trailer, plus the dolly's if it has them. Push in the air supply knob, then open the emergency shut-off at the back of the second trailer to confirm air arrives.
+                  No air means a fault, and the brakes will not work. The last trailer's shut-offs stay *closed* in use.
+            exercises:
+              - type: mc
+                txt: In use, what position are the last trailer's shut-offs in?
+                o:
+                  - Closed
+                  - Open
+                  - It depends on the weather
+                exp: Open valves at the end would let the air escape.
+              - type: bool
+                txt: The first trailer's rear shut-offs should be open when a second trailer follows.
+                ans: 'yes'
+                exp: Air must pass through to the dolly and the second trailer.
+          - name: Uncoupling a double
+            inst:
+              - type: info
+                txt: |
+                  Park straight on firm level ground, set the parking brakes and chock the wheels of a second trailer with no spring brakes.
+                  With the second trailer's landing gear, take a little weight off the dolly, shut the valves behind the first trailer,
+                  disconnect and secure the dolly's lines, release the dolly brakes and fifth wheel latch, and slowly drive forward so the dolly slides clear of the rear trailer.
+              - type: info
+                txt: |
+                  To free the dolly from the first trailer, lower its landing gear, disconnect the chains, apply its spring brakes or chock it, and release the pintle hook.
+                  *Do not release the pintle hook until the dolly is out from under the rear trailer*. The tow bar can fly up and hurt you.
+            exercises:
+              - type: mc
+                txt: Why must the dolly be drawn clear of the rear trailer before the pintle hook is released?
+                o:
+                  - The tow bar can fly up and hurt you
+                  - The air lines would freeze
+                  - The tractor would stall
+                exp: It also makes re-coupling difficult.
+              - type: bool
+                txt: The pintle hook may be released while the dolly is still beneath the rear trailer.
+                ans: 'no'
+                exp: The tow bar of the dolly may fly up.
+          - name: Triples and other combinations
+            inst:
+              - type: info
+                txt: |
+                  A triple is built the same way. Couple the tractor to the first trailer as for any tractor-semitrailer, then use the method for doubles to add the second
+                  and third trailers. To uncouple, take off the third trailer first, then continue as for a double.
+
+                  There are many other combinations, and each has its own method, so learn the one for the rig you drive.
+            exercises:
+              - type: mc
+                txt: Which trailer do you uncouple first when taking apart a triple?
+                o:
+                  - The third trailer
+                  - The first trailer
+                  - The tractor
+                exp: You work from the rear toward the tractor.
+              - type: bool
+                txt: The coupling method for doubles covers every kind of combination.
+                ans: 'no'
+                exp: Other rigs have other methods, which you must learn.
+      - name: Inspecting doubles and triples
+        modules:
+          - name: Checking the extra equipment
+            inst:
+              - type: info
+                txt: |
+                  Use the seven-step method with the checks for a combination, plus extra checks for the additional trailers.
+                  More critical parts means more things that can go wrong, so check them all.
+              - type: info
+                txt: |
+                  On the dolly, the *air tank drain valve* should be *closed*. Check the support of the air lines and the glad hand connections, a spare tire on the dolly is secured,
+                  the pintle eye is in the pintle hook and the hook is latched, the safety chains are fastened to the trailers, and the light cords are firmly in their sockets.
+            exercises:
+              - type: mc
+                txt: What position should the dolly's tank drain valve be in?
+                o:
+                  - Closed
+                  - Open
+                  - Halfway
+                exp: An open drain would let the air out.
+              - type: bool
+                txt: You should check that the pintle hook is latched.
+                ans: 'yes'
+                exp: An unlatched hook could let the rig separate.
+          - name: Air brake checks for doubles and triples
+            inst:
+              - type: info
+                txt: |
+                  Do the combination brake checks of the earlier part, and these extra ones. To check that *air flows to all trailers*, hold the vehicle, let pressure build,
+                  push in the air supply knob, and open the emergency line valve on the last trailer's back end. Air should come out.
+                  Then close it again, and test the tractor protection valve, the trailer emergency brakes and the trailer service brakes as for any combination.
+            exercises:
+              - type: mc
+                txt: How can you check that air flows to all trailers?
+                o:
+                  - Open the emergency line valve on the last trailer's back end
+                  - Look at the dashboard lamp only
+                  - Tap each tank
+                exp: Air coming out of the last line shows it has passed through all trailers.
+              - type: bool
+                txt: After the check, the emergency line valve on the last trailer's back end can stay open.
+                ans: 'no'
+                exp: It must be closed again.
+  - name: Tank vehicles
+    lessons:
+      - name: Tank inspection
+        modules:
+          - name: Tank vehicles overview
+            inst:
+              - type: info
+                txt: |
+                  This part has three lessons:
+
+                  . Tank inspection
+                  . Liquid in motion
+                  . Driving a tank vehicle
+            exercises:
+              - type: sort
+                txt: Put the lessons of the tank vehicles part in order.
+                ans:
+                  - Tank inspection
+                  - Liquid in motion
+                  - Driving a tank vehicle
+                exp: You check the vehicle, learn how the load behaves, and then learn how to drive.
+              - type: mc
+                txt: Which lesson covers surge?
+                o:
+                  - Liquid in motion
+                  - Tank inspection
+                  - Driving a tank vehicle
+                exp: Surge is the movement of the liquid inside the tank.
+          - name: Who needs the tank endorsement
+            inst:
+              - type: info
+                txt: |
+                  Certain vehicles that carry liquids or gases in bulk need a *tank endorsement*. The cargo does not have to be hazardous.
+                  Before loading, unloading or driving, inspect the tank vehicle, since each type has its own items to check.
+            exercises:
+              - type: bool
+                txt: A tank endorsement is needed only for hazardous cargo.
+                ans: 'no'
+                exp: Any liquid or gas carried in a qualifying tank may require it.
+          - name: Leaks and valves
+            inst:
+              - type: info
+                txt: |
+                  On every tank vehicle the most important check is for *leaks*. Look under and around the vehicle. Hauling in a leaking tank is a crime:
+                  you may be cited, stopped, and held liable for the clean-up.
+              - type: info
+                txt: |
+                  Inspect the shell for dents and leaks, and make sure the intake, discharge and cut-off valves are set correctly. Pipes and hoses can leak at joints.
+                  Manhole covers need gaskets and must close tightly, and the vents must stay clear. Test any vapor recovery kit, grounding and bonding cables,
+                  emergency shut-off system and built-in extinguisher. Open valves or manhole covers mean you do not drive.
+            exercises:
+              - type: mc
+                txt: What is the most important thing to check on any tank vehicle?
+                o:
+                  - Leaks
+                  - The paint
+                  - The radio
+                exp: Carrying in a leaking tank is a crime.
+              - type: bool
+                txt: You may drive with a manhole cover open if the tank is not full.
+                ans: 'no'
+                exp: Open valves or manhole covers rule out driving, whatever the load.
+      - name: Liquid in motion
+        modules:
+          - name: High center of gravity
+            inst:
+              - type: info
+                txt: |
+                  Liquid tankers *have a high center of gravity*: much of the load sits high, which makes them top-heavy and easy to roll.
+                  Liquid tankers can turn over at the posted speed for a curve, so take curves, ramps and turns slower than posted.
+            exercises:
+              - type: mc
+                txt: What makes a liquid tanker roll over so readily?
+                o:
+                  - A high center of gravity
+                  - They are too narrow
+                  - They are always empty
+                exp: Much of the weight is carried high above the road.
+              - type: bool
+                txt: A tank vehicle should take a curve at the posted speed.
+                ans: 'no'
+                exp: A tanker can turn over at the speed posted for a curve.
+          - name: Surge
+            inst:
+              - type: info
+                txt: |
+                  image::../cdl.common/images/tank-surge.svg[Liquid surging forward in a part-filled tank as the vehicle brakes]
+
+                  *Surge* is the movement of liquid in a tank that is not full. When you stop, the liquid rolls forward and back, and the wave striking the end
+                  of the tank shoves the truck the way the wave is travelling. That can hurt handling, and on slippery roads can push the truck through an intersection.
+            exercises:
+              - type: mc
+                txt: What is surge?
+                o:
+                  - The movement of liquid in a tank that is not full
+                  - A sudden rise in engine speed
+                  - A spill from the vent
+                exp: A full tank has no room to move.
+              - type: bool
+                txt: A wave of liquid striking the end of the tank can shove the truck.
+                ans: 'yes'
+                exp: It shoves the truck the way the wave is travelling.
+          - name: Bulkheads, baffles and smooth bores
+            inst:
+              - type: info
+                txt: |
+                  *Bulkheads* split a tank into smaller tanks, so watch the weight distribution when loading them.
+                  *Baffles* are walls with holes that let the liquid through, and they control forward and back surge, though side-to-side surge can still roll the vehicle over.
+                  A *smooth bore* tank has nothing inside, so forward and back surge is very strong. Tanks carrying food, such as milk, are often smooth bore.
+            exercises:
+              - type: mc
+                txt: Which kind of tank has the strongest forward and back surge?
+                o:
+                  - A smooth bore tank
+                  - A baffled tank
+                  - A tank with bulkheads
+                exp: Nothing inside slows the liquid.
+              - type: bool
+                txt: Baffles stop side-to-side surge completely.
+                ans: 'no'
+                exp: Side-to-side surge can still cause a rollover.
+          - name: Outage and how much to load
+            inst:
+              - type: info
+                txt: |
+                  Do not fill a tank right to the top. Liquid expands as it warms, so leave room for it. *Outage* is the *room left in the tank for the liquid to expand*, and different liquids need different amounts.
+
+                  How much to load depends on three things: how much the liquid will expand, how much it weighs, and the legal weight limits.
+                  A full tank of a dense liquid may be over the legal weight.
+            exercises:
+              - type: mc
+                txt: What is outage?
+                o:
+                  - Room left in the tank for the liquid to expand
+                  - Liquid lost by leaks
+                  - The empty weight of a tank
+                exp: Liquids expand as they warm.
+              - type: gap
+                txt: How much to load depends on expansion, weight of the liquid and legal (1) limits.
+                ans:
+                  - weight
+                exp: A dense liquid may exceed them even in a part-filled tank.
+      - name: Driving a tank vehicle
+        modules:
+          - name: Smooth driving
+            inst:
+              - type: info
+                txt: |
+                  Start, slow and stop very smoothly, and make smooth turns and lane changes. To control surge, *keep steady pressure and brake far in advance* of the stop, and do not
+                  let go too soon. Keep a longer following distance too. For a quick stop use *controlled* or *stab braking*,
+                  and do not steer sharply while braking, which can roll the vehicle.
+            exercises:
+              - type: mc
+                txt: How should you brake a tanker to control surge?
+                o:
+                  - Keep steady pressure and brake far in advance
+                  - Pump the brakes quickly
+                  - Brake hard at the last moment
+                exp: Do not release too soon when stopping.
+              - type: bool
+                txt: Steering sharply while braking can roll a tank vehicle over.
+                ans: 'yes'
+                exp: The high center of gravity makes it top-heavy.
+          - name: Curves and stopping distance
+            inst:
+              - type: info
+                txt: |
+                  Slow down *before* a curve and accelerate lightly through it. Wet roads *double it*: stopping takes twice the normal distance, and an empty tank vehicle can take longer to stop than a full one.
+                  Do not oversteer, overaccelerate or overbrake. A skid on a tank trailer can jackknife it, so act at once to restore traction.
+            exercises:
+              - type: mc
+                txt: How does a wet road change the distance needed to stop?
+                o:
+                  - Double it
+                  - Halve it
+                  - Leave it unchanged
+                exp: Remember that empty tankers can also take longer to stop.
+              - type: bool
+                txt: You should brake in the middle of a curve rather than before it.
+                ans: 'no'
+                exp: Slow down before the curve and accelerate lightly through it.

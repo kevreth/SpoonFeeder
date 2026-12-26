@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200" font-family="sans-serif" font-size="13" text-anchor="middle">
+  <title>Liquid in a part-filled tank surges forward when the vehicle brakes</title>
+  <rect width="300" height="200" fill="#ffffff"/>
+  <rect x="30" y="50" width="240" height="80" rx="40" fill="#ffffff" stroke="#0d47a1" stroke-width="3"/>
+  <path d="M60 100Q120 90 170 100T250 80V110Q250 128 230 128H70Q60 128 60 112Z" fill="#bbdefb" stroke="#0d47a1" stroke-width="2"/>
+  <circle cx="90" cy="150" r="14" fill="#000000"/><circle cx="210" cy="150" r="14" fill="#000000"/>
+  <g stroke="#c62828" stroke-width="3" fill="none"><path d="M120 40h120m-12-8l12 8l-12 8"/></g>
+  <g fill="#000000">
+    <text x="150" y="25" font-weight="bold">Braking: liquid surges forward</text>
+    <text x="150" y="188">A part-filled tank has room to surge</text>
+  </g>
+</svg>
