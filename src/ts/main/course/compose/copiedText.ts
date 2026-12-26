@@ -39,3 +39,53 @@ export function copiedRuns(texts: string[], sources: { name: string; text: strin
   }
   return runs;
 }
+
+export interface SimilarSentence {
+  ours: string;
+  theirs: string;
+  source: string;
+  /** Shared words as a share of both sentences, 0 to 1. */
+  score: number;
+}
+
+const sentences = (text: string) =>
+  text
+    .split(/(?<=[.?!:;])\s+|\n+/)
+    .map((s) => s.replace(/\s+/g, ' ').trim())
+    .filter((s) => words(s).length >= 5);
+
+const wordSet = (text: string) => new Set(words(text).filter((w) => w.length > 2));
+
+/**
+ * For each sentence of ours, the source sentence sharing most of its words,
+ * most alike first. The copy check finds runs of identical words; this finds
+ * close paraphrase, which a person then reads (PRD-027).
+ */
+export function similarSentences(
+  texts: string[],
+  sources: { name: string; text: string }[],
+  { top = 200, least = 0.5 }: { top?: number; least?: number } = {},
+): SimilarSentence[] {
+  const theirs = sources.flatMap((s) => sentences(s.text).map((text) => ({ text, source: s.name, words: wordSet(text) })));
+  const index = new Map<string, number[]>();
+  theirs.forEach((t, i) => t.words.forEach((w) => index.set(w, [...(index.get(w) ?? []), i])));
+  // A word in a twentieth of the sentences says little about which one matches.
+  const common = Math.max(50, theirs.length / 20);
+
+  const found: SimilarSentence[] = [];
+  for (const ours of texts.flatMap(sentences)) {
+    const mine = wordSet(ours);
+    const shared = new Map<number, number>();
+    for (const w of mine) {
+      const posting = index.get(w);
+      if (posting && posting.length <= common) for (const i of posting) shared.set(i, (shared.get(i) ?? 0) + 1);
+    }
+    let best: SimilarSentence | undefined;
+    for (const [i, n] of shared) {
+      const score = (2 * n) / (mine.size + theirs[i].words.size);
+      if (!best || score > best.score) best = { ours, theirs: theirs[i].text, source: theirs[i].source, score };
+    }
+    if (best && best.score >= least) found.push(best);
+  }
+  return found.sort((a, b) => b.score - a.score).slice(0, top);
+}

@@ -1,0 +1,23 @@
+# Facts every state answers (PRD-025, ADR-035). Statements are in our own words.
+# Federal citations are to 49 CFR as current on 2026-12-10. A value with no
+# `federal` entry has none that we found, so each state gives its own.
+cdl.age.permit:
+  statement: Youngest age for a commercial learner's permit
+  type: number
+  unit: years
+  federal: { value: 18, source: "49 CFR 383.25(a)(4)" }
+cdl.clp.wait_days:
+  statement: Days a learner's permit must be held before the skills test
+  type: number
+  unit: days
+  federal: { value: 14, source: "49 CFR 383.25(e)" }
+cdl.clp.valid_days:
+  statement: Longest a learner's permit is valid as first issued
+  type: number
+  unit: days
+  federal: { value: 365, source: "49 CFR 383.25(c): no more than one year" }
+cdl.bac.limit:
+  statement: Alcohol concentration at which operating a commercial vehicle disqualifies
+  type: number
+  unit: percent
+  federal: { value: 0.04, source: "49 CFR 383.51(b)" }

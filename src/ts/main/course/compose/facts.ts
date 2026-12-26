@@ -94,3 +94,37 @@ export function factTable(shared: SharedFacts, states: Record<string, StateFacts
     return { id, federal, states: row, differs: known.size > 1 };
   });
 }
+
+/** Shared facts kept as one file per unit. */
+export function joinSharedFacts(files: SharedFacts[]): SharedFacts {
+  const out: SharedFacts = {};
+  for (const file of files)
+    for (const [id, def] of Object.entries(file)) {
+      if (id in out) throw new Error(`${id} is defined twice`);
+      out[id] = def;
+    }
+  return out;
+}
+
+/** One state's answers kept as one file per unit; one of them names the manual. */
+export function joinStateFacts(files: Partial<StateFacts>[]): StateFacts {
+  let manual: string | undefined;
+  const own: Record<string, FactDef> = {};
+  const facts: StateFacts['facts'] = {};
+  for (const file of files) {
+    if (file.manual !== undefined) {
+      if (manual !== undefined) throw new Error('the manual is named twice');
+      manual = file.manual;
+    }
+    for (const [id, def] of Object.entries(file.own ?? {})) {
+      if (id in own) throw new Error(`${id} is defined twice`);
+      own[id] = def;
+    }
+    for (const [id, entry] of Object.entries(file.facts ?? {})) {
+      if (id in facts) throw new Error(`${id} is answered twice`);
+      facts[id] = entry;
+    }
+  }
+  if (manual === undefined) throw new Error('no file names the manual');
+  return { manual, ...(Object.keys(own).length ? { own } : {}), facts };
+}

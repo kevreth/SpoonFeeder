@@ -1,4 +1,4 @@
-.PHONY: coverage test check lint typecheck unit cdl cdl-facts cdl-copycheck
+.PHONY: coverage test check lint typecheck unit cdl cdl-facts cdl-copycheck cdl-similar
 
 # Quality infrastructure (shared fragment). This is a TypeScript project, so it
 # includes quality-ts.mk only; checks.mk is the Python developer-check fragment
@@ -47,7 +47,7 @@ voice:
 
 # CDL courses (PRD-025). cdl rewrites each state's course.yml from the shared
 # material; cdl-facts prints the fact table; cdl-copycheck looks for manual text
-# (set MANUALS_DIR if the manuals are elsewhere).
+# and cdl-similar for close paraphrase (set MANUALS_DIR if the manuals are elsewhere).
 CDL_TEST := npx vitest run src/ts/test/course/cdl.test.ts
 cdl:
 	CDL_WRITE=1 $(CDL_TEST)
@@ -55,3 +55,8 @@ cdl-facts:
 	CDL_TABLE=1 $(CDL_TEST)
 cdl-copycheck:
 	CDL_COPYCHECK=1 $(CDL_TEST)
+# Our sentences beside the closest manual sentences, most alike first, to be read
+# before a stage is merged (PRD-027). CDL_SIMILAR is `all` or state codes (wa,ca).
+CDL_SIMILAR ?= wa
+cdl-similar:
+	CDL_SIMILAR=$(CDL_SIMILAR) $(CDL_TEST)

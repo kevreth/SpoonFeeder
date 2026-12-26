@@ -1,0 +1,378 @@
+# One unit of the shared CDL material (PRD-025, PRD-027). Values come from facts:
+# {{id}} or {{id wrong=N}}. `key` lets a state replace or remove a slide; `src` names
+# the manual section or regulation behind a slide that uses no fact. Neither reaches
+# course.yml. Every answer is taught before it is asked and explained after (PRD-029).
+name: Air brakes
+lessons:
+- name: How the system works
+  modules:
+  - name: Air brake overview
+    inst:
+    - type: info
+      src: "this course"
+      txt: |
+        This part has four lessons:
+
+        . How the system works
+        . Warnings and spring brakes
+        . Checking the system
+        . Stopping and equipment rules
+    exercises:
+    - type: sort
+      src: "this course"
+      txt: Put the air brake lessons in the order you will study them.
+      ans: [How the system works, Warnings and spring brakes, Checking the system, Stopping and equipment rules]
+      exp: First what the parts do, then what warns you, how to check them, and how they behave on the road.
+  - name: Compressor and governor
+    inst:
+    - type: info
+      src: "Manual 5.1.1, 5.1.2"
+      txt: |
+        image::../cdl.common/images/air-system.svg[Air flows from compressor to tank, pedal and brake chamber]
+
+        An engine-driven *compressor* pumps air into storage tanks.
+        Pressing the pedal lets tank air into the *brake chambers*,
+        which push the brakes on at the wheels.
+    - type: info
+      txt: |
+        A *governor* switches the compressor's pumping off and on.
+
+        * *Cut-out*, about {{brake.governor.cut_out}}: it stops the compressor pumping into the tanks.
+        * *Cut-in*, about {{brake.governor.cut_in}}: pumping starts again.
+    exercises:
+    - type: mc
+      src: "Manual 5.1.1, 5.1.2"
+      txt: What is the compressor's job?
+      o:
+      - Pumps air into storage tanks
+      - Pushes the brakes on at the wheels
+      - Releases air from the brake chambers
+      exp: The compressor only supplies the tanks. The brake chambers are what apply the brakes.
+    - type: mc
+      src: "Manual 5.1.1, 5.1.2"
+      txt: What does the governor do at the cut-out level?
+      o:
+      - Stops the compressor pumping into the tanks
+      - Applies the parking brakes
+      - Releases air from the brake chambers
+      exp: Cut-out is the top of the range. The tanks have enough air, so pumping stops.
+    - type: gap
+      txt: The governor cuts out at about (1) and cuts back in at about (2) .
+      ans: ['{{brake.governor.cut_out}}', '{{brake.governor.cut_in}}']
+      exp: Cut-out is the higher figure and cut-in the lower, so tank pressure stays between the two.
+  - name: Safety relief valve
+    inst:
+    - type: info
+      txt: |
+        The first tank has a *safety relief valve* as a backstop against
+        too much pressure. It is normally set to open at {{brake.safety_valve.psi}}.
+        Air escaping from it means a fault for a mechanic to fix.
+    exercises:
+    - type: mc
+      txt: At what pressure is a tank's safety relief valve normally set to open?
+      o: ['{{brake.safety_valve.psi}}', '110 psi', '175 psi']
+      exp: That is above the governor's cut-out, so the valve opens only if pumping fails to stop.
+    - type: bool
+      src: "Manual 5.1.6"
+      txt: Air escaping from the safety relief valve is a sign of a fault.
+      ans: 'yes'
+      exp: In normal use the governor stops the compressor long before the valve has to open.
+  - name: Keeping the air clean and dry
+    inst:
+    - type: info
+      src: "Manual 5.1.3, 5.1.4"
+      txt: |
+        Water and compressor oil from compressed air settle in the bottom
+        of the tanks, so they have to be drained out.
+        Every tank can be drained by hand; some also drain themselves.
+    - type: info
+      src: "Manual 5.1.3, 5.1.4"
+      txt: |
+        In freezing weather, water left in the system can turn to ice.
+        Ice can make the brakes fail.
+    exercises:
+    - type: bool
+      txt: Every air tank must offer a way to drain it by hand.
+      ans: '{{brake.tank.manual_drain}}'
+      exp: Water and oil must be able to come out, even if an automatic drain stops working.
+    - type: mc
+      src: "Manual 5.1.3, 5.1.4"
+      txt: What settles in the bottom of the air tanks?
+      o:
+      - Water and compressor oil
+      - Brake fluid
+      - Dry nitrogen
+      exp: Air brakes use no brake fluid. The moisture comes in with the air, and the oil from the compressor.
+    - type: mc
+      src: "Manual 5.1.3, 5.1.4"
+      txt: Why does water in the air system matter in freezing weather?
+      o:
+      - Ice can make the brakes fail
+      - It raises tank pressure too high
+      - It drains the battery
+      exp: Ice can block the parts that air has to move through or work.
+- name: Warnings and spring brakes
+  modules:
+  - name: Low-air warning
+    inst:
+    - type: info
+      txt: |
+        A *low-air warning* you can see, often a red light, must be on before
+        tank pressure falls below {{brake.warning.psi}}. A buzzer may sound too.
+    - type: info
+      src: "Manual 5.1.11; 49 CFR 393.51"
+      txt: |
+        Treat it as your cue to stop and park safely,
+        while the brakes still answer.
+    exercises:
+    - type: mc
+      txt: By the time tank pressure has fallen to what level must the low-air warning be on?
+      o: ['{{brake.warning.psi}}', '20 psi', '95 psi']
+      exp: The warning comes early enough to let you stop with air still in the tanks.
+    - type: bool
+      txt: A warning that first appears at {{brake.warning.psi wrong=30}} is soon enough.
+      ans: 'no'
+      exp: It must be on by {{brake.warning.psi}}. Much lower, the spring brakes may already be starting to apply.
+    - type: mc
+      src: "Manual 5.1.11; 49 CFR 393.51"
+      txt: The low-air warning comes on while you are driving. What should you do?
+      o:
+      - Stop and park safely
+      - Pump the pedal to rebuild pressure
+      - Carry on to your destination
+      exp: Pumping the pedal uses up more air. Stop while the foot brakes still work.
+  - name: Spring and parking brakes
+    inst:
+    - type: info
+      src: "Manual 5.1.14, 5.1.15; 49 CFR 393.41"
+      txt: |
+        image::../cdl.common/images/spring-brake.svg[Air holds the spring back; without air the spring applies the brake]
+
+        Parking and emergency brakes are worked by strong springs.
+        Air holds the springs back while you drive, so losing the air
+        applies the brakes.
+    - type: info
+      txt: |
+        A parking brake must not rely on air to stay on, because air can leak away.
+        On a tractor or straight truck, the spring brakes come fully on
+        at {{brake.spring.range}}.
+    exercises:
+    - type: mc
+      src: "Manual 5.1.14, 5.1.15; 49 CFR 393.41"
+      txt: What works the parking and emergency brakes?
+      o:
+      - Strong springs
+      - Air from the compressor
+      - Hydraulic fluid
+      exp: Air works against the springs, holding them back. It does not apply these brakes.
+    - type: bool
+      txt: A parking brake may rely on air pressure to stay applied.
+      ans: '{{brake.parking.air_only}}'
+      exp: A parked vehicle can lose its air over time. A spring keeps pushing.
+    - type: mc
+      txt: Falling air pressure lets a truck's spring brakes come fully on. At what pressure?
+      o: ['{{brake.spring.range}}', '60 to 80 psi', '100 to 125 psi']
+      exp: This is below the low-air warning, which is there to make you stop first.
+- name: Checking the system
+  modules:
+  - name: Pressure build-up
+    inst:
+    - type: info
+      txt: |
+        Run the engine at operating speed. A dual air system should then gain
+        the pressure between 85 and 100 psi in no more than {{brake.buildup.seconds}}.
+        Larger tanks may be allowed longer.
+    - type: info
+      src: "Manual 5.3.3"
+      txt: |
+        If pressure builds too slowly, get it fixed before driving.
+    exercises:
+    - type: mc
+      txt: With the engine up to speed, how long may a dual system take to gain pressure from 85 to 100 psi?
+      o: ['{{brake.buildup.seconds}}', '90 seconds', '180 seconds']
+      exp: A slow build-up means the compressor may not keep up with your braking.
+    - type: mc
+      src: "Manual 5.3.3"
+      txt: Your air pressure builds much more slowly than the maker allows. What should you do?
+      o:
+      - Get it fixed before driving
+      - Drive gently and watch the gauge
+      - Drain the tanks and set off
+      exp: On the road, pressure could drop far enough to force an emergency stop.
+  - name: Slack adjusters
+    inst:
+    - type: info
+      src: "Manual 5.3.2"
+      txt: |
+        *Slack adjusters* link the push rods of the brake chambers to the brakes.
+        To check one:
+
+        . Find level ground to stop on
+        . Put chocks at the wheels
+        . Let off the parking brakes
+        . Tug on the slack adjuster
+    - type: info
+      txt: |
+        Movement of more than about {{brake.slack.travel}} at the push rod joint
+        is a sign that the brake needs adjusting.
+        Badly adjusted brakes make a vehicle very hard to stop.
+    exercises:
+    - type: sort
+      src: "Manual 5.3.2"
+      txt: Put the steps for checking a slack adjuster in order.
+      ans: [Find level ground to stop on, Put chocks at the wheels, Let off the parking brakes, Tug on the slack adjuster]
+      exp: The chocks go in before the parking brakes come off, so the vehicle cannot roll.
+    - type: mc
+      txt: When you pull a slack adjuster by hand, how much movement at the push rod suggests it needs adjusting?
+      o: ['{{brake.slack.travel}}', '3 inch', '5 inch']
+      exp: Extra travel is push rod stroke used up before the brake starts to work.
+  - name: Leak test with brakes released
+    inst:
+    - type: info
+      src: "Manual 5.3.3"
+      txt: |
+        To test for leaks, start with full tanks and the engine off.
+        First release the parking brakes and watch the gauge for one minute.
+    - type: info
+      txt: |
+        Most pressure you may lose in that minute:
+
+        * single vehicle: {{brake.leak.static.single}}
+        * two coupled vehicles: {{brake.leak.static.combo2}}
+        * three or more: {{brake.leak.static.combo3}}
+
+        These figures are for vehicles that all have air brakes.
+    exercises:
+    - type: mc
+      txt: With brakes released, what one-minute pressure drop is the limit for a single vehicle?
+      o: ['{{brake.leak.static.single}}', '7 psi', '9 psi']
+      exp: With the engine off nothing replaces lost air, so any fall on the gauge is leakage.
+    - type: gap
+      txt: With brakes released, the one-minute limit is (1) for two coupled vehicles and (2) for three or more.
+      ans: ['{{brake.leak.static.combo2}}', '{{brake.leak.static.combo3}}']
+      exp: Coupled vehicles have more lines and joints, so they are allowed more loss than a single vehicle.
+  - name: Leak test with the pedal held
+    inst:
+    - type: info
+      src: "Manual 5.3.3"
+      txt: |
+        Next, hold the brake pedal fully down for one minute.
+        This tests the system with the brakes applied.
+    - type: info
+      txt: |
+        Most pressure you may lose with the pedal held:
+
+        * single vehicle: {{brake.leak.applied.single}}
+        * two coupled vehicles: {{brake.leak.applied.combo2}}
+        * three or more: {{brake.leak.applied.combo3}}
+
+        A bigger loss must be repaired before you drive.
+    exercises:
+    - type: mc
+      txt: With the pedal held, what one-minute pressure drop is the limit for a single vehicle?
+      o: ['{{brake.leak.applied.single}}', '8 psi', '12 psi']
+      exp: Applying the brakes puts more of the system under pressure, so a little more loss is allowed than with them released.
+    - type: gap
+      txt: With the pedal held, the one-minute limit is (1) for two coupled vehicles and (2) for three or more.
+      ans: ['{{brake.leak.applied.combo2}}', '{{brake.leak.applied.combo3}}']
+      exp: These are a little higher than the limits with the brakes released.
+    - type: bool
+      src: "Manual 5.3.3"
+      txt: A leak above the limit can wait until after the trip.
+      ans: 'no'
+      exp: A leak that fails the test could leave you without brakes on the road.
+- name: Stopping and equipment rules
+  modules:
+  - name: Brake lag
+    inst:
+    - type: info
+      txt: |
+        *Brake lag* is the delay while air travels to the brakes:
+        half a second or more. At 55 mph on a dry road it adds about
+        {{brake.lag.feet}} to a stop.
+    - type: info
+      src: "Manual 5.4.4"
+      txt: |
+        A whole stop covers ground in four stages, one after another:
+
+        . Perception
+        . Reaction
+        . Brake lag
+        . Braking
+    exercises:
+    - type: mc
+      src: "Manual 5.4.4"
+      txt: What is brake lag?
+      o:
+      - The delay while air travels to the brakes
+      - The time a driver takes to see a hazard
+      - The slow fading of hot brakes
+      exp: Hydraulic brakes act almost at once. Air takes a moment to get to the wheels.
+    - type: mc
+      txt: Because of brake lag, how much farther does a vehicle go at 55 mph on a dry road?
+      o: ['{{brake.lag.feet}}', '5 feet', '150 feet']
+      exp: The vehicle is still at speed while the air is on its way.
+    - type: sort
+      src: "Manual 5.4.4"
+      txt: Put the four stages of a stop in order.
+      ans: [Perception, Reaction, Brake lag, Braking]
+      exp: You see the hazard, move to the pedal, wait for the air, and only then do the brakes slow you.
+  - name: Antilock brakes
+    inst:
+    - type: info
+      src: "Manual 5.1.16; 49 CFR 393.55"
+      txt: |
+        *Antilock brakes* (ABS) keep the wheels from locking in a hard stop,
+        which helps you stay in control. They do not necessarily shorten the stop.
+    - type: info
+      txt: |
+        New air-braked truck tractors need ABS from March 1, {{brake.abs.tractor_year}}.
+        Other new air-braked vehicles, such as trailers, need it from March 1,
+        {{brake.abs.other_year}}.
+    exercises:
+    - type: mc
+      src: "Manual 5.1.16; 49 CFR 393.55"
+      txt: What do antilock brakes do?
+      o:
+      - Keep the wheels from locking
+      - Add air to the tanks
+      - Apply the brakes by themselves
+      exp: A locked wheel slides and cannot steer, so preventing lock keeps you in control.
+    - type: bool
+      src: "Manual 5.1.16; 49 CFR 393.55"
+      txt: Antilock brakes always shorten the stopping distance.
+      ans: 'no'
+      exp: Their purpose is control. The stop may or may not be shorter.
+    - type: gap
+      txt: Antilock brakes are needed from March 1, (1) on new truck tractors, and from March 1, (2) on other new air-braked vehicles.
+      ans: ['{{brake.abs.tractor_year}}', '{{brake.abs.other_year}}']
+      exp: Tractors came first, and trailers and other vehicles followed.
+  - name: Air brake restrictions
+    inst:
+    - type: info
+      txt: |
+        A *restriction code* on a licence limits what you may drive.
+        Code {{brake.restriction.air}} bars any vehicle with air brakes.
+        It follows from skipping the air brake knowledge test, or from testing
+        in a vehicle that has none.
+    - type: info
+      txt: |
+        Code {{brake.restriction.full_air}} bars vehicles with full air brakes.
+        You get it by testing in a vehicle with air-over-hydraulic brakes.
+    exercises:
+    - type: mc
+      txt: Which restriction code marks a driver who may not operate any vehicle equipped with air brakes?
+      o: ['{{brake.restriction.air}}', 'E', 'V']
+      exp: It applies to a driver who has not shown any air brake ability.
+    - type: mc
+      txt: Which restriction code marks a driver limited to vehicles without full air brakes?
+      o: ['{{brake.restriction.full_air}}', 'M', 'V']
+      exp: Testing on a partly hydraulic system does not show you can drive with full air brakes.
+    - type: mc
+      src: "Manual 1.2; 49 CFR 383.95"
+      txt: You test in a vehicle with air-over-hydraulic brakes. What are you barred from driving?
+      o:
+      - Vehicles with full air brakes
+      - Vehicles with hydraulic brakes
+      - Any bus
+      exp: The restriction matches what you did not show in the test.

@@ -2,16 +2,16 @@
 title: "TSK-027: The Rest of the Washington CDL Course"
 prd: "PRD-027-cdl-washington.md"
 created: "2026-12-14"
-status: "TODO"
+status: "In Progress"
 ---
 
 ## Setup
 
-- [ ] **T-001** Confirm PRD-026 is merged
-- [ ] **T-002** Compose shared material and facts from one file per unit; move air brakes into it with `cdl.wa/course.yml` unchanged
-- [ ] **T-003** Source-only `src` on slides, required where no fact is used
-- [ ] **T-004** `make cdl-similar`
-- [ ] **T-005** Fail composition on repeated slide text or division names
+- [x] **T-001** Confirm PRD-026 is merged
+- [x] **T-002** Compose shared material and facts from one file per unit; move air brakes into it with `cdl.wa/course.yml` unchanged
+- [x] **T-003** Source-only `src` on slides, required where no fact is used
+- [x] **T-004** `make cdl-similar`
+- [x] **T-005** Fail composition on repeated slide text or division names
 
 ## Content (each stage: facts with sources, questions, drawings, similarity read, its own branch)
 

@@ -1,0 +1,68 @@
+# One unit of the shared CDL material (PRD-025, PRD-027). Values come from facts:
+# {{id}} or {{id wrong=N}}. `key` lets a state replace or remove a slide; `src` names
+# the manual section or regulation behind a slide that uses no fact. Neither reaches
+# course.yml. Every answer is taught before it is asked and explained after (PRD-029).
+name: Licensing
+lessons:
+- name: Permit and licence rules
+  modules:
+  - name: Licensing overview
+    inst:
+    - type: info
+      src: "this course"
+      key: licensing-overview
+      txt: |
+        This part covers two things:
+
+        . The learner's permit
+        . The alcohol limit
+    exercises:
+    - type: sort
+      src: "this course"
+      key: licensing-order
+      txt: Put the licensing topics in the order you will study them.
+      ans: [The learner's permit, The alcohol limit]
+      exp: You get a permit first; the alcohol limit applies once you drive.
+  - name: Learner's permit
+    inst:
+    - type: info
+      src: "Manual 1.2; 49 CFR 383.25"
+      key: state-rules
+      txt: Federal rules set a floor. Your state may add rules of its own.
+    - type: info
+      txt: |
+        The first step is a *commercial learner's permit*, open to people
+        aged {{cdl.age.permit}} or over. Keep it for {{cdl.clp.wait_days}}
+        before you attempt the skills test.
+    - type: info
+      key: permit-validity-fact
+      txt: As first issued, a permit is valid for at most {{cdl.clp.valid_days}}.
+    exercises:
+    - type: mc
+      txt: What is the youngest age for a commercial learner's permit?
+      o: ['{{cdl.age.permit}}', '19 years', '21 years']
+      exp: This is the federal minimum for the permit itself. Some kinds of driving need you to be older.
+    - type: mc
+      txt: For how long must you hold a commercial learner's permit before taking the skills test?
+      o: ['{{cdl.clp.wait_days}}', '7 days', '30 days']
+      exp: The wait gives you time to practise with a licensed driver beside you.
+    - type: mc
+      key: permit-validity
+      txt: For how long is a commercial learner's permit valid as first issued, at most?
+      o: ['{{cdl.clp.valid_days}}', '90 days', '730 days']
+      exp: A permit is for learning, so it does not run indefinitely.
+  - name: Alcohol
+    inst:
+    - type: info
+      txt: |
+        Commercial drivers are held to a stricter alcohol limit than other drivers.
+        Driving a commercial vehicle at {{cdl.bac.limit}} or higher disqualifies you.
+    exercises:
+    - type: mc
+      txt: At what alcohol concentration or higher does operating a commercial vehicle disqualify a driver?
+      o: ['{{cdl.bac.limit}}', '0.02 percent', '0.08 percent']
+      exp: A large, heavy vehicle does far more harm in a crash, so the limit is strict.
+    - type: bool
+      txt: The alcohol limit for commercial vehicles is the same as for private cars.
+      ans: 'no'
+      exp: It is stricter, at {{cdl.bac.limit}}.

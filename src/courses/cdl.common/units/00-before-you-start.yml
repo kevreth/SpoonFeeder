@@ -1,0 +1,38 @@
+# One unit of the shared CDL material (PRD-025, PRD-027). Values come from facts:
+# {{id}} or {{id wrong=N}}. `key` lets a state replace or remove a slide; `src` names
+# the manual section or regulation behind a slide that uses no fact. Neither reaches
+# course.yml. Every answer is taught before it is asked and explained after (PRD-029).
+name: Before you start
+lessons:
+- name: About this course
+  modules:
+  - name: What this is
+    inst:
+    - type: info
+      src: "this course"
+      txt: |
+        This is a study aid written for SpoonFeeder.
+        It is not an official publication of any state
+        or licensing agency, and its questions are not
+        taken from any real test.
+        Check current rules with your licensing agency.
+  - name: Course overview
+    inst:
+    - type: info
+      src: "this course"
+      txt: |
+        The course has two parts.
+
+        * *Air brakes*: the system, its warnings, how to check it, and stopping.
+        * *Licensing*: the learner's permit and the alcohol limit.
+    exercises:
+    - type: mc
+      src: "this course"
+      txt: Which part of this course covers spring brakes?
+      o: [Air brakes, Licensing]
+      exp: Spring brakes are part of the air brake system.
+    - type: mc
+      src: "this course"
+      txt: Which part of this course covers the learner's permit?
+      o: [Licensing, Air brakes]
+      exp: Permits, like other rules about who may drive, come under licensing.

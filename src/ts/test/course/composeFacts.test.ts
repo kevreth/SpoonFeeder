@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkFacts, factTable, renderValue } from '../../main/course/compose/facts';
+import { checkFacts, factTable, joinSharedFacts, joinStateFacts, renderValue } from '../../main/course/compose/facts';
 import type { SharedFacts, StateFacts } from '../../main/course/compose/types';
 
 // Invented facts and states; nothing here is a real rule.
@@ -73,5 +73,37 @@ describe('factTable', () => {
   });
   it('shows a status where there is no value, and ignores it when comparing', () => {
     expect(rows[1]).toEqual({ id: 'horn.range', federal: '-', states: { aa: '1 to 2 psi', bb: 'not_applicable' }, differs: false });
+  });
+});
+
+describe('joinSharedFacts', () => {
+  const a = { 'a.one': shared['tyre.depth'] };
+  const b = { 'b.one': shared['horn.range'] };
+
+  it('puts the facts of several files together', () => {
+    expect(joinSharedFacts([a, b])).toEqual({ 'a.one': a['a.one'], 'b.one': b['b.one'] });
+  });
+
+  it('fails on a fact defined in two files', () => {
+    expect(() => joinSharedFacts([a, a])).toThrow('a.one is defined twice');
+  });
+});
+
+describe('joinStateFacts', () => {
+  const own = { 'x.own': shared['tyre.depth'] };
+
+  it('takes the manual once and puts facts and own facts together', () => {
+    const joined = joinStateFacts([{ manual: 'M' }, { facts: { 'a.one': ok } }, { facts: { 'b.one': ok }, own }]);
+    expect(joined).toEqual({ manual: 'M', own, facts: { 'a.one': ok, 'b.one': ok } });
+  });
+
+  it('fails on a fact answered twice, or without a manual', () => {
+    expect(() => joinStateFacts([{ manual: 'M' }, { facts: { 'a.one': ok } }, { facts: { 'a.one': ok } }])).toThrow('a.one is answered twice');
+    expect(() => joinStateFacts([{ facts: { 'a.one': ok } }])).toThrow('no file names the manual');
+  });
+
+  it('fails on two manuals and on an own fact defined twice', () => {
+    expect(() => joinStateFacts([{ manual: 'M' }, { manual: 'N' }])).toThrow('the manual is named twice');
+    expect(() => joinStateFacts([{ manual: 'M', own }, { own }])).toThrow('x.own is defined twice');
   });
 });

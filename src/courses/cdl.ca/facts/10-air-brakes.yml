@@ -1,5 +1,4 @@
-# California's answer to each fact the pilot uses (PRD-025). No course is built.
-manual: "California Commercial Driver Handbook, converted copy of 2026-04; fees shown as of 2020-01"
+# California's answer to each fact of this unit (PRD-025). See ../../cdl.common/facts/10-air-brakes.yml.
 facts:
   brake.warning.psi: { status: same, source: "Manual 5.3.3.2", note: "The handbook conflicts with itself: 5.1.11 says between 55 and 75 psi", checked: 2026-12-14 }
   brake.governor.cut_out: { status: differs, value: 125, source: "Manual 5.1.2", note: "About", checked: 2026-12-14 }
@@ -21,7 +20,3 @@ facts:
   brake.abs.other_year: { status: same, source: "Manual 5.1.16", checked: 2026-12-14 }
   brake.restriction.air: { status: same, source: "Manual, Restrictions", checked: 2026-12-14 }
   brake.restriction.full_air: { status: same, source: "Manual, Restrictions", checked: 2026-12-14 }
-  cdl.age.permit: { status: same, source: "Manual, Commercial Learner's Permit", checked: 2026-12-14 }
-  cdl.clp.wait_days: { status: same, source: "Manual, Commercial Learner's Permit", checked: 2026-12-14 }
-  cdl.clp.valid_days: { status: differs, value: 180, source: "Manual, Commercial Learner's Permit", note: "Renewable for up to 180 more days, within one year", checked: 2026-12-14 }
-  cdl.bac.limit: { status: same, source: "Manual, Alcohol rules", checked: 2026-12-14 }

@@ -121,9 +121,13 @@ const parseWrong = (text: string) => {
 function fill(slide: Node, input: ComposeInput, problems: Set<string>): Node | undefined {
   const { needs, ...body } = slide;
   delete body.key; // source only
+  const src = body.src;
+  delete body.src; // source only
   const defs = allFacts(input.shared, input.state);
   const texts = strings(body);
   const ids = new Set([...list(needs).map(String), ...texts.flatMap((t) => [...t.matchAll(PLACEHOLDER)].map((m) => m[1]))]);
+  if (ids.size === 0 && (typeof src !== 'string' || src.trim() === ''))
+    problems.add(`no fact and no src: "${String(body.txt ?? texts[0] ?? '').trim().slice(0, 60)}"`);
   let omit = false;
   for (const id of ids) {
     const entry = input.state.facts[id];
@@ -180,6 +184,44 @@ function fillDivision(node: Node, depth: number, input: ComposeInput, problems: 
   return depth > 0 && had > 0 && kept === 0 ? undefined : out;
 }
 
+/** Text as a learner sees it, so that markup and spacing cannot hide a repeat. */
+const normal = (text: string) => text.replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+
+/** Slide text is the key of a saved answer, and division names the key of saved progress. */
+function repeats(course: Node): string[] {
+  const out: string[] = [];
+  const names = new Set<string>();
+  const walk = (node: Node, depth: number) => {
+    if (depth === CHILDREN.length) return;
+    for (const child of list(node[CHILDREN[depth]])) {
+      const name = String(child.name);
+      if (names.has(normal(name))) out.push(`division name repeated: "${name}"`);
+      names.add(normal(name));
+      walk(child, depth + 1);
+    }
+  };
+  walk(course, 0);
+  const texts = new Set<string>();
+  for (const { owner, name } of slideLists(course))
+    for (const slide of list(owner[name])) {
+      if (typeof slide.txt !== 'string') continue;
+      if (texts.has(normal(slide.txt))) out.push(`slide text repeated: "${slide.txt.trim().slice(0, 60)}"`);
+      texts.add(normal(slide.txt));
+    }
+  return out;
+}
+
+/** Shared material kept as one file per unit, put together in the order given. */
+export function joinUnits(name: string, units: unknown[]): Record<string, unknown> {
+  const seen = new Set<string>();
+  for (const unit of units as Node[]) {
+    if (typeof unit?.name !== 'string') throw new Error('a unit file has no name');
+    if (seen.has(unit.name)) throw new Error(`unit "${unit.name}" is defined twice`);
+    seen.add(unit.name);
+  }
+  return { name, units };
+}
+
 /** The course one state sees: shared material, its changes, its facts. */
 export function composeCourse(input: ComposeInput): Record<string, unknown> {
   const course = structuredClone(input.common) as Node;
@@ -188,6 +230,7 @@ export function composeCourse(input: ComposeInput): Record<string, unknown> {
   for (const change of list(overlay.changes)) apply(course, change as unknown as Change);
   const problems = new Set(duplicateKeys(course));
   const out = fillDivision(course, 0, input, problems) as Node;
+  for (const repeat of repeats(out)) problems.add(repeat);
   if (problems.size) throw new Error(`cannot compose:\n  ${[...problems].join('\n  ')}`);
   return out;
 }

@@ -1,22 +1,4 @@
-# Washington's answer to each fact (PRD-025). See ../cdl.common/facts.yml.
-manual: "Washington Commercial Driver Guide, converted copy of 2026-04; edition not shown"
-own:
-  wa.permit.renewals:
-    statement: Times a Washington learner's permit may be renewed
-    type: number
-    unit: time
-  wa.test.wait_hours:
-    statement: Hours to wait after passing the skills test before the licence can be issued
-    type: number
-    unit: hours
-  wa.supervisor.class_years:
-    statement: Years of experience in that vehicle class needed to supervise a permit holder
-    type: number
-    unit: years
-  wa.supervisor.total_years:
-    statement: Years of driving experience needed to supervise a permit holder
-    type: number
-    unit: years
+# Washington's answer to each fact of this unit (PRD-025). See ../../cdl.common/facts/10-air-brakes.yml.
 facts:
   brake.warning.psi: { status: differs, value: 60, source: "Manual 5.1.11, 5.3.3", note: "Above the federal equipment minimum of 55 psi", checked: 2026-12-14 }
   brake.governor.cut_out: { status: differs, value: 125, source: "Manual 5.1.2", note: "About; check the maker's figure", checked: 2026-12-14 }
@@ -38,11 +20,3 @@ facts:
   brake.abs.other_year: { status: same, source: "Manual 5.1.16", checked: 2026-12-14 }
   brake.restriction.air: { status: same, source: "Manual 1.2 restriction table", checked: 2026-12-14 }
   brake.restriction.full_air: { status: same, source: "Manual 1.2 restriction table", checked: 2026-12-14 }
-  cdl.age.permit: { status: same, source: "Manual 1.1.2", checked: 2026-12-14 }
-  cdl.clp.wait_days: { status: same, source: "Manual 1.2.1", checked: 2026-12-14 }
-  cdl.clp.valid_days: { status: differs, value: 180, source: "Manual 1.2.1", note: "Renewable once", checked: 2026-12-14 }
-  cdl.bac.limit: { status: same, source: "Manual 1.5", checked: 2026-12-14 }
-  wa.permit.renewals: { status: differs, value: 1, source: "Manual 1.2.1", checked: 2026-12-14 }
-  wa.test.wait_hours: { status: differs, value: 24, source: "Manual 1.3.2", checked: 2026-12-14 }
-  wa.supervisor.class_years: { status: differs, value: 2, source: "Manual 1.2.2", checked: 2026-12-14 }
-  wa.supervisor.total_years: { status: differs, value: 5, source: "Manual 1.2.2", checked: 2026-12-14 }

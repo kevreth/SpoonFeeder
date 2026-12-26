@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { composeCourse, type ComposeInput } from '../../main/course/compose/compose';
+import { composeCourse, joinUnits, type ComposeInput } from '../../main/course/compose/compose';
 import type { SharedFacts, StateFacts } from '../../main/course/compose/types';
 
 // Invented facts and states; nothing here is a real rule.
@@ -16,8 +16,9 @@ const common = (exercises: Slide[], inst: Slide[] = []) => ({
   name: 'Shared',
   units: [{ name: 'U', lessons: [{ name: 'L', modules: [{ name: 'M', inst, exercises }] }] }],
 });
+const shown = (...slides: Slide[]) => slides.map((slide) => Object.fromEntries(Object.entries(slide).filter(([k]) => k !== 'src')));
 const mc: Slide = { type: 'mc', key: 'depth', txt: 'Least depth?', o: ['{{tyre.depth}}', '9 mm'], ans: '{{tyre.depth}}' };
-const plain: Slide = { type: 'bool', txt: 'Tyres are round.', ans: 'yes' };
+const plain: Slide = { type: 'bool', src: 'Invented rule 3', txt: 'Tyres are round.', ans: 'yes' };
 
 const compose = (over: Partial<ComposeInput> = {}) =>
   composeCourse({ common: common([mc, plain]), overlay: { name: 'State course' }, shared, state: state(), ...over });
@@ -57,13 +58,13 @@ describe('composeCourse', () => {
 
   it('leaves out a question on a fact that does not apply', () => {
     const s = state({ 'tyre.depth': { status: 'not_applicable', source: 's' } });
-    expect(exercises(compose({ state: s }))).toEqual([plain]);
+    expect(exercises(compose({ state: s }))).toEqual(shown(plain));
   });
 
   it('leaves out a slide that needs an omitted fact without naming it in the text', () => {
     const slide = { type: 'info', txt: 'Sound the horn.', needs: ['horn.needed'] };
     const s = state({ 'horn.needed': { status: 'not_applicable', source: 's' } });
-    expect(exercises(compose({ common: common([slide, plain]), state: s }))).toEqual([plain]);
+    expect(exercises(compose({ common: common([slide, plain]), state: s }))).toEqual(shown(plain));
   });
 
   it('drops a unit that omissions have emptied', () => {
@@ -86,6 +87,71 @@ describe('composeCourse', () => {
   });
 });
 
+describe('provenance', () => {
+  it('removes src, which is source only', () => {
+    expect(exercises(compose())[1]).toEqual({ type: 'bool', txt: 'Tyres are round.', ans: 'yes' });
+  });
+
+  it('keeps src and a fact together', () => {
+    const slide = { ...mc, src: 'Invented rule 1' };
+    expect(exercises(compose({ common: common([slide]) }))[0]).not.toHaveProperty('src');
+  });
+
+  it('fails on a slide that uses no fact and names no source', () => {
+    const slide = { type: 'bool', txt: 'Tyres are round.', ans: 'yes' };
+    expect(() => compose({ common: common([slide]) })).toThrow('no fact and no src: "Tyres are round."');
+  });
+
+  it('counts needs as using a fact', () => {
+    const slide = { type: 'info', txt: 'Sound the horn.', needs: ['horn.needed'] };
+    expect(() => compose({ common: common([slide]) })).not.toThrow();
+  });
+});
+
+describe('repeats', () => {
+  it('fails on two slides with the same text', () => {
+    expect(() => compose({ common: common([plain, { ...plain }]) })).toThrow('slide text repeated: "Tyres are round."');
+  });
+
+  it('ignores case, spacing and markup when comparing text', () => {
+    const again = { ...plain, txt: ' tyres  ARE *round*.\n' };
+    expect(() => compose({ common: common([plain, again]) })).toThrow('slide text repeated');
+  });
+
+  it('fails on a lesson and a module with the same name', () => {
+    const c = common([plain]);
+    c.units[0].lessons[0].name = 'M';
+    expect(() => compose({ common: c })).toThrow('division name repeated: "M"');
+  });
+
+  it('fails on a repeat that comes from an overlay', () => {
+    const change = { op: 'add', at: ['U', 'L', 'M'], list: 'exercises', item: { ...plain } };
+    expect(() => compose({ overlay: { name: 'S', changes: [change] } })).toThrow('slide text repeated');
+  });
+
+  it('does not count a slide that an overlay removed', () => {
+    const second = { ...plain, key: 'dup' };
+    const course = compose({ common: common([plain, second]), overlay: { name: 'S', changes: [{ op: 'remove', key: 'dup' }] } });
+    expect(exercises(course)).toHaveLength(1);
+  });
+});
+
+describe('joinUnits', () => {
+  const unit = (name: string) => ({ name, lessons: [{ name: `${name} L`, modules: [{ name: `${name} M`, exercises: [plain] }] }] });
+
+  it('puts the units under one course name, in the order given', () => {
+    expect(joinUnits('CDL', [unit('B'), unit('A')])).toEqual({ name: 'CDL', units: [unit('B'), unit('A')] });
+  });
+
+  it('fails on two units with one name', () => {
+    expect(() => joinUnits('CDL', [unit('A'), unit('A')])).toThrow('unit "A" is defined twice');
+  });
+
+  it('fails on something that is not a unit', () => {
+    expect(() => joinUnits('CDL', [{ lessons: [] }])).toThrow('a unit file has no name');
+  });
+});
+
 describe('placeholders', () => {
   it('fails on a malformed one beside a good one', () => {
     const slide = { type: 'info', txt: '{{tyre.depth}} and {{tyre depth}}' };
@@ -95,25 +161,25 @@ describe('placeholders', () => {
 
 describe('overlay changes', () => {
   const change = (...changes: object[]) => compose({ overlay: { name: 'S', changes } });
-  const added = { type: 'bool', txt: 'Added.', ans: 'yes' };
+  const added = { type: 'bool', src: 'Invented rule 4', txt: 'Added.', ans: 'yes' };
 
   it('replaces a shared slide by its key', () => {
-    expect(exercises(change({ op: 'replace', key: 'depth', item: added }))).toEqual([added, plain]);
+    expect(exercises(change({ op: 'replace', key: 'depth', item: added }))).toEqual(shown(added, plain));
   });
 
   it('removes a shared slide by its key', () => {
-    expect(exercises(change({ op: 'remove', key: 'depth' }))).toEqual([plain]);
+    expect(exercises(change({ op: 'remove', key: 'depth' }))).toEqual(shown(plain));
   });
 
   it('adds a slide to a module', () => {
     const course = change({ op: 'add', at: ['U', 'L', 'M'], list: 'exercises', item: added });
-    expect(exercises(course)[2]).toEqual(added);
+    expect(exercises(course)[2]).toEqual(shown(added)[0]);
   });
 
   it('adds a unit first, and fills its placeholders', () => {
     const unit = {
       name: 'Own',
-      lessons: [{ name: 'L', modules: [{ name: 'M', exercises: [{ type: 'bool', txt: '{{tyre.depth}}', ans: 'yes' }] }] }],
+      lessons: [{ name: 'Own L', modules: [{ name: 'Own M', exercises: [{ type: 'bool', txt: '{{tyre.depth}}', ans: 'yes' }] }] }],
     };
     const course = change({ op: 'add', at: [], first: true, item: unit });
     expect(exercises(course, 0)[0].txt).toBe('3 mm');
@@ -121,7 +187,7 @@ describe('overlay changes', () => {
 
   it('replaces and removes a division by its name path', () => {
     const module = { name: 'N', exercises: [added] };
-    expect(exercises(change({ op: 'replace', at: ['U', 'L', 'M'], item: module }))).toEqual([added]);
+    expect(exercises(change({ op: 'replace', at: ['U', 'L', 'M'], item: module }))).toEqual(shown(added));
     expect(change({ op: 'remove', at: ['U'] }).units).toEqual([]);
   });
 

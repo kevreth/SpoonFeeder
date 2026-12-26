@@ -85,6 +85,7 @@ src/courses/
   cdl.common/            # no course.yml, so it is not a course
     facts.yml            # fact definitions and federal values
     common.yml           # shared units, lessons, modules and questions
+                         # (since PRD-027: units/NN-name.yml, one file per unit; facts likewise in facts/)
     images/              # our own SVG drawings
   cdl.wa/
     facts.yml            # Washington's status, value and source for each fact
