@@ -1,0 +1,208 @@
+# One unit of the shared CDL material (PRD-025, PRD-027). Values come from facts:
+# {{id}} or {{id wrong=N}}. `key` lets a state replace or remove a slide; `src` names
+# the manual section or regulation behind a slide that uses no fact. Neither reaches
+# course.yml. Every answer is taught before it is asked and explained after (PRD-029).
+# Stage 1 of PRD-027: cargo. A state's own limits go in its overlay, with facts.
+name: Cargo
+lessons:
+- name: Weight and balance
+  modules:
+  - name: Cargo overview
+    inst:
+    - type: info
+      src: "this course"
+      txt: |
+        This part has two lessons:
+
+        . Weight and balance
+        . Securing cargo
+    exercises:
+    - type: sort
+      src: "this course"
+      txt: Put the lessons of the cargo part in the order you will study them.
+      ans: [Weight and balance, Securing cargo]
+      exp: You check how much the load weighs and where it sits before you tie it down.
+    - type: mc
+      src: "this course"
+      txt: Which lesson covers tie-downs?
+      o: [Securing cargo, Weight and balance]
+      exp: Tie-downs are one of the ways of securing cargo.
+  - name: Your duties for the cargo
+    inst:
+    - type: info
+      src: "Manual 3 introduction"
+      txt: |
+        The driver is responsible for the cargo, whether or not the driver loads it. That means:
+
+        * checking the load yourself
+        * noticing an overload or weight that is badly placed
+        * making sure the load is fastened down and does not hide the road ahead or beside you
+        * making sure the load leaves emergency equipment within reach
+    - type: info
+      src: "Manual 3.1; 49 CFR 392.9"
+      txt: |
+        Look over the load and its restraints again once you have gone *50 miles*, then after each
+        *3 hours or 150 miles*, and after each break.
+    exercises:
+    - type: mc
+      src: "Manual 3 introduction"
+      txt: Who is responsible for inspecting the cargo and recognizing an overload?
+      o: [The driver, Only the person who loaded it, The shipper]
+      exp: The duty to know the load is safe stays with the driver.
+    - type: gap
+      src: "Manual 3.1; 49 CFR 392.9"
+      txt: Inspect the cargo again within the first (1) , and after (2) of driving or 150 miles.
+      ans: [50 miles, 3 hours]
+      exp: Loads settle and ties loosen early on, so the first check comes soon.
+    - type: bool
+      src: "Manual 3 introduction"
+      txt: Your cargo may block your access to emergency equipment if it is well tied down.
+      ans: 'no'
+      exp: Cargo must not restrict access to emergency equipment.
+  - name: Weight limits
+    inst:
+    - type: info
+      src: "Manual 3.2.1"
+      txt: |
+        Weights you should know:
+
+        * *GVWR*, the loaded weight of a single vehicle as specified by the manufacturer
+        * *GCWR*, the same for a combination of vehicles
+        * *axle weight*, the weight carried by one axle or set of axles
+    - type: info
+      src: "Manual 3.2.2"
+      txt: |
+        You must keep weights within legal limits for the vehicle, the combination and each axle.
+        Overloading hurts steering, braking and speed control. Stopping distance increases,
+        and an overloaded truck may gain too much speed on a downgrade.
+    exercises:
+    - type: mc
+      src: "Manual 3.2.1"
+      txt: What is the GVWR?
+      o: [The loaded weight of a single vehicle as specified by the manufacturer, The weight of the cargo alone, The weight on one axle]
+      exp: It is a rating from the maker, not something you measure.
+    - type: mc
+      src: "Manual 3.2.2"
+      txt: What can overloading do to a vehicle?
+      o: ['Hurts steering, braking and speed control', Shorten the stopping distance, Improve its handling on downgrades]
+      exp: A heavier vehicle must be brought to a stop with the same brakes.
+    - type: bool
+      src: "Manual 3.2.2"
+      txt: A vehicle that is within the legal weight limit is always safe to drive in bad weather.
+      ans: 'no'
+      exp: In bad weather or mountains it may not be safe to run at the legal maximum.
+  - name: Balance
+    inst:
+    - type: info
+      src: "Manual 3.2.3, 3.2.4"
+      txt: |
+        A *high center of gravity*, from cargo piled high or heavy cargo on top, makes a vehicle
+        more likely to tip over. Tipping over is most dangerous in curves and sudden swerves.
+        Spread the weight, and keep heavy cargo low.
+    - type: info
+      src: "Manual 3.2.4"
+      txt: |
+        An overloaded steering axle makes steering heavy. An underloaded one leaves the vehicle unsafe to steer.
+    exercises:
+    - type: mc
+      src: "Manual 3.2.3"
+      txt: What does a high center of gravity make more likely?
+      o: [Tipping over, Hard braking, A flat tire]
+      exp: Height raises the tipping risk, especially in curves.
+    - type: bool
+      src: "Manual 3.2.3"
+      txt: You should keep heavy cargo low.
+      ans: 'yes'
+      exp: Low weight keeps the center of gravity low and the vehicle stable.
+- name: Securing cargo
+  modules:
+  - name: Blocking, bracing and tie-downs
+    inst:
+    - type: info
+      src: "Manual 3.3.1"
+      txt: |
+        *Blocking* stops cargo sliding. It goes in front of, behind or beside cargo, and is
+        fixed to the deck. *Bracing* reaches from the top of the load down to the floor or walls to stop
+        it tipping.
+    - type: info
+      src: "Manual 3.3.2"
+      txt: |
+        Cargo on a flatbed or trailer without sides must be tied down so that it cannot shift or
+        fall off. Tie down every *10 feet* of cargo length with at least *one* strap or chain, and use at least
+        *two tie-downs* on any cargo, however small.
+    exercises:
+    - type: mc
+      src: "Manual 3.3.1"
+      txt: What does blocking do?
+      o: [Stops cargo sliding, Stops cargo tipping from above, Covers the load]
+      exp: Blocking stops sliding. Bracing is what steadies cargo against tipping.
+    - type: mc
+      src: "Manual 3.3.2"
+      txt: What is the least number of tie-downs for the smallest piece of cargo?
+      o: [Two, One, Three]
+      exp: Even small cargo needs two, so that it cannot swing around a single tie.
+    - type: gap
+      src: "Manual 3.3.2"
+      txt: Tie down every (1) of cargo length with at least one strap or chain, and use at least (2) on any cargo.
+      ans: [10 feet, two tie-downs]
+      exp: Long cargo needs more ties along its length.
+  - name: Header boards and covers
+    inst:
+    - type: info
+      src: "Manual 3.3.3"
+      txt: |
+        A front-end *header board*, or headache rack, protects you from your cargo in a crash
+        or a sudden stop. It should block the forward movement of the cargo.
+    - type: info
+      src: "Manual 3.3.4"
+      txt: |
+        We cover cargo to protect people from spilled cargo and the cargo from weather. Look at your covers in the mirrors, because a flapping cover can tear loose
+        and block someone's view.
+    exercises:
+    - type: mc
+      src: "Manual 3.3.3"
+      txt: What does a header board protect you from?
+      o: [Your cargo in a crash or a sudden stop, Rain and snow, Overhead wires]
+      exp: Forward-moving cargo is the danger, so the board stands between it and the cab.
+    - type: mc
+      src: "Manual 3.3.4"
+      txt: Why do we cover cargo?
+      o: [To protect people from spilled cargo and the cargo from weather, To make the load heavier, To hide it from inspectors]
+      exp: Many states require covers so that loads do not spill onto the road.
+    - type: bool
+      src: "Manual 3.3.4"
+      txt: A flapping cargo cover can block someone's view.
+      ans: 'yes'
+      exp: A cover that tears loose can blow into the view of a driver behind.
+  - name: Sealed loads and special cargo
+    inst:
+    - type: info
+      src: "Manual 3.3.5"
+      txt: |
+        You cannot inspect a sealed load, but you must still check that you do not exceed the gross weight
+        and axle weight limits.
+    - type: info
+      src: "Manual 3.4"
+      txt: |
+        Some cargo needs special care:
+
+        * *dry bulk*, which has a high center of gravity, and can shift
+        * *hanging meat*, which swings and is unstable on curves
+        * *livestock*, which can lean on curves and move the center of gravity
+        * *oversized loads*, which need special permits
+    exercises:
+    - type: mc
+      src: "Manual 3.4.2"
+      txt: Which load is unstable because it swings, particularly on sharp curves?
+      o: [Hanging meat, Dry bulk, A sealed container]
+      exp: Swinging meat shifts weight sideways just when the vehicle leans.
+    - type: mc
+      src: "Manual 3.4.4"
+      txt: What do oversized loads need?
+      o: [Special permits, A second driver, Sealed doors]
+      exp: Permits set the route, times and escorts for loads over the legal size.
+    - type: bool
+      src: "Manual 3.3.5"
+      txt: You need not check weight limits for a load you cannot inspect.
+      ans: 'no'
+      exp: You still must keep within gross weight and axle weight limits.

@@ -1,0 +1,289 @@
+# One unit of the shared CDL material (PRD-025, PRD-027). Values come from facts:
+# {{id}} or {{id wrong=N}}. `key` lets a state replace or remove a slide; `src` names
+# the manual section or regulation behind a slide that uses no fact. Neither reaches
+# course.yml. Every answer is taught before it is asked and explained after (PRD-029).
+name: Licensing
+lessons:
+- name: Permit and licence rules
+  modules:
+  - name: Licensing overview
+    inst:
+    - type: info
+      src: "this course"
+      key: licensing-overview
+      txt: |
+        This part has three lessons:
+
+        . Permit and licence rules
+        . Losing your CDL
+        . Hours of service
+    exercises:
+    - type: sort
+      src: "this course"
+      key: licensing-order
+      txt: Put the licensing lessons in the order you will study them.
+      ans: [Permit and licence rules, Losing your CDL, Hours of service]
+      exp: You first learn how to get the licence, then how it can be lost, then the limits on driving time.
+    - type: mc
+      src: "this course"
+      txt: Which licensing lesson covers disqualification?
+      o: [Losing your CDL, Hours of service, Permit and licence rules]
+      exp: Disqualification is the loss of your right to drive a commercial vehicle.
+  - name: Who needs a CDL
+    inst:
+    - type: info
+      src: "Manual 1.1; 49 CFR 383.5"
+      txt: |
+        You need a CDL to drive:
+
+        * a single vehicle that its maker rates at *26,001 pounds or more* when loaded
+        * a combination rated at 26,001 pounds or more, when the trailer alone is rated above 10,000 pounds
+        * a vehicle built to seat *16 or more people*, counting the driver
+        * a vehicle of any size that has to display hazardous materials placards
+    exercises:
+    - type: mc
+      src: "Manual 1.1; 49 CFR 383.5"
+      txt: At what weight rating does a single vehicle need a CDL?
+      o: ['26,001 pounds or more', '10,001 pounds or more', '40,000 pounds or more']
+      exp: That is the federal gross vehicle weight rating line for commercial vehicles.
+    - type: mc
+      src: "Manual 1.1; 49 CFR 383.5"
+      txt: How many passengers, including the driver, make a vehicle need a CDL?
+      o: [16 or more, 9 or more, 30 or more]
+      exp: A vehicle designed for 16 or more people counts as a commercial vehicle.
+    - type: bool
+      src: "Manual 1.1"
+      txt: A vehicle that has to display hazardous materials placards needs a CDL whatever its size.
+      ans: 'yes'
+      exp: The danger of the cargo, not the size of the vehicle, sets the rule.
+  - name: Learner's permit
+    inst:
+    - type: info
+      src: "Manual 1.2; 49 CFR 383.25"
+      key: state-rules
+      txt: Federal rules set a floor. Your state may add rules of its own.
+    - type: info
+      txt: |
+        The first step is a *commercial learner's permit*, open to people
+        aged {{cdl.age.permit}} or over. Keep it for {{cdl.clp.wait_days}}
+        before you attempt the skills test.
+    - type: info
+      key: permit-validity-fact
+      txt: As first issued, a permit is valid for at most {{cdl.clp.valid_days}}.
+    exercises:
+    - type: mc
+      txt: What is the youngest age for a commercial learner's permit?
+      o: ['{{cdl.age.permit}}', '19 years', '21 years']
+      exp: This is the federal minimum for the permit itself. Some kinds of driving need you to be older.
+    - type: mc
+      txt: For how long must you hold a commercial learner's permit before taking the skills test?
+      o: ['{{cdl.clp.wait_days}}', '7 days', '30 days']
+      exp: The wait gives you time to practise with a licensed driver beside you.
+    - type: mc
+      key: permit-validity
+      txt: For how long is a commercial learner's permit valid as first issued, at most?
+      o: ['{{cdl.clp.valid_days}}', '90 days', '730 days']
+      exp: A permit is for learning, so it does not run indefinitely.
+  - name: Alcohol
+    inst:
+    - type: info
+      txt: |
+        Commercial drivers are held to a stricter alcohol limit than other drivers.
+        Driving a commercial vehicle at {{cdl.bac.limit}} or higher disqualifies you.
+    exercises:
+    - type: mc
+      txt: At what alcohol concentration or higher does operating a commercial vehicle disqualify a driver?
+      o: ['{{cdl.bac.limit}}', '0.02 percent', '0.08 percent']
+      exp: A large, heavy vehicle does far more harm in a crash, so the limit is strict.
+    - type: bool
+      txt: The alcohol limit for commercial vehicles is the same as for private cars.
+      ans: 'no'
+      exp: It is stricter, at {{cdl.bac.limit}}.
+  - name: Knowledge and skills tests
+    inst:
+    - type: info
+      src: "Manual 1.3.1; 49 CFR 383.111"
+      txt: |
+        Everyone takes the *general knowledge* test. Other tests depend on your vehicle and the
+        endorsements you want: air brakes, combination vehicles, passenger transport, school bus,
+        tank vehicle, doubles and triples, and hazardous materials.
+    - type: info
+      src: "Manual 1.3.2; 49 CFR 383.113"
+      txt: |
+        The skills test has three parts, taken one after the other:
+
+        . Pre-trip inspection
+        . Basic control skills
+        . Driving on the road
+    exercises:
+    - type: mc
+      src: "Manual 1.3.1"
+      txt: Which knowledge test does every CDL applicant take?
+      o: [General knowledge, Air brakes, Combination vehicles]
+      exp: The others depend on the vehicle and endorsements you want.
+    - type: sort
+      src: "Manual 1.3.2"
+      txt: Put the three parts of the skills test in order.
+      ans: [Pre-trip inspection, Basic control skills, Driving on the road]
+      exp: First you prove the vehicle is sound, then that you can handle it, and only then do you take it on the road.
+    - type: bool
+      src: "Manual 1.3.2"
+      txt: You may take the driving-on-the-road part before the pre-trip inspection part.
+      ans: 'no'
+      exp: The three parts must be passed in the set order.
+- name: Losing your CDL
+  modules:
+  - name: Major offenses
+    inst:
+    - type: info
+      src: "Manual 1.5.1; 49 CFR 383.51"
+      txt: |
+        A first offense in any of these cases means at least *one year* without your CDL:
+
+        * a blood alcohol concentration at or above the limit while driving a commercial vehicle
+        * driving a commercial vehicle while impaired by alcohol or drugs
+        * refusing to be tested for alcohol
+        * driving away from a crash you were part of
+        * using a commercial vehicle in the course of a felony
+    - type: info
+      src: "Manual 1.5.1; 49 CFR 383.51"
+      txt: |
+        The loss is *three years* if you were driving a vehicle with hazardous materials placards.
+        A second offense costs you your CDL for *life*.
+        Any detectable alcohol under the limit puts you out of service for 24 hours.
+    exercises:
+    - type: mc
+      src: "Manual 1.5.1; 49 CFR 383.51"
+      txt: For how long do you lose your CDL for a first alcohol offense in an unplacarded vehicle?
+      o: [At least one year, At least 60 days, At least three years]
+      exp: Three years applies only to a vehicle carrying a placarded load.
+    - type: gap
+      src: "Manual 1.5.1; 49 CFR 383.51"
+      txt: A first major offense in a placarded vehicle costs (1) , and a second offense costs your CDL for (2) .
+      ans: [three years, life]
+      exp: Hazardous cargo raises the penalty, and repeated offenses end the licence.
+    - type: bool
+      src: "Manual 1.5.1; 49 CFR 383.51"
+      txt: Driving away from a crash in your commercial vehicle can cost you your CDL for a year.
+      ans: 'yes'
+      exp: It is one of the listed major offenses.
+  - name: Serious traffic violations
+    inst:
+    - type: info
+      src: "Manual 1.5.2; 49 CFR 383.51"
+      txt: |
+        Speeding by 15 mph or more over the limit is a serious violation. So are:
+
+        * reckless driving
+        * improper lane changes
+        * following too closely
+        * texting, or holding a phone to your ear
+        * driving a commercial vehicle with no CDL, with the wrong class or endorsement, or without the licence on you
+    - type: info
+      src: "Manual 1.5.2; 49 CFR 383.51"
+      txt: |
+        Two serious violations within 3 years, in a personal or commercial vehicle, cost you your CDL for
+        *60 days*. A third within 3 years costs you *120 days*.
+    exercises:
+    - type: mc
+      src: "Manual 1.5.2; 49 CFR 383.51"
+      txt: How far over the limit is excessive speed for disqualification purposes?
+      o: [15 mph or more, 5 mph, 25 mph or more]
+      exp: Even a speeding ticket in your own car can count against your CDL.
+    - type: gap
+      src: "Manual 1.5.2; 49 CFR 383.51"
+      txt: A second serious violation within 3 years costs (1) , and a third costs (2) .
+      ans: [60 days, 120 days]
+      exp: The penalty grows with each offense.
+    - type: bool
+      src: "Manual 1.7.1"
+      txt: A serious violation in your personal car cannot affect your CDL.
+      ans: 'no'
+      exp: Convictions in a personal vehicle count towards your commercial driving privilege.
+  - name: Out-of-service orders and crossings
+    inst:
+    - type: info
+      src: "Manual 1.5.3; 49 CFR 383.51"
+      txt: |
+        Driving against an out-of-service order costs the CDL for at least *90 days* the first time, at least
+        *one year* for a second violation within 10 years, and at least *three years* for a third or more within 10 years.
+    - type: info
+      src: "Manual 1.5.4; 49 CFR 383.51"
+      txt: |
+        Railroad crossing violations include not stopping when you must and not having room to
+        clear the tracks. The first costs the CDL for *60 days* at the least, a second within 3 years
+        costs *120 days*, and a third within 3 years costs *one year*.
+    exercises:
+    - type: mc
+      src: "Manual 1.5.3; 49 CFR 383.51"
+      txt: For how long do you lose your CDL for a first out-of-service order violation?
+      o: [At least 90 days, At least one year, At least 60 days]
+      exp: Repeat violations within 10 years cost much longer.
+    - type: gap
+      src: "Manual 1.5.4; 49 CFR 383.51"
+      txt: A first railroad crossing violation costs at least (1) , and a third within 3 years costs at least (2) .
+      ans: [60 days, one year]
+      exp: Railroad crossings are deadly, so repeat offenses are heavily penalized.
+    - type: bool
+      src: "Manual 1.5.4"
+      txt: Not having enough room to clear the tracks is a railroad crossing violation.
+      ans: 'yes'
+      exp: You must be able to get all the way across without stopping.
+  - name: Medical certificate
+    inst:
+    - type: info
+      src: "Manual 1.4; 49 CFR 391.45"
+      txt: |
+        Most CDL holders need a *medical examiner's certificate*, signed by an examiner approved on the federal
+        list, and must keep the licensing agency's copy current. Let it lapse and you are classed as *not certified*,
+        and the CDL can be taken away.
+    exercises:
+    - type: mc
+      src: "Manual 1.4"
+      txt: What happens if your medical certificate lapses?
+      o: ['You are classed as not certified, and the CDL can be taken away', 'Nothing, as long as you drive safely', You pay a small fee]
+      exp: A medical certificate is a condition of keeping the licence.
+    - type: bool
+      src: "Manual 1.4"
+      txt: Any doctor may complete a commercial driver's medical certificate.
+      ans: 'no'
+      exp: Only examiners approved on the federal list may sign it.
+- name: Hours of service
+  modules:
+  - name: Driving and on-duty limits
+    inst:
+    - type: info
+      src: "Manual 1.10.12; 49 CFR 395.3"
+      txt: |
+        For drivers of property, the main limits are:
+
+        * *11 hours* of driving after 10 consecutive hours off duty
+        * no driving after the *14th hour* since coming on duty
+        * no driving after *60 hours* on duty in 7 days or *70 hours* in 8 days
+    - type: info
+      src: "Manual 1.10.12; 49 CFR 395.3"
+      txt: |
+        You may restart the 7 or 8 day count after *34 consecutive hours* off duty.
+        You also need a 30-minute break after 8 hours of driving without an interruption of
+        that length.
+    exercises:
+    - type: gap
+      src: "Manual 1.10.12; 49 CFR 395.3"
+      txt: A property-carrying driver may drive (1) after 10 hours off duty, but no driving after the (2) since coming on duty.
+      ans: [11 hours, 14th hour]
+      exp: Driving time and the working day are limited separately.
+    - type: mc
+      src: "Manual 1.10.12; 49 CFR 395.3"
+      txt: How much time off duty restarts the 7 or 8 day count?
+      o: [34 consecutive hours, 10 consecutive hours, 24 consecutive hours]
+      exp: A long rest resets the weekly total.
+    - type: mc
+      src: "Manual 1.10.12; 49 CFR 395.3"
+      txt: After how many hours of driving without a 30-minute break do you need one?
+      o: [8 hours, 4 hours, 11 hours]
+      exp: The break guards against driving tired for long stretches.
+    - type: bool
+      src: "Manual 1.10.12; 49 CFR 395.3"
+      txt: A property carrier's driver has been on duty 70 hours over the last 8 days and has not taken a long rest. May the driver keep driving?
+      ans: 'no'
+      exp: The 70-hour limit covers 8 consecutive days, so driving must stop until enough time has dropped out of that window or a restart is taken.

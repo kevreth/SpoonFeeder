@@ -23,7 +23,9 @@ export function renderValue(def: FactDef, value: unknown): string {
     const items = value as string[];
     return items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
   }
-  return `${String(value)}${unit}`;
+  // Amounts such as weights read with separators; years and codes have no unit.
+  const shown = def.type === 'number' && def.unit && typeof value === 'number' && Math.abs(value) >= 1000 ? value.toLocaleString('en-US') : String(value);
+  return `${shown}${unit}`;
 }
 
 export function allFacts(shared: SharedFacts, state: StateFacts): SharedFacts {

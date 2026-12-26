@@ -15,7 +15,7 @@ status: "In Progress"
 
 ## Content (each stage: facts with sources, questions, drawings, similarity read, its own branch)
 
-- [ ] **T-010** General knowledge, cargo and licensing rules
+- [x] **T-010** General knowledge, cargo and licensing rules
 - [ ] **T-020** Combination vehicles
 - [ ] **T-030** Passengers and school buses
 - [ ] **T-040** Doubles, triples and tank vehicles

@@ -1,0 +1,544 @@
+# One unit of the shared CDL material (PRD-025, PRD-027). Values come from facts:
+# {{id}} or {{id wrong=N}}. `key` lets a state replace or remove a slide; `src` names
+# the manual section or regulation behind a slide that uses no fact. Neither reaches
+# course.yml. Every answer is taught before it is asked and explained after (PRD-029).
+# Stage 1 of PRD-027: hazards, conditions, emergencies and fitness to drive.
+name: Hazards and conditions
+lessons:
+- name: Hazards and distractions
+  modules:
+  - name: Hazards and conditions overview
+    inst:
+    - type: info
+      src: "this course"
+      txt: |
+        This part has four lessons:
+
+        . Hazards and distractions
+        . Weather and darkness
+        . Crossings and mountains
+        . Emergencies and fitness
+    exercises:
+    - type: sort
+      src: "this course"
+      txt: Put the lessons of the hazards and conditions part in the order you will study them.
+      ans: [Hazards and distractions, Weather and darkness, Crossings and mountains, Emergencies and fitness]
+      exp: You learn to spot trouble, then how conditions change it, then two special places, and finally what to do when trouble comes.
+    - type: mc
+      src: "this course"
+      txt: Which lesson covers railroad crossings?
+      o: [Crossings and mountains, Hazards and distractions, Weather and darkness]
+      exp: Crossings and mountain grades are the two special places in this part.
+  - name: Seeing hazards
+    inst:
+    - type: info
+      src: "Manual 2.8.1, 2.8.4"
+      txt: |
+        A *hazard* is anything on the road, such as its condition or another road user, that could turn
+        dangerous. Spotting hazards early gives you time to act before they become emergencies.
+        When you see one, think what you would do if it turned into an emergency, and always have a plan.
+    - type: info
+      src: "Manual 2.8.3"
+      txt: |
+        Warning clues about other road users:
+
+        * a vehicle where you see only the front or rear and not the driver. The driver
+          cannot see you
+        * people looking away from you, or wearing headsets
+        * children, who may dart out without looking
+        * jacked-up wheels or a raised hood on a disabled vehicle
+        * drivers who weave, drift or stop at the wrong time, who may be impaired
+    exercises:
+    - type: mc
+      src: "Manual 2.8.1"
+      txt: What is a hazard?
+      o: ['Anything on the road, such as its condition or another road user, that could turn dangerous', Only a vehicle that has crashed, Only bad weather]
+      exp: A hazard is a possible danger, not yet an emergency, which is why spotting it early helps.
+    - type: mc
+      src: "Manual 2.8.3"
+      txt: You can see only the rear of a parked vehicle, and not its driver. What does that mean?
+      o: [The driver cannot see you, The driver is asleep, The vehicle is broken down]
+      exp: If you cannot see the driver, the driver probably cannot see you, so be ready to stop.
+    - type: bool
+      src: "Manual 2.8.3"
+      txt: Jacked-up wheels or a raised hood are clues to a hazard.
+      ans: 'yes'
+      exp: People working on a vehicle often pay little attention to the traffic around them.
+  - name: Distracted driving
+    inst:
+    - type: info
+      src: "Manual 2.9"
+      txt: |
+        A *distraction* is anything that takes your attention from driving. It may be
+        physical, such as reaching for something, or mental, such as a conversation.
+        Texting is both physical and mental at once, which is why it is the most alarming.
+    - type: info
+      src: "Manual 2.9.4, 2.9.5; 49 CFR 383.51"
+      txt: |
+        Holding a phone while driving a commercial vehicle, and texting, are
+        banned. Convictions count against your CDL, and a second offense within
+        3 years disqualifies you for 60 days. Three or more offenses within
+        3 years disqualify you for 120 days.
+    - type: info
+      src: "Manual 2.9.6"
+      txt: |
+        Tips to avoid distraction: turn off communication devices, set your mirrors and
+        controls before you move, plan your route in advance, and avoid eating while you drive.
+    exercises:
+    - type: mc
+      src: "Manual 2.9.3"
+      txt: Which kind of distraction is texting?
+      o: [Both physical and mental, Physical only, Mental only]
+      exp: You look at a screen and use your hands while also thinking about the message.
+    - type: gap
+      src: "Manual 2.9.4; 49 CFR 383.51"
+      txt: A second offense within 3 years disqualifies you for (1) , and three or more for (2) .
+      ans: [60 days, 120 days]
+      exp: The penalty grows with repeat offenses.
+    - type: bool
+      src: "Manual 2.9.6"
+      txt: You should set your mirrors and plan your route before you start moving.
+      ans: 'yes'
+      exp: Anything you can settle beforehand is one less distraction on the road.
+  - name: Aggressive drivers
+    inst:
+    - type: info
+      src: "Manual 2.10"
+      txt: |
+        *Aggressive driving* is driving in a selfish, bold or pushy manner, with no regard for
+        others. *Road rage* is driving with the intent to harm others or to assault a driver or vehicle.
+    - type: info
+      src: "Manual 2.10.3"
+      txt: |
+        If an aggressive driver confronts you, make every attempt to get out of the way. Avoid eye
+        contact, ignore gestures, and do not challenge them by speeding up. Report them to the
+        police if you can do it safely.
+    exercises:
+    - type: mc
+      src: "Manual 2.10"
+      txt: What is road rage?
+      o: [Driving with the intent to harm others or to assault a driver or vehicle, Driving too fast for conditions, Changing lanes without notice]
+      exp: Intent to harm is what separates road rage from ordinary aggressive driving.
+    - type: mc
+      src: "Manual 2.10.3"
+      txt: An aggressive driver is behind you. What is your first move?
+      o: [Get out of the way, Speed up to stay ahead, Hold your place in the lane]
+      exp: Giving way avoids a fight you cannot win.
+    - type: bool
+      src: "Manual 2.10.3"
+      txt: You should make eye contact and gesture back at an aggressive driver.
+      ans: 'no'
+      exp: Eye contact and gestures only make a confrontation worse.
+- name: Weather and darkness
+  modules:
+  - name: Night driving
+    inst:
+    - type: info
+      src: "Manual 2.11"
+      txt: |
+        Night driving is more dangerous because you cannot see hazards as quickly.
+        Keep your headlights, windshield and mirrors clean, since dirt makes glare at night.
+        Do not wear tinted lenses or sunglasses at night.
+    - type: info
+      src: "Manual 2.11.5"
+      txt: |
+        Do not stare at oncoming headlights. Glance a little to the right, at the lane line or road edge.
+        High beams are fine where they are safe and lawful, but dim them when you meet a
+        vehicle, or follow within 500 feet of one. Drive slowly enough to stop within the road you can see.
+    exercises:
+    - type: mc
+      src: "Manual 2.11.5"
+      txt: Where should you look when an oncoming vehicle's lights are bright?
+      o: [A little to the right, at the lane line or road edge, Straight at the lights, At your instruments]
+      exp: Looking aside keeps the glare from blinding you.
+    - type: bool
+      src: "Manual 2.11.2"
+      txt: Tinted lenses help reduce glare at night.
+      ans: 'no'
+      exp: They cut the light you need to see clearly in the dark.
+    - type: mc
+      src: "Manual 2.11.5"
+      txt: Within what distance of another vehicle must you dim your high beams?
+      o: [500 feet, 50 feet, 5 miles]
+      exp: Beyond that distance high beams may be used when safe and legal.
+  - name: Fatigue
+    inst:
+    - type: info
+      src: "Manual 2.11.2"
+      txt: |
+        *Fatigue* is physical or mental tiredness. Like alcohol and drugs, it harms your
+        vision and judgment. Warning signs include heavy eyelids, repeated yawning, rubbing
+        your eyes, trouble keeping your head up and feeling restless.
+    - type: info
+      src: "Manual 2.11.2"
+      txt: |
+        Carrying on while tired is riskier than most drivers realize. If you notice
+        the signs, stop driving and rest: sleep for the night, or nap for 15 to 20 minutes.
+        Only rest cures fatigue, and drugs that hide it do not.
+    exercises:
+    - type: mc
+      src: "Manual 2.11.2"
+      txt: You notice the signs of fatigue. What should you do?
+      o: [Stop driving and rest, Open the window and keep going, Drink a strong coffee and continue]
+      exp: Only rest cures fatigue.
+    - type: bool
+      src: "Manual 2.11.2"
+      txt: Repeated yawning is a warning sign of fatigue.
+      ans: 'yes'
+      exp: Along with heavy eyelids, it is one of the early signs.
+    - type: bool
+      src: "Manual 2.22.2"
+      txt: A drug that hides tiredness is a safe way to keep driving.
+      ans: 'no'
+      exp: The tiredness is still there, and so are its effects on your judgment.
+  - name: Fog
+    inst:
+    - type: info
+      src: "Manual 2.12"
+      txt: |
+        The safest plan for fog is to *stay out of it*: wait at a truck stop or rest area till
+        you can see the road again. If you must drive, slow down before you enter the fog, use low
+        beams, turn on your four-way flashers, and do not pass other vehicles.
+    exercises:
+    - type: mc
+      src: "Manual 2.12"
+      txt: What is the safest plan for fog?
+      o: [Stay out of it, Use high beams, Follow the vehicle ahead closely]
+      exp: Waiting for the fog to clear is safer than any way of driving in it.
+    - type: bool
+      src: "Manual 2.12"
+      txt: In fog you should use your four-way flashers.
+      ans: 'yes'
+      exp: They help drivers coming up behind to notice you sooner.
+  - name: Winter driving
+    inst:
+    - type: info
+      src: "Manual 2.13.1"
+      txt: |
+        Before winter driving check the coolant and antifreeze, the heater and defrosters, the
+        wipers and washers, the tires and chains, and the lights. Clear ice and snow from the
+        windows, mirrors, steps and hand holds before you start.
+    - type: info
+      src: "Manual 2.13.2"
+      txt: |
+        Drive slowly and smoothly when the road is slippery. Do not brake more than you must, and leave
+        the engine brake and retarder off, since they can make the drive wheels skid. Leave a longer gap
+        behind the vehicle ahead. If it is very slippery, pull over at the first safe spot.
+    exercises:
+    - type: mc
+      src: "Manual 2.13.2"
+      txt: What should you do if the road is very slippery?
+      o: [Pull over at the first safe spot, Drive faster to keep moving, Use the retarder to slow down]
+      exp: If you cannot drive safely, the right choice is not to drive.
+    - type: bool
+      src: "Manual 2.13.2"
+      txt: On snow or ice you should use the engine brake or retarder freely.
+      ans: 'no'
+      exp: They can cause the drive wheels to skid.
+    - type: mc
+      src: "Manual 2.13.1"
+      txt: What should you clear before you start in winter?
+      o: ['Ice and snow from the windows, mirrors, steps and hand holds', Only the windshield, Only the roof]
+      exp: Mirrors and steps matter as much as the windshield, for seeing and for safe footing.
+  - name: Wet brakes and hot weather
+    inst:
+    - type: info
+      src: "Manual 2.13.2"
+      txt: |
+        Deep water soaks the brakes, and they may grab, pull to one side or lose power.
+        To dry them, keep the brakes lightly applied for a little way after the water, then
+        make a test stop when you can do so safely.
+    - type: info
+      src: "Manual 2.14"
+      txt: |
+        When it is very hot, look at the tires every *two hours or 100 miles*. Never remove a
+        radiator cap until the system has cooled, because steam and boiling water can cause
+        severe burns. Tar that bleeds to the surface is very slippery.
+    exercises:
+    - type: mc
+      src: "Manual 2.13.2"
+      txt: How do you dry wet brakes after driving through deep water?
+      o: [Keep the brakes lightly applied for a little way, Brake hard at once, Pump the brakes quickly and stop]
+      exp: Light pressure warms the brakes and dries them out.
+    - type: gap
+      src: "Manual 2.14"
+      txt: In very hot weather, check the tires every (1) or every (2) .
+      ans: [two hours, 100 miles]
+      exp: Heat raises tire pressure and the risk of failure, so checks come more often.
+    - type: bool
+      src: "Manual 2.14"
+      txt: You may open a radiator cap at once if the engine seems fine.
+      ans: 'no'
+      exp: Steam and boiling water can spray from the pressurized system, so wait for it to cool.
+- name: Crossings and mountains
+  modules:
+  - name: Railroad crossings
+    inst:
+    - type: info
+      src: "Manual 2.15"
+      txt: |
+        Approach every railroad crossing expecting a train. A *passive* crossing is one with no
+        traffic control device, so the decision to stop is yours. An *active* crossing has lights, bells or gates.
+        Never race a train, and do not rely only on signals to warn you.
+    - type: info
+      src: "Manual 2.15.2, 2.15.5"
+      txt: |
+        When you must stop and there is no stop line, stay at least 15 feet from the tracks,
+        and no more than 50 feet. Before you enter, check that there is room to clear the crossing completely.
+        Do not shift gears on the tracks. A typical tractor-trailer takes *14 seconds or more*
+        to clear one track.
+    - type: info
+      src: "Manual 2.15.6"
+      txt: |
+        If you get stuck on the tracks, get everyone out and away from the tracks, and call 911 or
+        the emergency number on the signal housing.
+    exercises:
+    - type: mc
+      src: "Manual 2.15.1"
+      txt: What is a passive railroad crossing?
+      o: [One with no traffic control device, One with gates, One with flashing lights only]
+      exp: With nothing to warn you, the decision to stop is entirely yours.
+    - type: gap
+      src: "Manual 2.15.2"
+      txt: With no stop line, stop at least (1) from the tracks and no more than (2) .
+      ans: [15 feet, 50 feet]
+      exp: Close enough to see, far enough to be clear of the train and its overhang.
+    - type: mc
+      src: "Manual 2.15.5"
+      txt: How long does a typical tractor-trailer need to clear a single track?
+      o: [14 seconds or more, About 3 seconds, About 1 minute]
+      exp: Long vehicles need time, so check that you can clear the tracks before you start.
+    - type: bool
+      src: "Manual 2.15.3"
+      txt: You can trust a clear crossing signal to tell you when no train is coming.
+      ans: 'no'
+      exp: Signals can fail, and a train on one track may hide another on the next.
+  - name: Mountain driving
+    inst:
+    - type: info
+      src: "Manual 2.16.1, 2.16.2"
+      txt: |
+        Choose a safe speed for the weight, the length and steepness of the grade, the road
+        and the weather. Never exceed a posted *maximum safe speed*. Let the *braking effect of
+        the engine* do most of the work of holding your speed.
+
+        Go into a low gear *before* you begin the descent. You may not be able to shift once the
+        speed has built up.
+    - type: info
+      src: "Manual 2.16.3, 2.16.4"
+      txt: |
+        Hot brakes *fade*, so you have to press harder for the same stopping power. Press only
+        until you feel the vehicle clearly slow, and let go when you are about
+        5 mph below your safe speed. That takes about three seconds. When your speed
+        climbs back to the safe speed, repeat.
+    - type: info
+      src: "Manual 2.16.4"
+      txt: |
+        *Escape ramps* are for stopping a runaway vehicle. They use loose, soft material to
+        slow it. Learn where they are on your route.
+    exercises:
+    - type: mc
+      src: "Manual 2.16.1"
+      txt: On a long downgrade, what should do most of the work of holding your speed?
+      o: [The braking effect of the engine, The service brakes alone, Coasting in neutral]
+      exp: The brakes are only a supplement, since hot brakes fade.
+    - type: mc
+      src: "Manual 2.16.2"
+      txt: When should you shift to a low gear for a downgrade?
+      o: [Before you begin the descent, When the brakes get hot, Halfway down]
+      exp: You cannot count on finding a gear once your speed has built up.
+    - type: mc
+      src: "Manual 2.16.3"
+      txt: What does it mean when brakes fade?
+      o: [You have to press harder for the same stopping power, They lock up completely, They stop making noise]
+      exp: Heat reduces how well the brakes grip.
+    - type: mc
+      src: "Manual 2.16.4"
+      txt: What does an escape ramp do?
+      o: [Stopping a runaway vehicle, Resting your brakes, Passing slow trucks]
+      exp: A bed of loose material slows a runaway vehicle safely.
+- name: Emergencies and fitness
+  modules:
+  - name: Steering and braking in an emergency
+    inst:
+    - type: info
+      src: "Manual 2.17.1"
+      txt: |
+        Stopping is not always safest. Swerving is usually quicker than stopping. Keep both
+        hands on the wheel, do not brake while turning, turn no more than needed, and be ready
+        to *counter-steer* once you have passed. If an oncoming driver drifts into your lane,
+        steer to the right.
+    - type: info
+      src: "Manual 2.17.2"
+      txt: |
+        If you have to brake hard, use *controlled braking*, which means braking right up to the point where
+        the wheels would lock, and keeping steering movements small. Or use *stab braking*: apply
+        the brakes fully, let go when the wheels lock, and apply again once they roll.
+        Do not jam on the brakes, which keeps the wheels locked and causes a skid.
+    exercises:
+    - type: mc
+      src: "Manual 2.17.1"
+      txt: An oncoming driver drifts into your lane. Which way is best to steer?
+      o: [To the right, To the left, Straight ahead]
+      exp: The other driver's natural response is to return to their own lane, and a move right avoids an opposing lane.
+    - type: bool
+      src: "Manual 2.17.1"
+      txt: You should brake while turning to avoid an obstacle.
+      ans: 'no'
+      exp: It is easy to lock the wheels in a turn, and a skid follows.
+    - type: mc
+      src: "Manual 2.17.2"
+      txt: What is controlled braking?
+      o: [Braking right up to the point where the wheels would lock, Pumping the pedal until the vehicle stops, Using only the parking brake]
+      exp: You stop in the shortest distance that still lets you steer.
+  - name: Skids
+    inst:
+    - type: info
+      src: "Manual 2.19"
+      txt: |
+        Tires that lose their grip on the road cause a skid. There are four causes:
+
+        . Over-braking
+        . Over-steering
+        . Over-acceleration
+        . Driving too fast
+    - type: info
+      src: "Manual 2.19.2"
+      txt: |
+        To recover from a rear-wheel braking skid, first *release the brakes* so that the rear wheels roll again,
+        then *counter-steer*, turning the wheel quickly the other way as the vehicle swings back.
+        Excess speed for the conditions causes most serious skids.
+    exercises:
+    - type: mc
+      src: "Manual 2.19"
+      txt: What causes most serious skids?
+      o: [Excess speed for the conditions, A worn windshield, Cold tires]
+      exp: A driver who matches speed to the road does not over-brake or over-steer.
+    - type: sort
+      src: "Manual 2.19.2"
+      txt: Put the two actions for a rear-wheel braking skid in order.
+      ans: [release the brakes, Counter-steer]
+      exp: The wheels must roll again before steering can bring the vehicle back.
+    - type: bool
+      src: "Manual 2.19.2"
+      txt: In a rear-wheel braking skid you should brake harder.
+      ans: 'no'
+      exp: Locked wheels have little grip, so you must let them roll again.
+  - name: Brake and tire failure
+    inst:
+    - type: info
+      src: "Manual 2.17.3"
+      txt: |
+        If hydraulic brakes fail, downshift, pump the pedal, use the parking brake while pressing its
+        release, and look for an *escape route*. Turning uphill helps. On a downgrade, an escape
+        ramp is your best hope.
+    - type: info
+      src: "Manual 2.17.4"
+      txt: |
+        Signs of tire failure are a loud bang, heavy vibration, and heavy steering. Hold the wheel firmly,
+        *stay off the brake* unless you are about to hit something, and check all the tires after you stop.
+    exercises:
+    - type: mc
+      src: "Manual 2.17.3"
+      txt: What is your best hope if brakes fail on a long downgrade?
+      o: [An escape ramp, The parking brake alone, Shifting to neutral]
+      exp: A ramp stops the vehicle safely, and hundreds of drivers avoid injury with one each year.
+    - type: mc
+      src: "Manual 2.17.4"
+      txt: A tire fails. What should you do about the brake?
+      o: [Stay off the brake unless you are about to hit something, Brake hard at once, Pump it repeatedly]
+      exp: Braking on a failed tire can make you lose control.
+    - type: bool
+      src: "Manual 2.17.4"
+      txt: A heavy steering feel can mean a front tire has failed.
+      ans: 'yes'
+      exp: A rear tire failure often gives only a vibration.
+  - name: Accidents and fires
+    inst:
+    - type: info
+      src: "Manual 2.20"
+      txt: |
+        At a crash, take three steps:
+
+        . Protect the area
+        . Call for help
+        . Help the injured
+
+        Move your vehicle to the side if you can, put on your flashers and set out reflective triangles.
+        Leave a badly hurt person where they are, unless fire or traffic makes moving them necessary.
+    - type: info
+      src: "Manual 2.21.3"
+      txt: |
+        For a fire, first pull off the road away from buildings and trees, and do not pull into a service station.
+        Aim the extinguisher at the *bottom* of the fire, not at the flames above, and stay as far away as you can.
+        Keep van doors shut for a cargo fire, since opening them feeds it oxygen.
+    - type: info
+      src: "Manual 2.21.3"
+      txt: |
+        A B:C extinguisher works on burning liquids and electrical fires. An A:B:C extinguisher also works on
+        wood, paper and cloth. Do not use water on an electrical or gasoline fire.
+    exercises:
+    - type: sort
+      src: "Manual 2.20"
+      txt: Put the three basic steps at a crash in order.
+      ans: [Protect the area, Call for help, Help the injured]
+      exp: Stopping another crash comes first, then calling for help, and then helping the injured.
+    - type: mc
+      src: "Manual 2.21.3"
+      txt: Where do you aim a fire extinguisher?
+      o: [At the bottom of the fire, At the top of the flames, At the smoke]
+      exp: The fuel at the base is what must be cooled or smothered.
+    - type: bool
+      src: "Manual 2.21.3"
+      txt: You may use water on an electrical fire.
+      ans: 'no'
+      exp: Water can cause an electric shock and it will not put out an electrical fire.
+    - type: mc
+      src: "Manual 2.21.3"
+      txt: Which extinguisher also works on burning wood, paper and cloth?
+      o: [A:B:C, B:C, Neither]
+      exp: The A class covers ordinary combustibles.
+  - name: Antilock brakes in use
+    inst:
+    - type: info
+      src: "Manual 2.18"
+      txt: |
+        ABS keeps wheels from locking in hard braking. It does not necessarily shorten the stop,
+        but it helps you stay in control. Brake as you always have. A yellow ABS lamp that stays on
+        after start-up means ABS may be lost, but your normal brakes still work.
+    exercises:
+    - type: mc
+      src: "Manual 2.18.7"
+      txt: The yellow ABS lamp stays on while you drive. What does that mean?
+      o: ['ABS may be lost, but your normal brakes still work', You have no brakes, The trailer is overloaded]
+      exp: ABS is an add-on to your regular brakes, so the service brakes are unaffected.
+    - type: bool
+      src: "Manual 2.18.8"
+      txt: ABS lets you follow more closely than you could without it.
+      ans: 'no'
+      exp: It does not shorten stopping distance reliably, so it is no reason to drive less carefully.
+  - name: Alcohol, drugs and illness
+    inst:
+    - type: info
+      src: "Manual 2.22.1"
+      txt: |
+        Alcohol dulls judgment, eyesight, coordination and reaction speed. Beer, wine and spirits
+        in the usual servings hold the *same amount* of alcohol: for example 12 ounces of 5% beer,
+        5 ounces of 12% wine or 1 1/2 ounces of 80-proof spirits.
+    - type: info
+      src: "Manual 2.22.2, 2.22.3"
+      txt: |
+        Do not mix drugs with driving. Read the warning labels on legal drugs and medicines.
+        If you are too ill to drive safely, do not drive, except in an emergency to the nearest place
+        where you can stop safely.
+    exercises:
+    - type: mc
+      src: "Manual 2.22.1"
+      txt: Which drinks contain the same amount of alcohol?
+      o: ['12 ounces of 5% beer, 5 ounces of 12% wine or 1 1/2 ounces of 80-proof spirits', 'A beer, a bottle of wine and a shot', Only drinks of the same colour]
+      exp: What matters is the alcohol, not the type of drink.
+    - type: bool
+      src: "Manual 2.22.3"
+      txt: You may drive while too ill to do it safely if you are only going a short way.
+      ans: 'no'
+      exp: The only exception is an emergency drive to the nearest safe place to stop.

@@ -10,18 +10,19 @@ changes:
     type: info
     src: "this course"
     txt: |
-      This part covers three things:
+      This part has four lessons:
 
-      . The learner's permit
-      . The alcohol limit
-      . Washington's own rules
+      . Permit and licence rules
+      . Losing your CDL
+      . Hours of service
+      . Washington rules
 - op: replace
   key: licensing-order
   item:
     type: sort
     src: "this course"
-    txt: Put the licensing topics in the order you will study them.
-    ans: [The learner's permit, The alcohol limit, Washington's own rules]
+    txt: Put the licensing lessons, including Washington's own, in the order you will study them.
+    ans: [Permit and licence rules, Losing your CDL, Hours of service, Washington rules]
     exp: The rules that apply everywhere come first, then what Washington adds.
 # Washington limits renewal, so speak of the permit as first issued.
 - op: replace
@@ -37,37 +38,111 @@ changes:
     o: ['{{cdl.clp.valid_days}}', '90 days', '730 days']
     exp: Washington issues it for about half a year.
 - op: add
-  at: [Licensing, Permit and licence rules]
+  at: [Licensing]
   item:
     name: Washington rules
-    inst:
-    - type: info
-      txt: |
-        A Washington permit may be renewed only {{wa.permit.renewals}}.
-    - type: info
-      txt: |
-        On a permit, a driver with a CDL valid for the vehicle must sit beside you.
-        That person needs at least {{wa.supervisor.class_years}} of experience in
-        that class of vehicle, and {{wa.supervisor.total_years}} of driving in all.
-    - type: info
-      txt: |
-        After passing the skills test, wait {{wa.test.wait_hours}} before going
-        to a licensing office to have your licence issued.
-    exercises:
-    - type: mc
-      txt: How many times may a Washington learner's permit be renewed?
-      o: ['{{wa.permit.renewals}}', '2 times', '3 times']
-      exp: After that renewal runs out, the permit cannot be extended again.
-    - type: gap
-      txt: The driver beside a Washington permit holder needs (1) of experience in that class of vehicle and (2) of driving in all.
-      ans: ['{{wa.supervisor.class_years}}', '{{wa.supervisor.total_years}}']
-      exp: The longer figure is all driving; the shorter one is time in the class of vehicle you are learning.
-    - type: bool
-      src: "Manual 1.2.2"
-      txt: A Washington permit holder may practise on public roads alone.
-      ans: 'no'
-      exp: A qualified CDL holder must be in the seat beside you to instruct.
-    - type: mc
-      txt: In Washington, how long after passing the skills test must you wait before the licence can be issued?
-      o: ['{{wa.test.wait_hours}}', '48 hours', '72 hours']
-      exp: Passing the test does not give you the licence on the spot.
+    modules:
+    - name: Washington permit rules
+      inst:
+      - type: info
+        txt: |
+          A Washington permit may be renewed only {{wa.permit.renewals}}.
+      - type: info
+        txt: |
+          On a permit, a driver with a CDL valid for the vehicle must sit beside you.
+          That person needs at least {{wa.supervisor.class_years}} of experience in
+          that class of vehicle, and {{wa.supervisor.total_years}} of driving in all.
+      - type: info
+        txt: |
+          After passing the skills test, wait {{wa.test.wait_hours}} before going
+          to a licensing office to have your licence issued.
+      exercises:
+      - type: mc
+        txt: How many times may a Washington learner's permit be renewed?
+        o: ['{{wa.permit.renewals}}', '2 times', '3 times']
+        exp: After that renewal runs out, the permit cannot be extended again.
+      - type: gap
+        txt: The driver beside a Washington permit holder needs (1) of experience in that class of vehicle and (2) of driving in all.
+        ans: ['{{wa.supervisor.class_years}}', '{{wa.supervisor.total_years}}']
+        exp: The longer figure is all driving; the shorter one is time in the class of vehicle you are learning.
+      - type: bool
+        src: "Manual 1.2.2"
+        txt: A Washington permit holder may practise on public roads alone.
+        ans: 'no'
+        exp: A qualified CDL holder must be in the seat beside you to instruct.
+      - type: mc
+        txt: In Washington, how long after passing the skills test must you wait before the licence can be issued?
+        o: ['{{wa.test.wait_hours}}', '48 hours', '72 hours']
+        exp: Passing the test does not give you the licence on the spot.
+    - name: Washington size limits
+      inst:
+      - type: info
+        txt: |
+          A Washington vehicle, with its load, may be no more than {{wa.width.inches}} wide
+          and no more than {{wa.height.feet}} high. A single vehicle or one trailer
+          of a combination may be no more than {{wa.length.trailer_ft}} long.
+      - type: info
+        src: "Manual 1.10.4"
+        txt: |
+          Do not trust a posted bridge height without checking. Repaving or packed snow may have cut
+          the clearance, and an empty vehicle stands higher than a loaded one.
+      exercises:
+      - type: mc
+        txt: How high may a Washington vehicle be, including its load?
+        o: ['{{wa.height.feet}}', '13 feet', '15 feet']
+        exp: Emergency and utility repair vehicles are exempt, but ordinary vehicles are not.
+      - type: mc
+        txt: How long may a single vehicle, or one trailer of a combination, be in Washington?
+        o: ['{{wa.length.trailer_ft}}', '48 feet', '60 feet']
+        exp: Combinations of two trailers have their own overall limit.
+      - type: bool
+        src: "Manual 1.10.4"
+        txt: A bridge that was posted with a clearance height can be trusted without checking.
+        ans: 'no'
+        exp: Repaving or snow may have reduced the clearance since the sign was put up.
+    - name: Washington weight limits
+      inst:
+      - type: info
+        txt: |
+          One axle on its own may carry no more than {{wa.weight.single_axle}} in Washington.
+          Two axles set closer than 7 feet, called tandem axles, may carry up to {{wa.weight.tandem}}
+          between them. A whole combination may weigh no more than {{wa.weight.combination}}.
+      exercises:
+      - type: gap
+        txt: In Washington one axle may carry up to (1) , and tandem axles closer than 7 feet may carry up to (2) between them.
+        ans: ['{{wa.weight.single_axle}}', '{{wa.weight.tandem}}']
+        exp: Two axles close together share the load, so together they may carry more than one alone.
+      - type: mc
+        txt: What is the most weight allowed for a combination of vehicles in Washington?
+        o: ['{{wa.weight.combination}}', '60,000 pounds', '100,000 pounds']
+        exp: This is the limit for the whole combination, whatever the number of axles.
+    - name: Washington speed and lane rules
+      inst:
+      - type: info
+        txt: |
+          Unless a lower limit is posted, trucks and buses may go no faster than
+          {{wa.speed.interstate}} on interstate and state highways, {{wa.speed.county}} on county roads
+          and {{wa.speed.city}} on city and town streets.
+      - type: info
+        txt: |
+          In a heavy vehicle, keep to the right lane except to pass or to prepare for a left turn.
+          If {{wa.slow.vehicles}} are delayed behind you on a two-lane highway and cannot pass, pull off at the first safe
+          turnout.
+      exercises:
+      - type: mc
+        txt: What is the top speed for a Washington truck on a county road, unless posted lower?
+        o: ['{{wa.speed.county}}', '45 mph', '55 mph']
+        exp: County roads have a lower limit than interstate highways.
+      - type: gap
+        txt: A Washington truck may go (1) on a state highway and (2) on a city street, unless posted lower.
+        ans: ['{{wa.speed.interstate}}', '{{wa.speed.city}}']
+        exp: Lower limits that are posted always take priority.
+      - type: mc
+        txt: How many delayed vehicles behind you oblige you to pull off at the first safe turnout?
+        o: ['{{wa.slow.vehicles}}', '2 vehicles', '10 vehicles']
+        exp: A line of delayed traffic is a hazard, so a slow vehicle must let it pass.
+      - type: bool
+        src: "Manual 1.10.9"
+        txt: A heavy vehicle in Washington should keep to the right lane except to pass or turn left.
+        ans: 'yes'
+        exp: Slower, heavier traffic belongs in the right lane.

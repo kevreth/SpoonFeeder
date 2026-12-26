@@ -14,6 +14,8 @@ describe('renderValue', () => {
   it.each([
     [{ type: 'number', unit: 'psi' }, 3, '3 psi'],
     [{ type: 'number' }, 1997, '1997'],
+    [{ type: 'number', unit: 'pounds' }, 80000, '80,000 pounds'],
+    [{ type: 'number', unit: 'feet' }, 53, '53 feet'],
     [{ type: 'range', unit: 'psi' }, [20, 45], '20 to 45 psi'],
     [{ type: 'yesno' }, false, 'no'],
     [{ type: 'choice' }, 'L', 'L'],

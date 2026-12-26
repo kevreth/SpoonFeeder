@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200" font-family="sans-serif" font-size="13" text-anchor="middle">
+  <title>Perception, reaction and braking add up to the total stopping distance</title>
+  <rect width="300" height="200" fill="#ffffff"/>
+  <g stroke="#0d47a1" stroke-width="2">
+    <rect x="15" y="70" width="92" height="42" fill="#bbdefb"/>
+    <rect x="107" y="70" width="39" height="42" fill="#ffe0b2"/>
+    <rect x="146" y="70" width="139" height="42" fill="#c8e6c9"/>
+  </g>
+  <g fill="#000000">
+    <text x="61" y="55" font-weight="bold">See</text>
+    <text x="126" y="55" font-weight="bold">Act</text>
+    <text x="215" y="55" font-weight="bold">Slow</text>
+    <text x="61" y="96">Perception</text>
+    <text x="126" y="132">Reaction</text>
+    <text x="215" y="96">Braking</text>
+    <text x="150" y="182" font-weight="bold">Total stopping distance</text>
+  </g>
+  <g fill="none" stroke="#000000" stroke-width="2">
+    <path d="M15 150h270M15 144v12M285 144v12"/>
+  </g>
+</svg>

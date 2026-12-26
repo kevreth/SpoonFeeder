@@ -1,0 +1,648 @@
+# One unit of the shared CDL material (PRD-025, PRD-027). Values come from facts:
+# {{id}} or {{id wrong=N}}. `key` lets a state replace or remove a slide; `src` names
+# the manual section or regulation behind a slide that uses no fact. Neither reaches
+# course.yml. Every answer is taught before it is asked and explained after (PRD-029).
+# Stage 1 of PRD-027: general knowledge. Safe-driving advice that every state teaches
+# is shared text with a src, not a fact.
+name: Driving safely
+lessons:
+- name: Inspecting your vehicle
+  modules:
+  - name: Driving safely overview
+    inst:
+    - type: info
+      src: "this course"
+      txt: |
+        This part has four lessons:
+
+        . Inspecting your vehicle
+        . Basic control
+        . Seeing and communicating
+        . Speed and space
+    exercises:
+    - type: sort
+      src: "this course"
+      txt: Put the lessons of the driving safely part in the order you will study them.
+      ans: [Inspecting your vehicle, Basic control, Seeing and communicating, Speed and space]
+      exp: You check the vehicle first, then learn to control it, to watch and signal, and finally to match speed to the road.
+    - type: mc
+      src: "this course"
+      txt: Which lesson covers mirrors and turn signals?
+      o: [Seeing and communicating, Basic control, Speed and space]
+      exp: Mirrors are for seeing, and signals are how you communicate.
+  - name: Why and when to inspect
+    inst:
+    - type: info
+      src: "Manual 2.1.1; 49 CFR 396.13"
+      txt: |
+        Above all, you inspect for safety: your own and everyone else's on the road.
+        A defect found early can save you a breakdown or a crash.
+
+        The law makes the driver responsible for inspecting. Inspectors may check as well,
+        and a vehicle they judge unsafe is taken *out of service* until it is repaired.
+    - type: info
+      src: "Manual 2.1.2, 2.1.6, 2.1.7"
+      txt: |
+        You inspect at three points in a trip:
+
+        . Before the trip
+        . During the trip
+        . After the trip
+
+        Before the trip you do the full walk-around and cab check. During the trip
+        you watch the gauges and check key parts whenever you stop. After the trip
+        you report any problem you found, so the carrier can have it repaired.
+    exercises:
+    - type: mc
+      src: "Manual 2.1.1"
+      txt: Which reason for inspecting a vehicle matters most?
+      o: [Safety, Saving fuel, Passing the skills test]
+      exp: Fuel and tests come second. A defect that causes a crash can hurt you and other people.
+    - type: mc
+      src: "Manual 2.1.1"
+      txt: An inspector judges your vehicle unsafe. What happens to it?
+      o: [Out of service until it is repaired, A warning and a fine, Nothing until the next inspection]
+      exp: Taking it out of service keeps an unsafe vehicle off the road until it is repaired.
+    - type: sort
+      src: "Manual 2.1.2"
+      txt: Put the three inspection points of a trip in order.
+      ans: [Before the trip, During the trip, After the trip]
+      exp: The report at the end is what lets the carrier repair problems before the next trip.
+    - type: bool
+      src: "Manual 2.1.1"
+      txt: A driver may skip the inspection because inspectors also check vehicles.
+      ans: 'no'
+      exp: The law puts the duty on the driver. Inspectors are an extra check, not a replacement.
+  - name: The seven-step method
+    inst:
+    - type: info
+      src: "Manual 2.1.5"
+      txt: |
+        Inspect the same way every time, so that you learn the steps
+        and are less likely to forget one. The seven-step method runs:
+
+        . Vehicle overview
+        . Engine compartment
+        . Start the engine and check the cab
+        . Turn off the engine and check lights
+        . Walk-around inspection
+        . Check signal lights
+        . Start the engine and test the brakes
+    - type: info
+      src: "Manual 2.1.4"
+      txt: |
+        In the skills test you must touch and name each item you inspect
+        and tell the examiner what you check and why.
+    exercises:
+    - type: sort
+      src: "Manual 2.1.5"
+      txt: Put these steps of the seven-step inspection in order.
+      ans: [Vehicle overview, Engine compartment, Walk-around inspection, Check signal lights, Start the engine and test the brakes]
+      exp: The engine and cab come first, the walk-around next, and the brake test is last because it needs the vehicle moving.
+    - type: mc
+      src: "Manual 2.1.5"
+      txt: Why inspect in the same order every time?
+      o: [You learn the steps and are less likely to forget one, The examiner marks you down for changing order, It is faster than checking only what looks wrong]
+      exp: A habit of order is what stops a step slipping through unnoticed.
+    - type: bool
+      src: "Manual 2.1.4"
+      txt: In the skills test you may inspect in silence, if you do it all.
+      ans: 'no'
+      exp: You must name each item and explain what you look for and why.
+  - name: Tires, wheels and brakes
+    inst:
+    - type: info
+      src: "Manual 2.1.3; 49 CFR 393.75"
+      txt: |
+        Front tires need tread at least *4/32 inch* deep in each major groove, and all other tires
+        *2/32 inch*. Cord or fabric must not be visible in the tread or the sidewall.
+    - type: info
+      src: "Manual 2.1.3"
+      txt: |
+        Also look for:
+
+        * wrong air pressure, cuts, bulges and tread separation
+        * dual tires that touch each other
+        * a mix of radial and bias-ply tires on one vehicle
+        * rust streaks around wheel nuts, which suggest loose nuts
+        * brake shoes or pads soiled with oil, grease or brake fluid
+        * cracked brake drums
+    exercises:
+    - type: gap
+      src: "Manual 2.1.3; 49 CFR 393.75"
+      txt: Tread must be at least (1) deep on front tires and at least (2) deep on all the others.
+      ans: [4/32 inch, 2/32 inch]
+      exp: The front tires steer the vehicle, so they carry the larger minimum.
+    - type: mc
+      src: "Manual 2.1.3"
+      txt: What do rust streaks around the wheel nuts suggest?
+      o: [Loose nuts, Worn tread, Low tire pressure]
+      exp: Nuts that move leave a rust trail, so check their tightness.
+    - type: bool
+      src: "Manual 2.1.3"
+      txt: A vehicle may run radial tires on some wheels and bias-ply tires on others.
+      ans: 'no'
+      exp: Mixing the two types is listed as a tire defect.
+  - name: Steering, suspension and exhaust
+    inst:
+    - type: info
+      src: "Manual 2.1.3"
+      txt: |
+        Steering wheel *play* is free movement before the wheels respond. *More than 10 degrees* of it makes a
+        vehicle hard to steer. That is about 2 inches of travel at the edge of a 20-inch wheel.
+        Also look for missing nuts, bolts or cotter keys, and for bent, loose or broken steering parts.
+    - type: info
+      src: "Manual 2.1.3"
+      txt: |
+        The *suspension* holds up the vehicle and keeps its axles in place, so look for
+        cracked spring hangers, broken or shifted leaves, leaking shock absorbers
+        and damaged air suspension.
+
+        A broken *exhaust* system is dangerous: it can let poison fumes into the cab. So look
+        for loose, broken or leaking parts, and parts rubbing on fuel lines or tires.
+    exercises:
+    - type: mc
+      src: "Manual 2.1.3"
+      txt: How much free movement in the steering wheel can make a vehicle hard to steer?
+      o: [More than 10 degrees, More than 1 degree, More than 45 degrees]
+      exp: About 2 inches of travel at the edge of a 20-inch wheel is too much.
+    - type: mc
+      src: "Manual 2.1.3"
+      txt: Why does a broken exhaust system matter?
+      o: [It can let poison fumes into the cab, It makes the brakes lock, It wears the tires faster]
+      exp: Fumes are the danger, which is why leaks and loose parts must be found and fixed.
+  - name: Emergency equipment
+    inst:
+    - type: info
+      src: "Manual 2.1.3, 2.1.5; 49 CFR 393.95"
+      txt: |
+        A vehicle must carry:
+
+        * a fire extinguisher that is charged and of the right rating
+        * spare fuses for the electrical system, unless it uses circuit breakers instead
+        * *warning devices* for when you are stopped: either 3 red reflective triangles,
+          or 6 fusees or more, or 3 liquid-burning flares
+    exercises:
+    - type: mc
+      src: "Manual 2.1.3"
+      txt: How many warning triangles must a vehicle carry?
+      o: [Three, One, Six]
+      exp: Three triangles are enough to mark the vehicle on the road ahead and behind.
+    - type: mc
+      src: "Manual 2.1.5"
+      txt: Which item may a vehicle with circuit breakers do without?
+      o: [Spare fuses, A fire extinguisher, Warning devices]
+      exp: Breakers are reset, not replaced, so spare fuses are not needed.
+  - name: Brake tests before you drive
+    inst:
+    - type: info
+      src: "Manual 2.1.5"
+      txt: |
+        Test the *parking brake* with your belt fastened: set it, then gently pull forward
+        in a low gear. A parking brake that cannot hold the vehicle is faulty.
+    - type: info
+      src: "Manual 2.1.5"
+      txt: |
+        Test the *service brakes* by driving at about 5 mph and pushing the pedal firmly.
+        Pulling to one side, an odd pedal feel or a delayed stop can mean trouble.
+
+        With hydraulic brakes, pump the pedal three times, then press firmly and keep pressing
+        for 5 seconds. The pedal must stay where it is.
+    exercises:
+    - type: gap
+      src: "Manual 2.1.5"
+      txt: Test the service brakes by driving at about (1) and pushing the pedal firmly, and watch for pulling to one (2) .
+      ans: [5 mph, side]
+      exp: A low speed is safe if the brakes are bad, and pulling to one side points to a brake fault.
+    - type: mc
+      src: "Manual 2.1.5"
+      txt: How do you test the parking brake?
+      o: ['Set it, then gently pull forward in a low gear', Release it on a hill and wait, Set it and listen for air]
+      exp: If the vehicle stays put against gentle power, the brake holds.
+    - type: bool
+      src: "Manual 2.1.5"
+      txt: A hydraulic brake pedal that slowly sinks when held down is normal.
+      ans: 'no'
+      exp: The pedal must stay put, so a sinking pedal suggests a leak.
+  - name: Inspecting during and after the trip
+    inst:
+    - type: info
+      src: "Manual 2.1.6; 49 CFR 392.9"
+      txt: |
+        On the road, glance often at the gauges, mirrors, tires, lights and cargo. When you stop,
+        check the tires, wheels, brakes, lights, trailer connections and cargo securement.
+        Use all your senses: anything that looks, sounds, smells or feels wrong deserves a look.
+    - type: info
+      src: "Manual 2.1.6; 49 CFR 392.9"
+      txt: |
+        Truck drivers must check the cargo securement within the first
+        *50 miles*, and again every *150 miles* or *3 hours*, whichever comes first.
+    exercises:
+    - type: gap
+      src: "Manual 2.1.6; 49 CFR 392.9"
+      txt: Check cargo securement within the first (1) of a trip and then every (2) or 3 hours.
+      ans: [50 miles, 150 miles]
+      exp: Loads settle early, so the first check comes soon, and later checks come at regular intervals.
+    - type: mc
+      src: "Manual 2.1.6"
+      txt: Which of these should you check whenever you stop during a trip?
+      o: [Tires, wheels and brakes, The paint, The radio]
+      exp: Those are the parts whose failure on the road is dangerous.
+- name: Basic control
+  modules:
+  - name: Accelerating and stopping
+    inst:
+    - type: info
+      src: "Manual 2.2.1, 2.2.3"
+      txt: |
+        Do not roll back when you start. With a manual transmission, ease the clutch out
+        part of the way before you lift your foot from the brake, or use the parking brake
+        and release it only when the engine is pulling enough to hold the vehicle.
+
+        Speed up smoothly. Rough acceleration can damage the vehicle and a trailer coupling.
+    - type: info
+      src: "Manual 2.2.1, 2.2.3"
+      txt: |
+        On a slippery surface, accelerate very gently. Wheelspin means you should ease
+        off the accelerator.
+
+        Press the brake pedal down gradually, so that you stop smoothly and safely.
+    exercises:
+    - type: mc
+      src: "Manual 2.2.1"
+      txt: The drive wheels begin to spin as you accelerate. What should you do?
+      o: [Ease off the accelerator, Press the accelerator harder, Brake hard]
+      exp: Less power lets the tires grip again, and more power would make the spin worse.
+    - type: bool
+      src: "Manual 2.2.1"
+      txt: Rough acceleration can damage a trailer coupling.
+      ans: 'yes'
+      exp: Jerking the vehicle forward puts a sudden strain on the coupling.
+    - type: mc
+      src: "Manual 2.2.3"
+      txt: How should you push the brake pedal to stop?
+      o: [Gradually, Suddenly, In short jabs]
+      exp: Controlled pressure gives a smooth, safe stop.
+  - name: Backing safely
+    inst:
+    - type: info
+      src: "Manual 2.2.4"
+      txt: |
+        Backing is risky because some of what is behind you is out of sight.
+        Avoid it when you can, and park so that you can drive forward when you leave.
+    - type: info
+      src: "Manual 2.2.4"
+      txt: |
+        When you must back:
+
+        . Look at your path, and get out and walk around if unsure
+        . Check the mirrors on each side
+        . Go slowly, in the lowest reverse gear
+        . Steer your path toward the driver's side
+        . Use a helper, and agree a signal for stop first
+    exercises:
+    - type: mc
+      src: "Manual 2.2.4"
+      txt: Which side should you steer your backing path toward when you have a choice?
+      o: [The driver's side, The passenger side, "Either side, it makes no difference"]
+      exp: From the driver's seat your side window shows you the back of the vehicle. Backing the other way is much riskier, because you see less.
+    - type: sort
+      src: "Manual 2.2.4"
+      txt: Put these backing steps in order.
+      ans: [Look at your path, Check the mirrors on each side, Go slowly, Steer your path toward the driver's side]
+      exp: You prepare and look first, then move slowly and turn the way that lets you see.
+    - type: bool
+      src: "Manual 2.2.4"
+      txt: Before backing with a helper, you should agree a hand signal for stop.
+      ans: 'yes'
+      exp: Helper and driver must understand each other, and stop is the signal that matters most.
+  - name: Shifting gears
+    inst:
+    - type: info
+      src: "Manual 2.3.1"
+      txt: |
+        Most heavy vehicles with unsynchronized manual transmissions need
+        *double clutching*. A synchronized one does not.
+
+        To shift up:
+
+        . Lift off the accelerator, press the clutch and move to neutral in one motion
+        . Let the clutch out
+        . Wait while the engine and gears slow to the speed the next gear needs
+        . Press the clutch and move into the higher gear together
+        . Let the clutch out as you press the accelerator
+    - type: info
+      src: "Manual 2.3.1"
+      txt: |
+        You can tell when to shift from engine speed and road speed. Engine speed is read on the
+        tachometer, and road speed on the speedometer. Learn the range for your vehicle.
+
+        Downshift before starting down a hill, and before entering a curve.
+    exercises:
+    - type: mc
+      src: "Manual 2.3.1"
+      txt: Which transmission does not need double clutching?
+      o: [A synchronized one, An unsynchronized one, Any with more than five gears]
+      exp: Synchronizers match the gear speeds for you.
+    - type: mc
+      src: "Manual 2.3.1"
+      txt: Which two things can tell you when to shift gears?
+      o: [Engine speed and road speed, Fuel level and tire pressure, Mirrors and gauges]
+      exp: Use the tachometer for engine speed or the speedometer for road speed.
+    - type: bool
+      src: "Manual 2.3.1"
+      txt: You should downshift before you start down a hill.
+      ans: 'yes'
+      exp: Engine braking holds your speed so that you need not use the brakes hard.
+  - name: Retarders and automatic transmissions
+    inst:
+    - type: info
+      src: "Manual 2.3.3, 2.3.4"
+      txt: |
+        With an automatic transmission, select a low range to get more engine
+        braking going down a grade.
+
+        A *retarder* helps slow the vehicle and saves the brakes. When your drive
+        wheels have poor traction, a retarder may make them skid, so turn it
+        *off* on wet, icy or snowy roads.
+    exercises:
+    - type: mc
+      src: "Manual 2.3.4"
+      txt: When should you turn a retarder off?
+      o: ['On wet, icy or snowy roads', When going downhill, When the engine is cold]
+      exp: A retarder brakes only the drive wheels, which can skid where traction is poor.
+    - type: bool
+      src: "Manual 2.3.4"
+      txt: A retarder keeps the vehicle from skidding on slippery roads.
+      ans: 'no'
+      exp: On slippery roads it can cause the drive wheels to skid.
+- name: Seeing and communicating
+  modules:
+  - name: Looking ahead
+    inst:
+    - type: info
+      src: "Manual 2.4.1"
+      txt: |
+        Skilled drivers watch the road at least *12 to 15 seconds* in front, which is the distance you
+        will cover in that time. At low speed it is about a block, and at highway
+        speed about a quarter of a mile.
+
+        Look for vehicles coming onto the road, into your lane or turning, and watch
+        for brake lights from slowing vehicles.
+    exercises:
+    - type: mc
+      src: "Manual 2.4.1"
+      txt: How far ahead should a good driver look?
+      o: [At least 12 to 15 seconds, About 2 seconds, About 30 seconds]
+      exp: That gives time to change speed or lane before there is a problem.
+    - type: bool
+      src: "Manual 2.4.1"
+      txt: At highway speed, 12 to 15 seconds ahead is about a quarter of a mile.
+      ans: 'yes'
+      exp: At low speed the same time is only about a block.
+  - name: Using mirrors
+    inst:
+    - type: info
+      src: "Manual 2.4.2"
+      txt: |
+        Check each mirror before a trip, with the trailer straight, so that it shows part
+        of your own vehicle. That gives you a reference point.
+
+        Check mirrors regularly and quickly, glancing alternately at the mirrors and the road.
+        Mirrors leave *blind spots*.
+    - type: info
+      src: "Manual 2.4.2"
+      txt: |
+        Curved *convex* mirrors show a wider area, but things in them look smaller
+        and farther away than they are.
+
+        For a lane change, check your mirrors before, after you signal, right after you
+        start the change, and after you finish.
+    exercises:
+    - type: mc
+      src: "Manual 2.4.2"
+      txt: How do objects look in a convex mirror?
+      o: [Smaller and farther away than they are, Larger and closer than they are, Exactly as in a flat mirror]
+      exp: The wider view costs you the true size and distance.
+    - type: mc
+      src: "Manual 2.4.2"
+      txt: What should each mirror show when you adjust it?
+      o: [Part of your own vehicle, Only the road behind, The cargo]
+      exp: A part of your vehicle is a fixed reference for judging where other images are.
+    - type: bool
+      src: "Manual 2.4.2"
+      txt: Mirrors show everything beside and behind a large vehicle.
+      ans: 'no'
+      exp: Blind spots remain, so you must also check around you in other ways.
+  - name: Signaling
+    inst:
+    - type: info
+      src: "Manual 2.5.1"
+      txt: |
+        Three rules for turn signals:
+
+        . Signal early, long before you reach the turn
+        . Signal continuously, because you need both hands on the wheel
+        . Cancel the signal once the turn is done
+
+        Put the signal on before a lane change, and change lanes slowly and smoothly.
+    - type: info
+      src: "Manual 2.5.1"
+      txt: |
+        To warn drivers behind that you are slowing, tap the brake pedal lightly to
+        flash the brake lights, and use the four-way flashers when you drive very
+        slowly or are stopped.
+
+        Do not signal other drivers that it is safe to pass. If you are wrong, you could be blamed.
+    exercises:
+    - type: mc
+      src: "Manual 2.5.1"
+      txt: When should a turn signal go on?
+      o: [Long before you reach the turn, At the moment you turn, After you start turning]
+      exp: Early signals keep others from trying to pass you.
+    - type: sort
+      src: "Manual 2.5.1"
+      txt: Put the three turn signal rules in order.
+      ans: [Signal early, Signal continuously, Cancel the signal]
+      exp: You start the signal, keep it on through the turn, and switch it off afterward.
+    - type: bool
+      src: "Manual 2.5.1"
+      txt: It helps other drivers if you signal when it is safe for them to pass you.
+      ans: 'no'
+      exp: You may be wrong, and you could be blamed for the crash.
+  - name: Warning devices when stopped
+    inst:
+    - type: info
+      src: "Manual 2.5.2; 49 CFR 392.22"
+      txt: |
+        image::../cdl.common/images/warning-devices.svg[Warning triangles at 10 and 100 and 200 feet behind a stopped vehicle]
+
+        If you have to stop on the roadway or its shoulder, switch on the four-way
+        flashers and put out your warning devices within *10 minutes*.
+
+        On a one-way or divided highway, put them at 10, 100 and 200 feet in the
+        direction traffic is coming from.
+    - type: info
+      src: "Manual 2.5.2; 49 CFR 392.22"
+      txt: |
+        On a two-lane road, put one close to a front or rear corner of the vehicle, and others
+        100 feet ahead of it and 100 feet behind it.
+
+        If a hill or curve hides you, back up the rear device so that traffic sees it
+        from 500 feet away. Hold the triangles between yourself and the traffic as you
+        carry them.
+    exercises:
+    - type: gap
+      src: "Manual 2.5.2; 49 CFR 392.22"
+      txt: On a divided highway, place warning devices at 10 feet, (1) and (2) toward approaching traffic.
+      ans: [100 feet, 200 feet]
+      exp: The first goes close to the vehicle, the others farther along to give approaching drivers time.
+    - type: mc
+      src: "Manual 2.5.2; 49 CFR 392.22"
+      txt: Within how long must you put out warning devices after stopping on a road?
+      o: [10 minutes, 1 hour, 30 minutes]
+      exp: A stopped vehicle is a hazard to others, so the devices go out quickly.
+    - type: bool
+      src: "Manual 2.5.2"
+      txt: The vehicle's taillights are enough warning for traffic when you are stopped on the shoulder.
+      ans: 'no'
+      exp: Drivers have hit parked vehicles because they thought the lights were moving.
+- name: Speed and space
+  modules:
+  - name: Stopping distance
+    inst:
+    - type: info
+      src: "Manual 2.6.1"
+      txt: |
+        image::../cdl.common/images/stopping-distance.svg[Perception and reaction and braking add up to the total stopping distance]
+
+        Total stopping distance is the sum of three distances:
+
+        . Perception distance
+        . Reaction distance
+        . Braking distance
+
+        At 55 mph, in ideal conditions, an alert driver travels about 142 feet while
+        perceiving, 61 feet while reacting, and 216 feet while braking, which makes
+        a minimum of 419 feet.
+    - type: info
+      src: "Manual 2.6.1"
+      txt: |
+        Stopping distance grows faster than speed. Double the speed and the braking
+        distance is *4 times* longer. Triple it and it is *9 times* longer.
+
+        An empty truck needs a *longer* stopping distance than a loaded one,
+        because its brakes and suspension are built for a full load.
+    exercises:
+    - type: sort
+      src: "Manual 2.6.1"
+      txt: Put the three parts of stopping distance in the order they happen.
+      ans: [Perception distance, Reaction distance, Braking distance]
+      exp: You see the hazard, then you act, and only then do the brakes slow you.
+    - type: mc
+      src: "Manual 2.6.1"
+      txt: By how much does braking distance grow if you double your speed?
+      o: [4 times, 2 times, 9 times]
+      exp: Distance rises with the square of speed, so twice as fast is four times as far.
+    - type: bool
+      src: "Manual 2.6.1"
+      txt: An empty truck stops in a shorter distance than a loaded one.
+      ans: 'no'
+      exp: Heavy-vehicle brakes and suspension work best fully loaded, so an empty truck needs more distance.
+  - name: Slippery roads
+    inst:
+    - type: info
+      src: "Manual 2.6.2"
+      txt: |
+        Wet roads can double stopping distance, so reduce speed by about *one-third*,
+        for example from 55 to about 35 mph.
+
+        Signs of ice: shaded areas stay icy longest, and bridges freeze before the road.
+        *Black ice* is a thin clear layer that makes the road look wet when the
+        temperature is below freezing.
+    - type: info
+      src: "Manual 2.6.2"
+      txt: |
+        The first rain after dry weather mixes with oil on the road and makes it very slippery.
+
+        In *hydroplaning* the tires lose contact with the road, like water skiing. Release the
+        accelerator and push in the clutch, and do not use the brakes. It can happen
+        at speeds as low as 30 mph.
+    exercises:
+    - type: mc
+      src: "Manual 2.6.2"
+      txt: By how much should you reduce speed on a wet road?
+      o: [About one-third, About a tenth, Half]
+      exp: The extra stopping distance on a wet road has to be paid for with speed.
+    - type: mc
+      src: "Manual 2.6.2"
+      txt: What is black ice?
+      o: [A thin clear layer that makes the road look wet, Ice that is dark with dirt, Snow packed hard]
+      exp: You can see the road beneath it, which is why it surprises drivers.
+    - type: mc
+      src: "Manual 2.6.2"
+      txt: Your vehicle is hydroplaning. What should you do?
+      o: [Release the accelerator and push in the clutch, Brake hard, Steer sharply]
+      exp: Braking can lock the wheels. Let them turn freely to regain traction.
+    - type: bool
+      src: "Manual 2.6.2"
+      txt: Bridges freeze before the rest of the road.
+      ans: 'yes'
+      exp: Cold air reaches a bridge from above and below.
+  - name: Curves, downgrades and work zones
+    inst:
+    - type: info
+      src: "Manual 2.6.3, 2.6.6"
+      txt: |
+        Slow to a safe speed before the curve, because braking in a curve can lock the
+        wheels. Too fast, and the tires may lose grip or the vehicle may roll over.
+
+        On a downgrade, let the *braking effect of the engine* do most of the work of holding your speed.
+        Choose a speed that suits the weight, the grade, the road and the weather.
+    - type: info
+      src: "Manual 2.6.4, 2.6.7"
+      txt: |
+        Your stopping distance must never be longer than the stretch of road you can see.
+        At night with low beams, slow down.
+
+        In a work zone, keep to the posted limit. Speed is the top cause of injury and death there.
+    exercises:
+    - type: mc
+      src: "Manual 2.6.3"
+      txt: When should you slow down for a curve?
+      o: [Before the curve, In the middle of it, After you leave it]
+      exp: Braking inside the curve makes a skid more likely.
+    - type: mc
+      src: "Manual 2.6.6"
+      txt: What should be your main way to control speed on a downgrade?
+      o: [The braking effect of the engine, The service brakes alone, Coasting in neutral]
+      exp: The brakes can overheat and fade, so keep them for the rest.
+    - type: bool
+      src: "Manual 2.6.4"
+      txt: Your stopping distance should never be longer than the stretch of road you can see.
+      ans: 'yes'
+      exp: Fog, rain and darkness shorten how far you can see, so they call for lower speed.
+  - name: Following distance
+    inst:
+    - type: info
+      src: "Manual 2.7.1"
+      txt: |
+        Below 40 mph, count *one second for every 10 feet* your vehicle is long.
+        Above 40 mph, add *one more second*. A 40-foot vehicle needs 4 seconds
+        at low speed, and 5 seconds above 40 mph.
+    - type: info
+      src: "Manual 2.7.1"
+      txt: |
+        To check, note when the vehicle ahead passes a landmark, then count the seconds
+        out loud until you reach the same spot. If you are too close, drop back and count again.
+    exercises:
+    - type: gap
+      src: "Manual 2.7.1"
+      txt: Below 40 mph, count (1) for every 10 feet of vehicle length, and add (2) above 40 mph.
+      ans: [one second, one more second]
+      exp: Faster speeds cover more ground each second, so the gap needs one extra second.
+    - type: mc
+      src: "Manual 2.7.1"
+      txt: How many seconds of following distance does a 40-foot vehicle need at speeds above 40 mph?
+      o: [5 seconds, 4 seconds, 2 seconds]
+      exp: Four seconds for the length of the vehicle, and one more because of the speed.

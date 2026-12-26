@@ -16,6 +16,46 @@ own:
     statement: Years of driving experience needed to supervise a permit holder
     type: number
     unit: years
+  wa.length.trailer_ft:
+    statement: Longest a single vehicle or one trailer of a combination may be, with or without load
+    type: number
+    unit: feet
+  wa.width.inches:
+    statement: Widest a vehicle may be, with its load
+    type: number
+    unit: inches
+  wa.height.feet:
+    statement: Tallest a vehicle may be, with its load
+    type: number
+    unit: feet
+  wa.weight.single_axle:
+    statement: Most weight one axle may carry by itself
+    type: number
+    unit: pounds
+  wa.weight.tandem:
+    statement: Most weight a pair of axles set closer than 7 feet may carry together
+    type: number
+    unit: pounds
+  wa.weight.combination:
+    statement: Most weight allowed for any combination of vehicles
+    type: number
+    unit: pounds
+  wa.speed.interstate:
+    statement: Top speed for trucks and buses on interstate and state highways, unless posted lower
+    type: number
+    unit: mph
+  wa.speed.county:
+    statement: Top speed for trucks and buses on county roads, unless posted lower
+    type: number
+    unit: mph
+  wa.speed.city:
+    statement: Top speed for trucks and buses on city and town streets, unless posted lower
+    type: number
+    unit: mph
+  wa.slow.vehicles:
+    statement: Delayed vehicles behind a slow vehicle on a two-lane highway that oblige it to pull off
+    type: number
+    unit: vehicles
 facts:
   cdl.age.permit: { status: same, source: "Manual 1.1.2", checked: 2026-12-14 }
   cdl.clp.wait_days: { status: same, source: "Manual 1.2.1", checked: 2026-12-14 }
@@ -25,3 +65,13 @@ facts:
   wa.test.wait_hours: { status: differs, value: 24, source: "Manual 1.3.2", checked: 2026-12-14 }
   wa.supervisor.class_years: { status: differs, value: 2, source: "Manual 1.2.2", checked: 2026-12-14 }
   wa.supervisor.total_years: { status: differs, value: 5, source: "Manual 1.2.2", checked: 2026-12-14 }
+  wa.length.trailer_ft: { status: differs, value: 53, source: "Manual 1.10.1", checked: 2026-12-26 }
+  wa.width.inches: { status: differs, value: 102, source: "Manual 1.10.3", note: "Same as the federal width", checked: 2026-12-26 }
+  wa.height.feet: { status: differs, value: 14, source: "Manual 1.10.4", checked: 2026-12-26 }
+  wa.weight.single_axle: { status: differs, value: 20000, source: "Manual 1.10.5", checked: 2026-12-26 }
+  wa.weight.tandem: { status: differs, value: 34000, source: "Manual 1.10.5", checked: 2026-12-26 }
+  wa.weight.combination: { status: differs, value: 80000, source: "Manual 1.10.5", checked: 2026-12-26 }
+  wa.speed.interstate: { status: differs, value: 60, source: "Manual 1.10.8", checked: 2026-12-26 }
+  wa.speed.county: { status: differs, value: 50, source: "Manual 1.10.8", checked: 2026-12-26 }
+  wa.speed.city: { status: differs, value: 25, source: "Manual 1.10.8", checked: 2026-12-26 }
+  wa.slow.vehicles: { status: differs, value: 5, source: "Manual 1.10.11", checked: 2026-12-26 }

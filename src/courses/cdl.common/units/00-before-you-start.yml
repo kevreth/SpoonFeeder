@@ -21,10 +21,13 @@ lessons:
     - type: info
       src: "this course"
       txt: |
-        The course has two parts.
+        The course has five parts.
 
+        * *Licensing*: permits and tests, how a CDL is lost, and hours of service.
+        * *Driving safely*: inspecting, controlling and signaling, and speed and space.
+        * *Hazards and conditions*: hazards, weather, crossings, mountains and emergencies.
+        * *Cargo*: weight, balance and securing the load.
         * *Air brakes*: the system, its warnings, how to check it, and stopping.
-        * *Licensing*: the learner's permit and the alcohol limit.
     exercises:
     - type: mc
       src: "this course"
@@ -36,3 +39,8 @@ lessons:
       txt: Which part of this course covers the learner's permit?
       o: [Licensing, Air brakes]
       exp: Permits, like other rules about who may drive, come under licensing.
+    - type: sort
+      src: "this course"
+      txt: Put the five parts of this course in the order you will study them.
+      ans: [Licensing, Driving safely, Hazards and conditions, Cargo, Air brakes]
+      exp: You learn the rules and the driving first, then the cargo, and last the air brakes that many vehicles need.

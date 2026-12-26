@@ -185,7 +185,7 @@ lessons:
     - type: info
       src: "Manual 5.3.3"
       txt: |
-        If pressure builds too slowly, get it fixed before driving.
+        If pressure builds too slowly, have it repaired before driving.
     exercises:
     - type: mc
       txt: With the engine up to speed, how long may a dual system take to gain pressure from 85 to 100 psi?
@@ -195,7 +195,7 @@ lessons:
       src: "Manual 5.3.3"
       txt: Your air pressure builds much more slowly than the maker allows. What should you do?
       o:
-      - Get it fixed before driving
+      - Have it repaired before driving
       - Drive gently and watch the gauge
       - Drain the tanks and set off
       exp: On the road, pressure could drop far enough to force an emergency stop.
