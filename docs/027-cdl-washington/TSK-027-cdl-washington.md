@@ -24,8 +24,8 @@ status: "In Progress"
 
 ## Validation
 
-- [ ] **T-090** `make` passes
-- [ ] **T-091** `yarn validate:courses` and `make cdl-copycheck` report nothing
-- [ ] **T-092** E2E completes every unit
+- [x] **T-090** `make` passes
+- [x] **T-091** `yarn validate:courses` and `make cdl-copycheck` report nothing
+- [x] **T-092** E2E completes every unit
 - [ ] **T-093** Owner decides how learners open the course
 - [ ] **T-094** `make pipeline` from `/workspace`; no open SpoonFeeder issues

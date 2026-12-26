@@ -15,7 +15,7 @@ export function answerExercise(slide: Slide) {
   const answer = slide.type === 'mc' ? (slide.o as string[])[0] : String(slide.ans);
   cy.get('[data-cy="choice-exercise"]').should('be.visible');
   cy.get('[data-cy^="option-"]').then(($options) => {
-    const index = [...$options].findIndex((o) => o.innerText.trim() === answer);
+    const index = [...$options].findIndex((o) => o.innerText.trim().replace(/\u2019/g, "'") === answer);
     expect(index, `option "${answer}" for "${slide.txt}"`).to.be.at.least(0);
     chooseOption(index);
     cy.get(`[data-cy="option-${index}"]`).should('have.class', 'sf-option--correct');

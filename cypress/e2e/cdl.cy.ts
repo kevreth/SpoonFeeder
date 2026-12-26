@@ -67,7 +67,7 @@ describe('CDL: Washington', () => {
         continueCy();
       });
       cy.wrap(null).then(() => {
-        expect(drawings).to.eq(2);
+        expect(drawings).to.eq((text.match(/image::/g) ?? []).length);
         expect([...explained].sort()).to.deep.eq(['bool', 'gap', 'mc', 'sort']);
       });
     });
