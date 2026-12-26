@@ -146,3 +146,35 @@ changes:
         txt: A heavy vehicle in Washington should keep to the right lane except to pass or turn left.
         ans: 'yes'
         exp: Slower, heavier traffic belongs in the right lane.
+- op: add
+  at: [The skills test]
+  item:
+    name: Washington test rules
+    modules:
+    - name: Scheduling and retests
+      inst:
+      - type: info
+        txt: |
+          Washington asks for at least {{wa.skills.notice_days}} of notice before a first skills test. After you fail the vehicle inspection or the basic control test
+          you must wait {{wa.skills.notice_days}} to test again, and after a road test failure {{wa.skills.road_wait_days}}.
+      - type: info
+        src: "Manual 12.3"
+        txt: |
+          In basic control, a score of {{wa.skills.basic_points}} or more means you must reschedule. A lower score lets you go on to the road test.
+      exercises:
+      - type: mc
+        txt: How long must you wait in Washington after failing the road test?
+        o: ['{{wa.skills.road_wait_days}}', '1 day', '30 days']
+        exp: The wait after a road test failure is longer than after the other parts.
+      - type: gap
+        txt: Washington needs (1) of notice before a first skills test.
+        ans: ['{{wa.skills.notice_days}}']
+        exp: The wait after the inspection and basic control tests is the same length.
+      - type: bool
+        txt: In Washington, a basic control score below the failing level lets you go on to the road test.
+        ans: 'yes'
+        exp: Only a score of {{wa.skills.basic_points}} points or more sends you back.
+      - type: mc
+        txt: At what basic control score must a Washington applicant reschedule?
+        o: ['{{wa.skills.basic_points}}', '5 points', '20 points']
+        exp: A lower score lets you continue to the road test.

@@ -56,6 +56,18 @@ own:
     statement: Delayed vehicles behind a slow vehicle on a two-lane highway that oblige it to pull off
     type: number
     unit: vehicles
+  wa.skills.notice_days:
+    statement: Days of notice needed before a first skills test, and waiting after an inspection or basic control failure
+    type: number
+    unit: days
+  wa.skills.road_wait_days:
+    statement: Days to wait after failing the road test before testing again
+    type: number
+    unit: days
+  wa.skills.basic_points:
+    statement: Basic control points at which the test is failed and must be rescheduled
+    type: number
+    unit: points
 facts:
   cdl.age.permit: { status: same, source: "Manual 1.1.2", checked: 2026-12-14 }
   cdl.clp.wait_days: { status: same, source: "Manual 1.2.1", checked: 2026-12-14 }
@@ -75,3 +87,6 @@ facts:
   wa.speed.county: { status: differs, value: 50, source: "Manual 1.10.8", checked: 2026-12-26 }
   wa.speed.city: { status: differs, value: 25, source: "Manual 1.10.8", checked: 2026-12-26 }
   wa.slow.vehicles: { status: differs, value: 5, source: "Manual 1.10.11", checked: 2026-12-26 }
+  wa.skills.notice_days: { status: differs, value: 3, source: "Manual 11.1, 12.1", checked: 2026-12-26 }
+  wa.skills.road_wait_days: { status: differs, value: 7, source: "Manual 13.1", checked: 2026-12-26 }
+  wa.skills.basic_points: { status: differs, value: 13, source: "Manual 12.3", checked: 2026-12-26 }

@@ -18,13 +18,20 @@ units:
             inst:
               - type: info
                 txt: |
-                  The course has five parts.
+                  The course has twelve parts.
 
                   * *Licensing*: permits and tests, how a CDL is lost, and hours of service.
                   * *Driving safely*: inspecting, controlling and signaling, and speed and space.
                   * *Hazards and conditions*: hazards, weather, crossings, mountains and emergencies.
                   * *Cargo*: weight, balance and securing the load.
                   * *Air brakes*: the system, its warnings, how to check it, and stopping.
+                  * *Combination vehicles*: driving, brakes, coupling and inspecting a tractor-trailer.
+                  * *Passenger vehicles*: buses, loading and the road.
+                  * *School buses*: danger zones, stops, evacuation and students.
+                  * *Doubles and triples*: extra trailers and converter dollies.
+                  * *Tank vehicles*: liquid in motion.
+                  * *Hazardous materials*: papers, placards, loading and emergencies.
+                  * *The skills test*: what the examiner looks for.
             exercises:
               - type: mc
                 txt: Which part of this course covers spring brakes?
@@ -39,7 +46,7 @@ units:
                   - Air brakes
                 exp: Permits, like other rules about who may drive, come under licensing.
               - type: sort
-                txt: Put the five parts of this course in the order you will study them.
+                txt: Put the first five parts of this course in the order you will study them.
                 ans:
                   - Licensing
                   - Driving safely
@@ -4289,3 +4296,406 @@ units:
                 txt: A hazardous materials spill that closes a major road for an hour must be reported.
                 ans: 'yes'
                 exp: An hour or more is the threshold.
+  - name: The skills test
+    lessons:
+      - name: How the skills test works
+        modules:
+          - name: The skills test overview
+            inst:
+              - type: info
+                txt: |
+                  This part has four lessons:
+
+                  . How the skills test works
+                  . The vehicle inspection test
+                  . The basic control test
+                  . The road test
+
+                  It teaches what the examiner will look for. It does *not replace practice in a vehicle*, which you need before you test.
+            exercises:
+              - type: sort
+                txt: Put the lessons of the skills test part in order.
+                ans:
+                  - How the skills test works
+                  - The vehicle inspection test
+                  - The basic control test
+                  - The road test
+                exp: The test itself runs in the same order as the lessons.
+              - type: bool
+                txt: Studying this course replaces practice in a vehicle.
+                ans: 'no'
+                exp: The skills test is performed in a real vehicle, so you must practice in one.
+          - name: The three parts
+            inst:
+              - type: info
+                txt: |
+                  The skills test has three parts, always taken in this order: the *vehicle inspection*, then *basic control*, then the *road test*.
+                  You may test only after you pass the knowledge tests and hold a learner's permit. If you fail a part, the test stops there.
+                  Passed parts need not be repeated provided you keep the same examiner and the same, or a similar, vehicle, and finish before the permit runs out.
+            exercises:
+              - type: sort
+                txt: In which order does the examiner run the parts of the skills test?
+                ans:
+                  - Vehicle inspection
+                  - Basic control test
+                  - Road test
+                exp: You must show the vehicle is safe before you are allowed to drive it in the other parts.
+              - type: bool
+                txt: You may change to a very different vehicle between the parts of the skills test and keep your passes.
+                ans: 'no'
+                exp: A representative vehicle must be used for all three parts.
+          - name: Ground rules
+            inst:
+              - type: info
+                txt: |
+                  Bring your license and permit, your *medical certificate*, and a vehicle that is licensed, safe and fully equipped, labeled with its weight rating,
+                  and covered by proof of insurance. The vehicle must be *empty* and must not carry hazardous materials.
+              - type: info
+                txt: |
+                  No smoking, weapons or animals are allowed, and *a passenger* is not either, and no *memory aids* or recording devices. Trainers and co-workers must wait away from the test and must not signal you.
+                  You may not test under the influence of drugs or alcohol, and you may not practice at a test site.
+            exercises:
+              - type: mc
+                txt: Which of these is not allowed in the vehicle during the skills test?
+                o:
+                  - A passenger
+                  - A medical certificate
+                  - Proof of insurance
+                exp: Only the driver and the examiner may be in the vehicle.
+              - type: bool
+                txt: You should bring a loaded vehicle to the skills test.
+                ans: 'no'
+                exp: The vehicle must be empty.
+              - type: bool
+                txt: A friend may give you signals during the test if they stay outside the vehicle.
+                ans: 'no'
+                exp: Signals from others can cancel the test.
+      - name: The vehicle inspection test
+        modules:
+          - name: Order and method
+            inst:
+              - type: info
+                txt: |
+                  Your job is to prove the vehicle safe for driving. The examiner scores how well you find and check the parts. The order is:
+
+                  . Demonstrate each light
+                  . Do the air supply system checks
+                  . Do the brake checks in the cab
+                  . Complete the inspection of the cab
+                  . Inspect outside the vehicle, in *any order you wish*
+              - type: info
+                txt: |
+                  For each item you must *name it and point to it and explain what you check*, and say what defect you look for. Saying "it looks good" is not enough.
+                  For like items, such as lenses or rims, you may inspect the first fully, then repeat the whole check at each other one.
+            exercises:
+              - type: sort
+                txt: Put the start of the vehicle inspection in order.
+                ans:
+                  - Demonstrate each light
+                  - Do the air supply system checks
+                  - Do the brake checks in the cab
+                  - Complete the inspection of the cab
+                exp: After these, the outside checks can be done in any order.
+              - type: mc
+                txt: For each item you inspect, what must you do?
+                o:
+                  - Name it and point to it and explain what you check
+                  - Say that it looks good
+                  - Write it on a checklist
+                exp: A general comment is not enough, so the examiner will ask for more detail.
+          - name: Engine compartment and cab
+            inst:
+              - type: info
+                txt: |
+                  With the engine off, look for leaks and damaged hoses. The oil level must be *above the refill mark*, and the power steering fluid too.
+                  For coolant, check the sight glass, or explain that you would look at the radiator, but *never remove the radiator cap*.
+                  For each belt-driven unit, say which belt drives it and that the belt has no fraying or cracks and gives *1/2 to 3/4 inch at most* under pressure.
+              - type: info
+                txt: |
+                  Start the engine and check that the oil pressure rises, that the temperature starts to climb, and that the charging gauge shows charge. Check the mirrors and windshield,
+                  wipers and washers, and the dash indicators. For emergency equipment check three reflective triangles, or six fusees or three flares, a charged and secure fire extinguisher, and spare fuses.
+            exercises:
+              - type: mc
+                txt: Where must the engine oil level be?
+                o:
+                  - Above the refill mark
+                  - At the very top
+                  - Below the refill mark
+                exp: A level below the mark is unsafe to drive.
+              - type: bool
+                txt: You should remove the radiator cap to show you can check the coolant.
+                ans: 'no'
+                exp: Explain it only. Never remove the cap.
+              - type: gap
+                txt: A belt should give at most 1/2 to (1) inch.
+                ans:
+                  - 3/4
+                exp: You explain this and do not physically check it on the test.
+          - name: Air supply system checks
+            inst:
+              - type: info
+                txt: |
+                  Run the compressor until the governor cuts out, at roughly *120 to 140 psi*. Then pump the brake pedal three times and hold it down for five seconds, and it should not move.
+                  With the engine off, hold the brake for a minute and check that the pressure does not fall more than your vehicle's limit: 2 psi psi for a single vehicle.
+              - type: info
+                txt: |
+                  Next, with the key on, fan off the pressure with the foot brake. The *low air warning* must come on before the pressure falls below 60 psi.
+                  Keep fanning, and at about *40 psi* the parking brake valve, and the tractor protection valve on a combination, must pop out. *Say the exact pressures you saw.*
+              - type: info
+                txt: |
+                  Failing to demonstrate or say the required numbers for the *air leak*, *low air warning* and *parking brake and tractor protection valve* checks ends the inspection,
+                  because those are grounds for automatic failure.
+            exercises:
+              - type: mc
+                txt: At about what pressure must the parking brake valve pop out during the test?
+                o:
+                  - About 40 psi
+                  - About 100 psi
+                  - About 120 psi
+                exp: You must say the exact pressure at which it popped out.
+              - type: mc
+                txt: At what pressure must the low air warning have come on?
+                o:
+                  - Before the pressure falls below 60 psi
+                  - After the pressure falls below 20 psi
+                  - Only when the engine is running
+                exp: A warning that comes on too late is a defect.
+              - type: bool
+                txt: You may skip saying the pressures if you do the air checks correctly.
+                ans: 'no'
+                exp: Failing to say the required numbers is a cause of automatic failure.
+          - name: Outside the vehicle
+            inst:
+              - type: info
+                txt: |
+                  Outside, in *any order you wish*, work through each area: the front and steering, the suspension, the brakes, the wheels and tires, the sides and fuel areas, the rear, and for a combination
+                  the coupling and the trailer. Tell the examiner about any difference on other axles or brake parts.
+                  Crawling underneath is not needed, but you may be asked where an item is.
+            exercises:
+              - type: mc
+                txt: In what order must you inspect the outside of the vehicle?
+                o:
+                  - Any order you wish
+                  - Front to back only
+                  - Back to front only
+                exp: The lights, air checks and in-cab checks come first.
+              - type: bool
+                txt: You must crawl under the vehicle to show you can check items there.
+                ans: 'no'
+                exp: You may be asked where an item is if it cannot be seen.
+          - name: Failing the inspection
+            inst:
+              - type: info
+                txt: |
+                  The test ends in automatic failure for *cheating* with notes or signals, a *dangerous action* that makes the examiner take control, or an *accident*, however slight.
+                  It is also dangerous to leave the seat without choosing neutral or park and applying the parking brake. So is repeatedly leaving the vehicle unsafely:
+                  climb out *facing the cab with three points of contact*.
+            exercises:
+              - type: mc
+                txt: How should you leave a truck cab during the test?
+                o:
+                  - Facing the cab with three points of contact
+                  - Jumping down
+                  - Backwards with one hand
+                exp: Repeated unsafe exits can fail the test.
+              - type: bool
+                txt: A slight accident does not matter if nobody is hurt.
+                ans: 'no'
+                exp: An accident, however slight, is automatic failure.
+      - name: The basic control test
+        modules:
+          - name: Scoring words
+            inst:
+              - type: info
+                txt: |
+                  An *encroachment* is touching or crossing a boundary, or touching a cone, with anything but the mirrors. A *pull-up* is *stopping and moving forward to clear an encroachment or improve position*.
+                  A *look* is *getting out of your seat to check the vehicle's position*.
+                  Whenever you look, put the vehicle in neutral or park, apply the parking brakes, and climb out facing the vehicle with *three points of contact*.
+            exercises:
+              - type: mc
+                txt: What is a pull-up?
+                o:
+                  - Stopping and moving forward to clear an encroachment or improve position
+                  - Setting the parking brake
+                  - Backing past the last cone
+                exp: Stopping again without a change of direction is not a pull-up.
+              - type: mc
+                txt: What is a look?
+                o:
+                  - Getting out of your seat to check the vehicle's position
+                  - Checking a mirror
+                  - Glancing at the cones
+                exp: You must set the brakes before you leave the seat.
+              - type: gap
+                txt: Anything but the (1) touching a cone is an encroachment.
+                ans:
+                  - mirrors
+                exp: The mirrors may touch without penalty.
+          - name: The exercises
+            inst:
+              - type: info
+                txt: |
+                  image::../cdl.common/images/basic-control.svg[A vehicle backing straight between two rows of cones]
+
+                  *Straight line backing*: back in a straight line along two rows of cones, never touching or crossing the boundaries.
+                  *Offset back to the right*: drive forward, then back into the right lane without touching the cones.
+                  *Alley dock*: back at a 90-degree angle with sight-side backing and stop with the rear within three feet of the dock's rear.
+                  At the end of an exercise you set the brakes and honk the horn so the examiner knows you are in final position.
+            exercises:
+              - type: mc
+                txt: How near must the rear of the vehicle come to the rear of the alley dock?
+                o:
+                  - Within three feet
+                  - Touching it
+                  - Within ten feet
+                exp: Stopping short of this means you did not reach the final position.
+              - type: bool
+                txt: You may get out and look as many times as you like in the alley dock exercise.
+                ans: 'no'
+                exp: Looks are limited, and you must reach the final position as directed.
+          - name: Setting the pace
+            inst:
+              - type: info
+                txt: |
+                  You may *look* at most *two* times in an exercise, but only *one* in straight line backing. Back slowly, use your mirrors on both sides,
+                  and take a pull-up to fix a mistake rather than driving on.
+                  If you do not reach the final position as directed, you fail the basic control test.
+            exercises:
+              - type: gap
+                txt: In straight line backing you may get out and look only (1) time.
+                ans:
+                  - one
+                exp: Other exercises allow two looks.
+              - type: bool
+                txt: An exercise passes even if you stop outside its final position.
+                ans: 'no'
+                exp: Not finishing in the final position as directed fails the basic control test.
+      - name: The road test
+        modules:
+          - name: Turns and intersections
+            inst:
+              - type: info
+                txt: |
+                  For a turn, check traffic, signal at least *100 feet* before, get in the right lane, and slow smoothly. Do not coast out of gear. If you must stop, stop completely behind the line,
+                  and when following a vehicle, halt *where its rear tires are visible*. Keep both hands on the wheel, do not change gears while turning, and finish in the correct lane, not wide or short.
+              - type: info
+                txt: |
+                  At an intersection check all directions, brake smoothly, and stop completely with no coasting behind signals and lines. Yield to pedestrians, and do not enter unless you can clear it.
+                  Keep your hands on the wheel, keep checking mirrors and traffic, and hold your lane.
+            exercises:
+              - type: gap
+                txt: Signal at least (1) feet before a turn.
+                ans:
+                  - '100'
+                exp: The signal gives other drivers warning.
+              - type: mc
+                txt: When stopped behind another vehicle, where should you stop?
+                o:
+                  - Where its rear tires are visible
+                  - Right against its bumper
+                  - A full block back
+                exp: This leaves a safe gap.
+              - type: bool
+                txt: It is fine to change gears in the middle of a turn.
+                ans: 'no'
+                exp: Do not change gears while turning.
+          - name: Lane changes, expressways and curves
+            inst:
+              - type: info
+                txt: |
+                  Before changing lanes, check mirrors and traffic, signal, and move over only when it is safe. On an expressway, signal, pick the right lane, speed and spacing both entering and leaving,
+                  and keep slowing within the lane on the exit ramp. Reduce speed *before entering it*, so that you do not have to brake or shift in the curve.
+            exercises:
+              - type: mc
+                txt: At what point must you reduce speed for a curve on the road test?
+                o:
+                  - Before entering it
+                  - In the middle of it
+                  - After leaving it
+                exp: Braking or shifting in a curve upsets the vehicle.
+              - type: bool
+                txt: You may stop slowing once you are on an exit ramp.
+                ans: 'no'
+                exp: Continue to slow within the lane markings and keep your spacing.
+          - name: Roadside stop and railroad crossings
+            inst:
+              - type: info
+                txt: |
+                  For the roadside stop, check traffic, the order is: signal and pull over, then stop parallel to the curb or shoulder, out of the traffic flow, with a full stop and no coasting. Do not let the vehicle roll.
+                  Turn on the four-way flashers and take your feet off the pedals. To restart, check traffic and mirrors, signal left, and do not turn the wheel before the vehicle moves.
+              - type: info
+                txt: |
+                  At railroad crossings the test follows the usual rules. For a bus, stop *not less than 15 feet and within 50 feet* of the nearest rail, look and listen, and do not stop,
+                  shift or change lanes while any part of the vehicle is on the tracks.
+            exercises:
+              - type: sort
+                txt: Put the roadside stop steps in order.
+                ans:
+                  - Check traffic
+                  - Signal and pull over
+                  - Stop parallel to the curb
+                  - Turn on the four-way flashers
+                exp: The flashers go on once you have stopped.
+              - type: mc
+                txt: How near the rail must a bus stop at a crossing during the test?
+                o:
+                  - Not less than 15 feet and within 50 feet
+                  - Right at the rail
+                  - 100 feet back
+                exp: This is the same distance as in real driving.
+          - name: General driving behaviors
+            inst:
+              - type: info
+                txt: |
+                  You are scored on general behaviors. If the vehicle is a manual, the clutch is for every shift, and do not rev or lug the engine, ride the clutch,
+                  or grind the gears. Do not *coast with the clutch pressed in*. Brake smoothly, keep a safe following distance and hold your lane, and keep checking traffic and using turn signals.
+              - type: info
+                txt: |
+                  You fail the road test automatically if you cause an accident, a dangerous action makes the examiner take control, you break a traffic law, or you refuse to follow the examiner's directions.
+            exercises:
+              - type: mc
+                txt: Which of these should you not do with a manual transmission?
+                o:
+                  - Coast with the clutch pressed in
+                  - Use the clutch to shift
+                  - Hold your lane
+                exp: Coasting out of gear is unsafe.
+              - type: bool
+                txt: Breaking a traffic law during the road test can cause automatic failure.
+                ans: 'yes'
+                exp: The examiner scores law-breaking as a dangerous action.
+      - name: Washington test rules
+        modules:
+          - name: Scheduling and retests
+            inst:
+              - type: info
+                txt: |
+                  Washington asks for at least 3 days of notice before a first skills test. After you fail the vehicle inspection or the basic control test
+                  you must wait 3 days to test again, and after a road test failure 7 days.
+              - type: info
+                txt: |
+                  In basic control, a score of 13 points or more means you must reschedule. A lower score lets you go on to the road test.
+            exercises:
+              - type: mc
+                txt: How long must you wait in Washington after failing the road test?
+                o:
+                  - 7 days
+                  - 1 day
+                  - 30 days
+                exp: The wait after a road test failure is longer than after the other parts.
+              - type: gap
+                txt: Washington needs (1) of notice before a first skills test.
+                ans:
+                  - 3 days
+                exp: The wait after the inspection and basic control tests is the same length.
+              - type: bool
+                txt: In Washington, a basic control score below the failing level lets you go on to the road test.
+                ans: 'yes'
+                exp: Only a score of 13 points points or more sends you back.
+              - type: mc
+                txt: At what basic control score must a Washington applicant reschedule?
+                o:
+                  - 13 points
+                  - 5 points
+                  - 20 points
+                exp: A lower score lets you continue to the road test.

@@ -21,13 +21,21 @@ lessons:
     - type: info
       src: "this course"
       txt: |
-        The course has five parts.
+        The course has twelve parts.
 
         * *Licensing*: permits and tests, how a CDL is lost, and hours of service.
         * *Driving safely*: inspecting, controlling and signaling, and speed and space.
         * *Hazards and conditions*: hazards, weather, crossings, mountains and emergencies.
         * *Cargo*: weight, balance and securing the load.
         * *Air brakes*: the system, its warnings, how to check it, and stopping.
+        * *Combination vehicles*: driving, brakes, coupling and inspecting a tractor-trailer.
+        * *Passenger vehicles*: buses, loading and the road.
+        * *School buses*: danger zones, stops, evacuation and students.
+        * *Doubles and triples*: extra trailers and converter dollies.
+        * *Tank vehicles*: liquid in motion.
+        * *Hazardous materials*: papers, placards, loading and emergencies.
+        * *The skills test*: what the examiner looks for.
+
     exercises:
     - type: mc
       src: "this course"
@@ -41,6 +49,6 @@ lessons:
       exp: Permits, like other rules about who may drive, come under licensing.
     - type: sort
       src: "this course"
-      txt: Put the five parts of this course in the order you will study them.
+      txt: Put the first five parts of this course in the order you will study them.
       ans: [Licensing, Driving safely, Hazards and conditions, Cargo, Air brakes]
       exp: You learn the rules and the driving first, then the cargo, and last the air brakes that many vehicles need.
