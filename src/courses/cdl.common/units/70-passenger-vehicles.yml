@@ -1,0 +1,249 @@
+# One unit of the shared CDL material (PRD-025, PRD-027). Stage 3 of PRD-027: passenger
+# vehicles (manual section 4). Written from notes on the facts, not from the manual's
+# sentences. `src` names the manual section behind a slide that uses no fact.
+name: Passenger vehicles
+lessons:
+- name: Before the trip
+  modules:
+  - name: Passenger vehicles overview
+    inst:
+    - type: info
+      src: "this course"
+      txt: |
+        This part has three lessons:
+
+        . Before the trip
+        . Carrying passengers
+        . On the road and after the trip
+    exercises:
+    - type: sort
+      src: "this course"
+      txt: Put the lessons of the passenger vehicles part in order.
+      ans: [Before the trip, Carrying passengers, On the road and after the trip]
+      exp: They follow the order of a day's work, from the pre-trip check to the last report.
+    - type: mc
+      src: "this course"
+      txt: Which lesson covers the standee line?
+      o: [Carrying passengers, Before the trip, On the road and after the trip]
+      exp: The standee line is a rule about where riders stand once they are aboard.
+  - name: Who needs the endorsement
+    inst:
+    - type: info
+      src: "Manual 4; 49 CFR 383.93"
+      txt: |
+        You need a CDL to drive a vehicle made to seat *16 or more people*, counting the driver. The licence you need is *a CDL with a passenger endorsement*. The endorsement knowledge test covers driving safely and this passenger part, and an
+        air-braked bus adds the air brakes test. You must pass the skills tests for the class of bus you drive.
+    exercises:
+    - type: mc
+      src: "Manual 4; 49 CFR 383.93"
+      txt: A bus is made to seat 16 or more people, counting the driver. What do you need to drive it?
+      o: [A CDL with a passenger endorsement, A class D license, No special license]
+      exp: A bus of that size is a commercial vehicle that carries passengers.
+    - type: bool
+      src: "Manual 4"
+      txt: The passenger endorsement test covers the air brakes section for every bus.
+      ans: 'no'
+      exp: Only a bus that has air brakes adds the air brakes test.
+  - name: Checking the bus before driving
+    inst:
+    - type: info
+      src: "Manual 4.1"
+      txt: |
+        Read the previous driver's inspection report, and sign it *only when each defect on it has been repaired or does not need repair*. The signature certifies that. Then check the same systems as on any
+        vehicle: brakes, steering, lights, tires, horn, wipers, mirrors and wheels.
+    - type: info
+      src: "Manual 4.1.1; 49 CFR 393.95"
+      txt: |
+        Front tires may not be recapped or regrooved. The bus must also carry a fire extinguisher, warning
+        devices and spare fuses unless it has circuit breakers. Close open emergency exits and access panels before you move.
+    exercises:
+    - type: mc
+      src: "Manual 4.1"
+      txt: When should you sign the previous driver's inspection report?
+      o: [Only when each defect on it has been repaired or does not need repair, Always, before you start, Never]
+      exp: Your signature is your certification that the reported defects have been dealt with.
+    - type: bool
+      src: "Manual 4.1.1"
+      txt: A bus may have recapped tires on its front wheels.
+      ans: 'no'
+      exp: Front tires may not be recapped or regrooved.
+  - name: Inside the bus
+    inst:
+    - type: info
+      src: "Manual 4.1.3, 4.1.4, 4.1.5"
+      txt: |
+        Passengers may damage a bus left unattended, so inspect the interior too. Aisles and stairwells must be clear.
+        Check the handholds and railings, the floor covering, the signal devices, the emergency exit handles and the seats,
+        which must be fastened securely.
+
+        Never *drive with an emergency exit open*, whether a door or a window. Wear your own seat belt every time.
+    exercises:
+    - type: mc
+      src: "Manual 4.1.3"
+      txt: Which of these must you never do?
+      o: [Drive with an emergency exit open, Wear your seat belt, Keep the aisle clear]
+      exp: An open emergency exit is a danger to riders and defeats its purpose.
+    - type: bool
+      src: "Manual 4.1.5"
+      txt: A driver's seat belt should always be used.
+      ans: 'yes'
+      exp: The belt protects you in a crash and keeps you in control.
+- name: Carrying passengers
+  modules:
+  - name: Loading and baggage
+    inst:
+    - type: info
+      src: "Manual 4.2"
+      txt: |
+        Do not let riders leave carry-on bags in a doorway or the aisle. Stow baggage and freight so that you can move freely,
+        every window and door stays usable as an exit in an emergency, and nobody is hurt if a bag falls or shifts.
+    exercises:
+    - type: mc
+      src: "Manual 4.2"
+      txt: Where must carry-on bags not be left?
+      o: [In a doorway or the aisle, Under a seat, In a rack]
+      exp: A bag in a doorway or the aisle trips riders and blocks the way out.
+    - type: bool
+      src: "Manual 4.2"
+      txt: Baggage may be stowed so that it blocks an emergency exit if the bus is full.
+      ans: 'no'
+      exp: In an emergency riders need every window and door as a way out.
+  - name: Standee line
+    inst:
+    - type: info
+      src: "Manual 4.2.3"
+      txt: |
+        Riders may not stand forward of the back of the driver's seat. A bus that allows standing needs a *standee line*: *a line behind which all standing riders must stay*,
+        a *two-inch* stripe across the floor, or some other marker.
+    exercises:
+    - type: mc
+      src: "Manual 4.2.3"
+      txt: What does the standee line mark off?
+      o: [A line behind which all standing riders must stay, A line for riders waiting to board, A line marking the emergency exit]
+      exp: It keeps standing riders away from the driver.
+    - type: gap
+      src: "Manual 4.2.3"
+      txt: The standee line is a (1) line on the floor.
+      ans: [two-inch]
+      exp: Another marker may take the place of a line on the floor.
+  - name: Hazardous materials on a bus
+    inst:
+    - type: info
+      src: "Manual 4.2.1, 4.2.2; 49 CFR 177.870"
+      txt: |
+        Hardly any hazardous material may travel on a bus. The exceptions are small-arms ammunition marked ORM-D, emergency hospital supplies and drugs.
+        Never carry *poison gas*, *tear gas* or other irritating material, or *explosives* in the space where people ride.
+
+        Riders may not board with everyday hazards like car batteries or gasoline.
+    exercises:
+    - type: mc
+      src: "Manual 4.2.2"
+      txt: Which of these may a bus carry?
+      o: [Small-arms ammunition marked ORM-D, Tear gas, Gasoline in a can]
+      exp: ORM-D small-arms ammunition is on the short list of exceptions.
+    - type: bool
+      src: "Manual 4.2.2"
+      txt: A rider may bring a car battery on a bus if it is wrapped.
+      ans: 'no'
+      exp: Batteries and gasoline are everyday hazards that stay off the bus.
+  - name: Arrivals and stops
+    inst:
+    - type: info
+      src: "Manual 4.2.4, 4.3.2"
+      txt: |
+        When you reach a stop, announce the *location*, the *reason for stopping*, the *next departure time* and the *bus number*.
+        Tell riders to take their carry-ons, and warn them about any step down.
+
+        Riders can trip as they get on and off and as the bus moves off or halts, so wait until they sit or brace themselves
+        and start and stop smoothly.
+    exercises:
+    - type: gap
+      src: "Manual 4.2.4"
+      txt: When you stop, announce the location, the reason for stopping, the next departure time and the (1) .
+      ans: [bus number]
+      exp: Riders need to know which bus to get back on.
+    - type: bool
+      src: "Manual 4.3.2"
+      txt: You should pull away while riders are still finding their seats.
+      ans: 'no'
+      exp: Wait until they have sat down or braced themselves.
+- name: On the road and after the trip
+  modules:
+  - name: Supervising riders
+    inst:
+    - type: info
+      src: "Manual 4.3.1, 4.3.2"
+      txt: |
+        Explain the rules on smoking, drinking and radios at the start of a trip. While driving, scan the inside of the bus as well as the road.
+
+        A drunk or disruptive rider must be treated with care. Do not put such a rider off where it is unsafe. Better is *the next scheduled stop or a busy and brightly lit place*.
+    exercises:
+    - type: mc
+      src: "Manual 4.3.2"
+      txt: Where is it best to put off a disruptive rider?
+      o: [The next scheduled stop or a busy and brightly lit place, At once, wherever you are, On a dark roadside]
+      exp: The rider's safety matters as much as that of the others.
+    - type: bool
+      src: "Manual 4.3.1"
+      txt: A driver should explain passenger rules at the start of the trip.
+      ans: 'yes'
+      exp: Explaining the rules early avoids trouble later.
+  - name: Curves and crossings
+    inst:
+    - type: info
+      src: "Manual 4.3.3, 4.3.4"
+      txt: |
+        Buses crash often at *intersections*, so take care even when a signal or sign controls the other traffic.
+        On a curve, the posted speed may be too fast for a bus. With good traction a bus may roll over, and with poor
+        traction it may skid off the road. Slow down before the curve.
+    - type: info
+      src: "Manual 4.3.5, 4.3.6"
+      txt: |
+        Stop a bus between *15 and 50 feet* before a railroad crossing, open the door if it helps you hear, and do not change gears on the tracks.
+        At a drawbridge with no signal light or attendant, stop at least *50 feet* from the draw and check that it is shut all the way.
+    exercises:
+    - type: mc
+      src: "Manual 4.3.5"
+      txt: How far back from a railroad crossing must a bus stop?
+      o: [Between 15 and 50 feet, 5 to 10 feet, 100 to 150 feet]
+      exp: That gives you a view of the tracks and room to stop clear of them.
+    - type: gap
+      src: "Manual 4.3.6"
+      txt: At a drawbridge with no signal or attendant, stop at least (1) feet from the draw.
+      ans: ['50']
+      exp: Check that the draw is shut all the way before you cross.
+    - type: bool
+      src: "Manual 4.3.4"
+      txt: The posted speed on a curve is always safe for a bus.
+      ans: 'no'
+      exp: It is set for cars and may be too fast for a bus.
+  - name: After the trip and prohibited practices
+    inst:
+    - type: info
+      src: "Manual 4.4, 4.5, 4.6"
+      txt: |
+        Finish every shift with an inspection of the bus. An interstate carrier needs a written report that lists any defect, or says there are none.
+
+        Avoid *refueling unless you must* with riders on board, and never inside a closed building. Chatting with riders or any other distraction is off limits while driving.
+        Towing or pushing a disabled bus with riders on it is wrong, unless getting off would be unsafe.
+    - type: info
+      src: "Manual 4.6"
+      txt: |
+        A transit bus may have a brake and accelerator *interlock*, which applies the brakes and holds the throttle at idle while the rear door
+        is open. It is not a substitute for the parking brake.
+    exercises:
+    - type: mc
+      src: "Manual 4.5"
+      txt: Which of these should you avoid with riders on board?
+      o: [Refueling unless you must, Inspecting the bus, Announcing the next stop]
+      exp: Fuel only in the open when riders are aboard.
+    - type: bool
+      src: "Manual 4.6"
+      txt: A brake and door interlock can be used in place of the parking brake.
+      ans: 'no'
+      exp: It only holds the bus while the rear door is open.
+    - type: bool
+      src: "Manual 4.4"
+      txt: Riders sometimes damage handholds, seats and emergency exits, so you should report damage at the end of a shift.
+      ans: 'yes'
+      exp: Mechanics can repair it before the bus goes out again.

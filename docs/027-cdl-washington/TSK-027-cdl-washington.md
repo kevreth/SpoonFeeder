@@ -17,7 +17,7 @@ status: "In Progress"
 
 - [x] **T-010** General knowledge, cargo and licensing rules
 - [x] **T-020** Combination vehicles
-- [ ] **T-030** Passengers and school buses
+- [x] **T-030** Passengers and school buses
 - [ ] **T-040** Doubles, triples and tank vehicles
 - [ ] **T-050** Hazardous materials
 - [ ] **T-060** Skills test

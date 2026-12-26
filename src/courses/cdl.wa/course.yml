@@ -2780,3 +2780,603 @@ units:
                 txt: A faulty tractor protection valve can let a leak drain all the air from the tractor.
                 ans: 'yes'
                 exp: The tractor's emergency brakes could then come on without warning.
+  - name: Passenger vehicles
+    lessons:
+      - name: Before the trip
+        modules:
+          - name: Passenger vehicles overview
+            inst:
+              - type: info
+                txt: |
+                  This part has three lessons:
+
+                  . Before the trip
+                  . Carrying passengers
+                  . On the road and after the trip
+            exercises:
+              - type: sort
+                txt: Put the lessons of the passenger vehicles part in order.
+                ans:
+                  - Before the trip
+                  - Carrying passengers
+                  - On the road and after the trip
+                exp: They follow the order of a day's work, from the pre-trip check to the last report.
+              - type: mc
+                txt: Which lesson covers the standee line?
+                o:
+                  - Carrying passengers
+                  - Before the trip
+                  - On the road and after the trip
+                exp: The standee line is a rule about where riders stand once they are aboard.
+          - name: Who needs the endorsement
+            inst:
+              - type: info
+                txt: |
+                  You need a CDL to drive a vehicle made to seat *16 or more people*, counting the driver. The licence you need is *a CDL with a passenger endorsement*. The endorsement knowledge test covers driving safely and this passenger part, and an
+                  air-braked bus adds the air brakes test. You must pass the skills tests for the class of bus you drive.
+            exercises:
+              - type: mc
+                txt: A bus is made to seat 16 or more people, counting the driver. What do you need to drive it?
+                o:
+                  - A CDL with a passenger endorsement
+                  - A class D license
+                  - No special license
+                exp: A bus of that size is a commercial vehicle that carries passengers.
+              - type: bool
+                txt: The passenger endorsement test covers the air brakes section for every bus.
+                ans: 'no'
+                exp: Only a bus that has air brakes adds the air brakes test.
+          - name: Checking the bus before driving
+            inst:
+              - type: info
+                txt: |
+                  Read the previous driver's inspection report, and sign it *only when each defect on it has been repaired or does not need repair*. The signature certifies that. Then check the same systems as on any
+                  vehicle: brakes, steering, lights, tires, horn, wipers, mirrors and wheels.
+              - type: info
+                txt: |
+                  Front tires may not be recapped or regrooved. The bus must also carry a fire extinguisher, warning
+                  devices and spare fuses unless it has circuit breakers. Close open emergency exits and access panels before you move.
+            exercises:
+              - type: mc
+                txt: When should you sign the previous driver's inspection report?
+                o:
+                  - Only when each defect on it has been repaired or does not need repair
+                  - Always
+                  - before you start
+                  - Never
+                exp: Your signature is your certification that the reported defects have been dealt with.
+              - type: bool
+                txt: A bus may have recapped tires on its front wheels.
+                ans: 'no'
+                exp: Front tires may not be recapped or regrooved.
+          - name: Inside the bus
+            inst:
+              - type: info
+                txt: |
+                  Passengers may damage a bus left unattended, so inspect the interior too. Aisles and stairwells must be clear.
+                  Check the handholds and railings, the floor covering, the signal devices, the emergency exit handles and the seats,
+                  which must be fastened securely.
+
+                  Never *drive with an emergency exit open*, whether a door or a window. Wear your own seat belt every time.
+            exercises:
+              - type: mc
+                txt: Which of these must you never do?
+                o:
+                  - Drive with an emergency exit open
+                  - Wear your seat belt
+                  - Keep the aisle clear
+                exp: An open emergency exit is a danger to riders and defeats its purpose.
+              - type: bool
+                txt: A driver's seat belt should always be used.
+                ans: 'yes'
+                exp: The belt protects you in a crash and keeps you in control.
+      - name: Carrying passengers
+        modules:
+          - name: Loading and baggage
+            inst:
+              - type: info
+                txt: |
+                  Do not let riders leave carry-on bags in a doorway or the aisle. Stow baggage and freight so that you can move freely,
+                  every window and door stays usable as an exit in an emergency, and nobody is hurt if a bag falls or shifts.
+            exercises:
+              - type: mc
+                txt: Where must carry-on bags not be left?
+                o:
+                  - In a doorway or the aisle
+                  - Under a seat
+                  - In a rack
+                exp: A bag in a doorway or the aisle trips riders and blocks the way out.
+              - type: bool
+                txt: Baggage may be stowed so that it blocks an emergency exit if the bus is full.
+                ans: 'no'
+                exp: In an emergency riders need every window and door as a way out.
+          - name: Standee line
+            inst:
+              - type: info
+                txt: |
+                  Riders may not stand forward of the back of the driver's seat. A bus that allows standing needs a *standee line*: *a line behind which all standing riders must stay*,
+                  a *two-inch* stripe across the floor, or some other marker.
+            exercises:
+              - type: mc
+                txt: What does the standee line mark off?
+                o:
+                  - A line behind which all standing riders must stay
+                  - A line for riders waiting to board
+                  - A line marking the emergency exit
+                exp: It keeps standing riders away from the driver.
+              - type: gap
+                txt: The standee line is a (1) line on the floor.
+                ans:
+                  - two-inch
+                exp: Another marker may take the place of a line on the floor.
+          - name: Hazardous materials on a bus
+            inst:
+              - type: info
+                txt: |
+                  Hardly any hazardous material may travel on a bus. The exceptions are small-arms ammunition marked ORM-D, emergency hospital supplies and drugs.
+                  Never carry *poison gas*, *tear gas* or other irritating material, or *explosives* in the space where people ride.
+
+                  Riders may not board with everyday hazards like car batteries or gasoline.
+            exercises:
+              - type: mc
+                txt: Which of these may a bus carry?
+                o:
+                  - Small-arms ammunition marked ORM-D
+                  - Tear gas
+                  - Gasoline in a can
+                exp: ORM-D small-arms ammunition is on the short list of exceptions.
+              - type: bool
+                txt: A rider may bring a car battery on a bus if it is wrapped.
+                ans: 'no'
+                exp: Batteries and gasoline are everyday hazards that stay off the bus.
+          - name: Arrivals and stops
+            inst:
+              - type: info
+                txt: |
+                  When you reach a stop, announce the *location*, the *reason for stopping*, the *next departure time* and the *bus number*.
+                  Tell riders to take their carry-ons, and warn them about any step down.
+
+                  Riders can trip as they get on and off and as the bus moves off or halts, so wait until they sit or brace themselves
+                  and start and stop smoothly.
+            exercises:
+              - type: gap
+                txt: When you stop, announce the location, the reason for stopping, the next departure time and the (1) .
+                ans:
+                  - bus number
+                exp: Riders need to know which bus to get back on.
+              - type: bool
+                txt: You should pull away while riders are still finding their seats.
+                ans: 'no'
+                exp: Wait until they have sat down or braced themselves.
+      - name: On the road and after the trip
+        modules:
+          - name: Supervising riders
+            inst:
+              - type: info
+                txt: |
+                  Explain the rules on smoking, drinking and radios at the start of a trip. While driving, scan the inside of the bus as well as the road.
+
+                  A drunk or disruptive rider must be treated with care. Do not put such a rider off where it is unsafe. Better is *the next scheduled stop or a busy and brightly lit place*.
+            exercises:
+              - type: mc
+                txt: Where is it best to put off a disruptive rider?
+                o:
+                  - The next scheduled stop or a busy and brightly lit place
+                  - At once
+                  - wherever you are
+                  - On a dark roadside
+                exp: The rider's safety matters as much as that of the others.
+              - type: bool
+                txt: A driver should explain passenger rules at the start of the trip.
+                ans: 'yes'
+                exp: Explaining the rules early avoids trouble later.
+          - name: Curves and crossings
+            inst:
+              - type: info
+                txt: |
+                  Buses crash often at *intersections*, so take care even when a signal or sign controls the other traffic.
+                  On a curve, the posted speed may be too fast for a bus. With good traction a bus may roll over, and with poor
+                  traction it may skid off the road. Slow down before the curve.
+              - type: info
+                txt: |
+                  Stop a bus between *15 and 50 feet* before a railroad crossing, open the door if it helps you hear, and do not change gears on the tracks.
+                  At a drawbridge with no signal light or attendant, stop at least *50 feet* from the draw and check that it is shut all the way.
+            exercises:
+              - type: mc
+                txt: How far back from a railroad crossing must a bus stop?
+                o:
+                  - Between 15 and 50 feet
+                  - 5 to 10 feet
+                  - 100 to 150 feet
+                exp: That gives you a view of the tracks and room to stop clear of them.
+              - type: gap
+                txt: At a drawbridge with no signal or attendant, stop at least (1) feet from the draw.
+                ans:
+                  - '50'
+                exp: Check that the draw is shut all the way before you cross.
+              - type: bool
+                txt: The posted speed on a curve is always safe for a bus.
+                ans: 'no'
+                exp: It is set for cars and may be too fast for a bus.
+          - name: After the trip and prohibited practices
+            inst:
+              - type: info
+                txt: |
+                  Finish every shift with an inspection of the bus. An interstate carrier needs a written report that lists any defect, or says there are none.
+
+                  Avoid *refueling unless you must* with riders on board, and never inside a closed building. Chatting with riders or any other distraction is off limits while driving.
+                  Towing or pushing a disabled bus with riders on it is wrong, unless getting off would be unsafe.
+              - type: info
+                txt: |
+                  A transit bus may have a brake and accelerator *interlock*, which applies the brakes and holds the throttle at idle while the rear door
+                  is open. It is not a substitute for the parking brake.
+            exercises:
+              - type: mc
+                txt: Which of these should you avoid with riders on board?
+                o:
+                  - Refueling unless you must
+                  - Inspecting the bus
+                  - Announcing the next stop
+                exp: Fuel only in the open when riders are aboard.
+              - type: bool
+                txt: A brake and door interlock can be used in place of the parking brake.
+                ans: 'no'
+                exp: It only holds the bus while the rear door is open.
+              - type: bool
+                txt: Riders sometimes damage handholds, seats and emergency exits, so you should report damage at the end of a shift.
+                ans: 'yes'
+                exp: Mechanics can repair it before the bus goes out again.
+  - name: School buses
+    lessons:
+      - name: Danger zones and mirrors
+        modules:
+          - name: School buses overview
+            inst:
+              - type: info
+                txt: |
+                  This part has four lessons:
+
+                  . Danger zones and mirrors
+                  . Loading and unloading
+                  . Emergencies and railroad crossings
+                  . Students and ABS
+
+                  State and local law governs school buses closely, so learn your own state's rules as well.
+            exercises:
+              - type: sort
+                txt: Put the lessons of the school buses part in order.
+                ans:
+                  - Danger zones and mirrors
+                  - Loading and unloading
+                  - Emergencies and railroad crossings
+                  - Students and ABS
+                exp: You first learn to see around the bus, then how to load, then how to handle emergencies, and last how to manage students.
+              - type: bool
+                txt: School bus procedures are the same in every state.
+                ans: 'no'
+                exp: State and local laws regulate much of school transportation.
+          - name: Danger zones
+            inst:
+              - type: info
+                txt: |
+                  image::../cdl.common/images/danger-zones.svg[The danger zones around a school bus]
+
+                  The *danger zone* is the ground around a bus where a child is likeliest to be struck, whether by a passing vehicle or by the bus itself.
+                  It reaches up to *30 feet* in front, *10 feet* beside each side and *10 feet* behind. The first 10 feet in front are the worst.
+                  Traffic passing on the left makes that side dangerous too.
+            exercises:
+              - type: mc
+                txt: How far in front of a school bus can the danger zone reach?
+                o:
+                  - 30 feet
+                  - 10 feet
+                  - 100 feet
+                exp: The nearest 10 feet are the most dangerous.
+              - type: gap
+                txt: The danger zone extends (1) feet along each side of the bus.
+                ans:
+                  - '10'
+                exp: It is also 10 feet behind the rear bumper.
+          - name: Setting up the mirrors
+            inst:
+              - type: info
+                txt: |
+                  Adjust and check every mirror before you drive. The *flat mirrors* on the front corners must show the road behind you for *200 feet or 4 bus lengths*, as well as
+                  the sides, and the rear tires touching the ground. The *convex mirrors* below them give a wide view of the sides,
+                  though objects look farther away than they are.
+              - type: info
+                txt: |
+                  The *crossover mirrors* show the area in front of the bumper, down to ground level, that you cannot see directly, and the front tires.
+                  The *overhead inside mirror* shows the passengers, down to the heads of the nearest students.
+                  Look at the mirrors in a set order so that no danger zone is missed.
+            exercises:
+              - type: mc
+                txt: Which mirrors show the area directly in front of the bumper?
+                o:
+                  - Crossover mirrors
+                  - Flat mirrors
+                  - The overhead inside mirror
+                exp: The crossover mirrors cover the zone you cannot see by direct vision.
+              - type: mc
+                txt: How far behind the bus should the flat mirrors let you see?
+                o:
+                  - 200 feet or 4 bus lengths
+                  - 50 feet
+                  - 20 feet
+                exp: That includes the rear tires touching the ground.
+              - type: bool
+                txt: Convex mirrors show objects at their true distance.
+                ans: 'no'
+                exp: They make objects look farther away than they are.
+      - name: Loading and unloading
+        modules:
+          - name: Approaching a stop
+            inst:
+              - type: info
+                txt: |
+                  Students die more often while boarding or leaving a school bus than while riding in it. A stop may be moved only with written approval from the school district.
+              - type: info
+                txt: |
+                  The steps for a stop run in this order:
+
+                  . Flash the amber lights, if the bus has them, at least *200 feet* before the stop
+                  . Signal right and move over, 100 to 300 feet ahead, as far right as you can
+                  . Stop and set the parking brake
+                  . Turn on the red lights and extend the stop arm
+                  . Open the door
+
+                  Approach slowly and check the mirrors all the time. Bring the front bumper to rest at least *10 feet* from the students, so that they have to walk to you
+                  and you can see them.
+              - type: info
+                txt: |
+                  Put the transmission in park, or in neutral if there is no park. Show the red lights once traffic is a safe way off. Before you open the door and signal the students, check that all traffic has halted.
+            exercises:
+              - type: mc
+                txt: How far from the students should the front bumper stop?
+                o:
+                  - At least 10 feet
+                  - At least 3 feet
+                  - Right next to them
+                exp: They have to walk toward the bus, where you can watch them.
+              - type: bool
+                txt: You may change a stop's location if the students ask.
+                ans: 'no'
+                exp: It needs written approval from the school district.
+              - type: sort
+                txt: Put these steps for a stop in order.
+                ans:
+                  - Flash the amber lights
+                  - Signal right and move over
+                  - Stop and set the parking brake
+                  - Turn on the red lights and extend the stop arm
+                  - Open the door
+                exp: Warn the traffic first, then stop, then show the red lights, and open the door once traffic has stopped.
+          - name: Loading
+            inst:
+              - type: info
+                txt: |
+                  Students wait facing the bus and board only when you signal. Count them, board them in single file with a hand on the rail, and turn the dome light on in the dark.
+                  Do not move until they are seated and facing the front.
+              - type: info
+                txt: |
+                  If you cannot find a student, *lock down the bus and look around and under it*, and take the key with you. When every student is accounted for, close the door,
+                  engage the transmission, release the parking brake, turn off the red lights, signal left and check the mirrors again.
+            exercises:
+              - type: mc
+                txt: A student is missing from the stop. What do you do?
+                o:
+                  - Lock down the bus and look around and under it
+                  - Drive on
+                  - Ask a student to look for them while the bus runs
+                exp: A student may be out of your sight next to the bus.
+              - type: bool
+                txt: You should move the bus as soon as the last student steps aboard.
+                ans: 'no'
+                exp: Wait until all students are seated and facing forward.
+          - name: Unloading and crossing the road
+            inst:
+              - type: info
+                txt: |
+                  Have students stay seated until you tell them to leave. Count them as they get off. They go *10 feet or more* from the bus side
+                  to a spot you can see clearly. If you missed a stop, never reverse to it.
+              - type: info
+                txt: |
+                  A student who must cross goes 10 feet or more ahead of the bumper's right corner and stops at the road edge. At the edge they look all ways,
+                  check that the red lights are still flashing, and *wait for the driver's signal*. They cross far enough ahead of the bus for you to see them.
+            exercises:
+              - type: mc
+                txt: What must a student do at the road edge before crossing?
+                o:
+                  - Wait for the driver's signal
+                  - Run across at once
+                  - Cross behind the bus
+                exp: The driver can see the traffic and the student together.
+              - type: bool
+                txt: If you have missed a student's stop, you should back up to it.
+                ans: 'no'
+                exp: Follow local procedures. Never back up.
+          - name: Unloading at school and special dangers
+            inst:
+              - type: info
+                txt: |
+                  At the school, turn off the ignition, remove the key if you leave your seat, and watch students move away. Walk through the bus afterward to look for
+                  *hiding or sleeping students* and things left behind.
+
+                  Students who drop something may duck out of your sight, so tell them to *leave it and get the driver's attention*. Watch for clothing or straps
+                  caught in the handrail or door before you move.
+            exercises:
+              - type: mc
+                txt: A student drops a book next to the bus. What should the student do?
+                o:
+                  - Leave it and get the driver's attention
+                  - Pick it up quickly
+                  - Go under the bus for it
+                exp: Stooping for it can put the student out of your view at a dangerous moment.
+              - type: bool
+                txt: You should walk through the bus for sleeping students once it is empty at school.
+                ans: 'yes'
+                exp: A child may be asleep or hiding.
+      - name: Emergencies and railroad crossings
+        modules:
+          - name: Deciding to evacuate
+            inst:
+              - type: info
+                txt: |
+                  As a rule it is safer to keep students on the bus, unless that exposes them to unnecessary risk. Decide quickly. You must *evacuate* in these cases:
+
+                  * the bus is on fire or may catch fire
+                  * the bus is stalled on or beside a railroad crossing
+                  * the bus may move and increase the danger
+            exercises:
+              - type: mc
+                txt: In which case must the driver evacuate?
+                o:
+                  - The bus is stalled on or beside a railroad crossing
+                  - A tire is low
+                  - Students are noisy
+                exp: A train cannot stop in time, so waiting is not an option.
+              - type: bool
+                txt: In most emergencies students are best kept on the bus if leaving would expose them to danger.
+                ans: 'yes'
+                exp: Control and safety are easier to keep on the bus.
+          - name: Evacuating
+            inst:
+              - type: info
+                txt: |
+                  Secure the bus first: park, set the parking brake, switch off the engine, remove the key and turn on the hazard lights.
+                  Call dispatch if there is time, then order the evacuation. Do not move a student with a suspected neck or spine injury unless life is in immediate danger.
+                  Send a student assistant to lead the others to a safe place, walk through the bus to be sure it is empty, and join the students to *account for all students*.
+            exercises:
+              - type: sort
+                txt: Put these evacuation steps in order.
+                ans:
+                  - Secure the bus
+                  - Order the evacuation
+                  - Walk through the bus
+                  - Account for all students
+                exp: Secure the bus before anybody leaves, and count heads last.
+              - type: bool
+                txt: A student with a suspected neck injury should be moved quickly even if their life is not in danger.
+                ans: 'no'
+                exp: Moving may worsen the injury.
+          - name: Crossing procedure for buses
+            inst:
+              - type: info
+                txt: |
+                  A *passive* crossing has no traffic control device, so the decision to cross is entirely yours. An *active* crossing has flashing red lights, with or without gates.
+                  When the lights begin to flash, stop. Stay stopped until the gates rise and the lights stop flashing.
+              - type: info
+                txt: |
+                  School buses stop at all crossings. Slow down and test the brakes on the way, flash the hazard lights about *200 feet* before, and stop *between 15 and 50 feet* from the nearest rail, wherever the view is best. Put the transmission in park or neutral, turn off radios, silence the students and open the door and window to listen.
+              - type: info
+                txt: |
+                  With several tracks, stop just once, before the first set, and then cross all of them in a low gear without shifting.
+                  A gate that lowers once you are across the start of the crossing should be driven through.
+            exercises:
+              - type: mc
+                txt: At a crossing, what distance from the nearest rail should a school bus keep?
+                o:
+                  - Between 15 and 50 feet
+                  - 1 to 5 feet
+                  - 100 feet
+                exp: That gives the best view of the tracks.
+              - type: bool
+                txt: If the gate lowers after you have started across, you should stop on the tracks.
+                ans: 'no'
+                exp: Drive through it, even if you break the gate.
+              - type: gap
+                txt: Flash the hazard lights about (1) feet before the crossing.
+                ans:
+                  - '200'
+                exp: Warn the traffic behind that you are about to stop.
+          - name: Special situations at crossings
+            inst:
+              - type: info
+                txt: |
+                  Should the bus stall or get caught on the tracks, have everyone off *at once*, and lead them away from the tracks at an angle toward the direction the train comes from,
+                  so they do not get hit by wreckage. If an officer is at the crossing, obey them. Without one, if the signal looks faulty, call your dispatcher.
+              - type: info
+                txt: |
+                  Cross only when you can see far enough along the track to be certain no train is coming. Know your bus length and the clearance on the far side:
+                  *do not start across without room to clear the tracks*.
+            exercises:
+              - type: mc
+                txt: What is the rule when the space beyond the tracks is too small for your bus?
+                o:
+                  - Do not start across without room to clear the tracks
+                  - Cross quickly
+                  - Cross on the far lane
+                exp: Do not start across without room to clear the tracks completely.
+              - type: bool
+                txt: When a bus is trapped on the tracks the students should be got out at once.
+                ans: 'yes'
+                exp: A train cannot stop in time.
+      - name: Students and ABS
+        modules:
+          - name: Managing students
+            inst:
+              - type: info
+                txt: |
+                  Loading and unloading need all of your attention, so do not deal with behavior problems then. Wait until the students are off and clear.
+
+                  For a serious problem, stop in a safe place off the road, secure the bus, stand and speak firmly but respectfully. Put a student off *only at school or at the student's own designated stop*, never elsewhere. If it is too serious to drive, call a school administrator or the police.
+            exercises:
+              - type: mc
+                txt: Where may a student be put off the bus?
+                o:
+                  - Only at school or at the student's own designated stop
+                  - Anywhere safe-looking
+                  - At the next corner
+                exp: Leaving a child elsewhere is unsafe.
+              - type: bool
+                txt: A behavior problem should be handled while students are loading.
+                ans: 'no'
+                exp: Loading needs all your attention outside the bus.
+          - name: ABS on buses
+            inst:
+              - type: info
+                txt: |
+                  ABS is required on air-braked buses made from March 1, 1998. It is also required on hydraulically braked buses rated at 10,000 pounds GVWR or more,
+                  made from March 1, 1999. A yellow ABS lamp on the dashboard shows it. A lamp that remains lit after the start-up bulb check, or lights while you drive,
+                  means ABS control may be lost at one or more wheels.
+              - type: info
+                txt: |
+                  Brake as you always have, with only the force you need, and do not pump the brakes. ABS does not let you go faster or follow closer, does not always shorten
+                  stopping distance, and does not prevent power skids or skids from taking a turn too fast. With ABS out, the regular brakes still work. Drive normally and
+                  have it serviced soon.
+            exercises:
+              - type: mc
+                txt: How should you brake a bus that has ABS in an emergency?
+                o:
+                  - As you always have
+                  - without pumping the brakes
+                  - Pump the brakes
+                  - Brake lightly and often
+                exp: ABS acts when a wheel would lock.
+              - type: bool
+                txt: ABS always shortens stopping distance.
+                ans: 'no'
+                exp: It helps you keep control, but it does not always stop the bus sooner.
+              - type: bool
+                txt: If the ABS lamp comes on while you are driving, the regular brakes no longer work.
+                ans: 'no'
+                exp: They still work. Drive normally and get the system serviced soon.
+          - name: Strobe lights and high winds
+            inst:
+              - type: info
+                txt: |
+                  If the bus has roof-mounted white strobe lights, use them when you cannot see easily around you.
+
+                  The side of a bus acts like a sail, and strong wind can push it sideways or tip it over. Keep a strong grip on the wheel, expect gusts, and slow down.
+            exercises:
+              - type: mc
+                txt: What can strong wind do to a school bus?
+                o:
+                  - Push it sideways or tip it over
+                  - Nothing
+                  - Only shake the mirrors
+                exp: Wind catches the broad side like a sail.
+              - type: bool
+                txt: A white strobe light may be used when visibility is limited.
+                ans: 'yes'
+                exp: Use it only if the bus is equipped with one.
